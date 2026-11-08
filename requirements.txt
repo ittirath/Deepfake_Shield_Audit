@@ -1,0 +1,10 @@
+torch
+torchvision
+insightface
+onnxruntime
+facenet-pytorch
+opencv-python
+pillow
+numpy
+pandas
+matplotlib
