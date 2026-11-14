@@ -18,16 +18,18 @@ deepfake-shield-audit/
 ├── PROJECT.md  README.md  requirements.txt
 ├── scripts/  setup_dfrap.sh · prepare_celebahq.py · smoke_test.py
 ├── src/      dfrap_api.py   ← the only module that imports DF_RAP
+│             compression.py (JPEG) · metrics.py (FaceNet / ArcFace)
+├── notebooks/ 01_baseline_visual.ipynb
 ├── results/                 ← result CSVs + final figures (committed)
 ├── DF_RAP/                  ← upstream repo, set up by scripts/setup_dfrap.sh (ignored)
 │   ├── checkpoints/ComGAN/ComG_model.pt
 │   ├── SimSwap/arcface_model/arcface_checkpoint.tar
 │   ├── SimSwap/checkpoints/people/latest_net_G.pth   (+ the other files of that folder)
-│   └── data/OSN-transmission_mini_CelebA/            (ComGAN's training set, used to filter our images)
+│   └── data/OSN-transmission_mini_CelebA/            (ComGAN's training set = CelebA-HQ, see PROJECT.md §4.2)
 ├── data/                    ← ignored
 │   ├── CelebAMask-HQ/       CelebA-HQ-img/ (30k × 1024²) + CelebA-HQ-to-CelebA-mapping.txt
 │   ├── celeba/Anno/         identity_CelebA.txt
-│   └── celebahq_256/        our 256×256 PNGs + index.csv (made by prepare_celebahq.py)
+│   └── celebahq_256/        our 256×256 PNGs + _index.csv (made by prepare_celebahq.py)
 └── outputs/                 ← generated images: shields, swaps (ignored)
 ```
 
@@ -76,8 +78,9 @@ That is expected. The weights go *inside* `DF_RAP/`, so it has to exist first.
 | CelebA identity labels `Anno/identity_CelebA.txt` | Google Drive link on the [CelebA page](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) | `data/celeba/Anno/identity_CelebA.txt` |
 
 - We use CelebAMask-HQ as the source of CelebA-HQ because it also contains `CelebA-HQ-to-CelebA-mapping.txt`, which links
-  every CelebA-HQ image to its CelebA file. That gives the identity of each image (for identity-disjoint splits) and lets
-  us drop the images ComGAN was trained on.
+  every CelebA-HQ image to its CelebA file. That gives the identity of each image (for identity-disjoint splits).
+- No need to check the overlap with ComGAN's training set: we already did. The OSN set *is* CelebA-HQ (29,988 / 30,000
+  images), and we keep all images on purpose (PROJECT.md §4.2).
 - Leave the zip as it is (`setup_dfrap.sh` extracts it). The masks in it are not used.
 - From CelebA we only need the identity file. The CelebA images themselves (`img_align_celeba.zip`) are not needed.
 
@@ -85,7 +88,7 @@ That is expected. The weights go *inside* `DF_RAP/`, so it has to exist first.
 
 ```bash
 bash scripts/setup_dfrap.sh               # extracts the zips, verifies the weights, reports what is missing
-python scripts/prepare_celebahq.py        # → data/celebahq_256/*.png + index.csv, prints the overlap with ComGAN's set
+python scripts/prepare_celebahq.py        # → data/celebahq_256/*.png + _index.csv (CelebA file, identity)
 ```
 
 Both are safe to re-run. `setup_dfrap.sh` also tells DF_RAP's own git to ignore the downloads, so VS Code's view of
@@ -101,6 +104,10 @@ This runs the SimSwap half of DF_RAP's demo through `src/dfrap_api.py` (~10 s on
 ArcFace identity similarities of `clean 0.723 | fb: pgd 0.672 | fb: DF-RAP 0.334`, and roughly 0.15–0.35 for the freshly
 computed `pgd` / `DF-RAP` shields (these vary slightly between runs and devices). In words: both shields break the swap,
 Facebook compression erases plain PGD, and DF-RAP survives it. The image grid is written to `outputs/smoke/smoke_grid.png`.
+
+Then open `notebooks/01_baseline_visual.ipynb` with the `dfrap` kernel and run all cells (~1 min on GPU). It shows swaps
+of 3 CelebA-HQ sources (clean / PGD / DF-RAP) at several JPEG qualities, scored with FaceNet and ArcFace. The first run
+downloads the FaceNet weights (~110 MB, to `~/.cache/torch`). Figures go to `outputs/baseline_visual/`.
 
 You can also open `DF_RAP/demo.ipynb` with the `dfrap` kernel (GPU only). Its StarGAN lines (`stargan_model()`,
 `stargan_*`) fail because we don't download StarGAN; comment them out. Note that it overwrites the example images in

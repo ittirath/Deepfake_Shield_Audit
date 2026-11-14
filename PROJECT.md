@@ -14,7 +14,7 @@
 - **We do not train DF-RAP, ComGAN or SimSwap.** All three are pretrained and frozen. The shield δ is computed per image by 10 PGD steps (no weights are learned).
 - **Evaluation compression = real JPEG (Pillow)**, never ComGAN (the shield was optimised through ComGAN → circular).
 - **Main judge = FaceNet** (independent). **ArcFace = second, optimistic judge** (it is the network the shield attacks).
-- **Dataset = CelebA-HQ at 256×256**, minus images overlapping ComGAN's training set (OSN-transmission dataset).
+- **Dataset = CelebA-HQ at 256×256**, all 30k images. They are also ComGAN's training images (OSN-transmission dataset); this overlap is checked and accepted (§4.2).
 - **Pixel ranges (DF-RAP's code):** source images, shields and swaps in **[-1, 1]**; SimSwap's **target** input in **[0, 1]**. Images are stored as 8-bit PNG between stages. All DF-RAP calls go through `src/dfrap_api.py`.
 
 ---
@@ -90,7 +90,7 @@ Source x → DF-RAP shield x+δ → JPEG J_q → [Purifier P_φ (RQ2)] → SimSw
 | Dataset | What it is | Role in DF-RAP | Role in our project |
 |---|---|---|---|
 | **CelebA** (aligned) | 202,599 web-crawled celebrity faces, ≈10,177 identities, 178×218, stored as JPEG | Source of train and test images | Not used directly; provides identity labels (`identity_CelebA.txt`) behind CelebA-HQ |
-| **OSN-transmission mini CelebA** | 30,000 CelebA images at 256×256; 7,500 each uploaded/downloaded via Facebook, Twitter, WeChat, Weibo; (original, transmitted) pairs; each original went through **one** platform | **ComGAN's training data** | File list only → exclude overlap from our test set. *(Supplementary: JPEG-fit check, §7)* |
+| **OSN-transmission mini CelebA** | The 30,000 CelebA-HQ images at 256×256 (verified, see below); 7,500 each uploaded/downloaded via Facebook, Twitter, WeChat, Weibo; (original, transmitted) pairs; each original went through **one** platform | **ComGAN's training data** | Not used in the main experiments (overlap accepted, see below). *(Supplementary: JPEG-fit check, §7)* |
 | **CelebA-HQ** | 30,000 images selected from CelebA, re-cropped and enhanced (Karras et al. 2018), 1024×1024; we use the CelebAMask-HQ release (high-quality JPEG + mapping to CelebA) | Not used | **Our source and target images**, downscaled to 256×256 |
 
 **Why CelebA-HQ**
@@ -98,9 +98,28 @@ Source x → DF-RAP shield x+δ → JPEG J_q → [Purifier P_φ (RQ2)] → SimSw
 - **Directly comparable baseline** — the only published DF-RAP + SimSwap no-compression number (≈99 % defence success, Huang et al. 2025) is on CelebA-HQ.
 - **Cleaner, tighter face crops**, closer to what SimSwap/ArcFace expect.
 
-**Overlap filtering.** ComGAN was trained on the 30k OSN images, not all of CelebA. Expected overlap ≈ 30k × 30k / 202.6k ≈ **4,400 images (~15 % of CelebA-HQ)**. Procedure: map each CelebA-HQ index → CelebA filename (`CelebA-HQ-to-CelebA-mapping.txt` from CelebAMask-HQ) and drop any file in the OSN file list; fallback = perceptual-hash matching (`imagehash.phash` at 256). Expected impact is small (ComGAN learns compression behaviour; HQ pixels differ; evaluation uses JPEG, not ComGAN), but filtering is cheap. Implemented in `scripts/prepare_celebahq.py` (mapping file → `index.csv` with `in_osn`; no perceptual hashing needed).
+**Overlap with ComGAN's training set: checked 2026-11-14, accepted, no filtering.** The OSN-transmission "originals" *are* CelebA-HQ.
+- 29,988 of the 30,000 CelebA-HQ images are in the OSN set, matched by CelebA file name through `CelebA-HQ-to-CelebA-mapping.txt`.
+- Matched pairs have the same pixels: mean absolute difference ≈4/255 at 256², against 65–85 for unrelated faces.
+- Removing the overlap (the original plan) would leave 12 images, so we keep all 30k.
 
-> ⚠ **To verify before building `pairs.csv`:** the OSN "originals" do *not* match CelebA's aligned crops (mean abs. difference 35–53 vs ≈95 for an unrelated image) and look like the tighter, enhanced CelebA-HQ crops; there are also exactly 30,000 of them. If the OSN set *is* CelebA-HQ, the overlap is ≈100 % instead of ≈15 % and the filtering above leaves nothing → team/supervisor decision (accept the overlap with an argument, or another source set). `prepare_celebahq.py` prints the exact overlap.
+Why this is acceptable (state it as a limitation in the report):
+- ComGAN models *compression*, not faces: it learned what platforms do to an image. The shield δ itself is not learned; it is computed per image by PGD.
+- Our evaluation compresses with real Pillow JPEG, never ComGAN (§4.3). SimSwap, FaceNet and ArcFace were not trained on the OSN set. (Our purifier does train on CelebA-HQ, but on identities disjoint from the test set, as planned.)
+- Any residual effect (ComGAN approximating compression slightly better on images it was trained on) can only make DF-RAP's shield *stronger* on our images. That favours the defender, so it is conservative for our attacker-side claims, the same direction as §4.3.
+
+Re-check it (prints 29988):
+```bash
+comm -12 <(awk 'NR>1{sub(/\.jpg$/,"",$3); print $3}' data/CelebAMask-HQ/CelebA-HQ-to-CelebA-mapping.txt | sort) \
+         <(ls DF_RAP/data/OSN-transmission_mini_CelebA/original_images | sed 's/\.png$//' | sort) | wc -l
+```
+
+**Purifier (RQ2): no data leakage, but a distribution-shift caveat.** Leakage means information about test images
+reaching training. The purifier's train and test sets are identity-disjoint within CelebA-HQ, so it never sees a test
+image, and ComGAN having seen the images passes nothing about them to the purifier. However, the purifier learns to
+undo δ, and δ is shaped by ComGAN's gradients. All our shields (purifier train *and* test) come from images ComGAN has
+seen, while a real user's photo is unseen. This is consistent within the experiment, but transfer to unseen photos is
+unknown, and for RQ2 so is the direction of any bias. Measured by supplementary check **S4** (§7).
 
 **Splits**
 - **Test:** ≈500 sources, one per identity; targets = $t_{sh}$ + 5 targets of other identities. Fixed once in `configs/pairs.csv` — never regenerate.
@@ -134,7 +153,7 @@ Notation for a pair $(x,t)$ at quality $q$: $sw_{cl} = S(J_q(x), t)$ (unprotecte
 
 ```text
 # ── 0. Setup (once) ─────────────────────────────────────────────────────
-test_src, train_src = split_by_identity(CelebA_HQ_256 − OSN_overlap)
+test_src, train_src = split_by_identity(CelebA_HQ_256)
 pairs  = fixed list of (x, t) for x in test_src, t in {t_sh} ∪ 5 targets   # configs/pairs.csv
 tau_FN, tau_AF = calibrate(genuine/impostor pairs, FAR=1e-3)
 Q = [none, 95, 92, 90, 85, 80, 70, 50]
@@ -208,7 +227,7 @@ for (x, t) in pairs:
 ## 5. Plan
 | Phase | Work | Exit criterion |
 |---|---|---|
-| 1 | Set up DF-RAP + SimSwap + ComGAN; run demo (SimSwap cells only); build CelebA-HQ 256 test set with OSN overlap removed; fix `pairs.csv`; calibrate τ; implement metrics; run C0–C2 | C2 consistent with ≈99 % defence success (Huang et al.) |
+| 1 | Set up DF-RAP + SimSwap + ComGAN; run demo (SimSwap cells only); build CelebA-HQ 256 test set; fix `pairs.csv`; calibrate τ; implement metrics; run C0–C2 | C2 consistent with ≈99 % defence success (Huang et al.) |
 | 2 | JPEG sweep (C1, C3) for DF-RAP and plain PGD; FaceNet + ArcFace judges | PI / success-vs-q curves with CIs (RQ1) |
 | 3 | Generate purifier training data; train U-Net; baselines; C4–C7 | Purifier vs baselines comparison (RQ2) |
 | S | Supplementary realism checks (§7), if time allows | — |
@@ -220,6 +239,7 @@ for (x, t) in pairs:
 2. Is a purifier trained with white-box access to DF-RAP an acceptable threat model, or should the main result be on an unseen shield?
 3. Should a stronger defender (PGD-EOT, or EOLT if code is available) also be audited?
 4. Requirements for reporting an attack on a privacy protection (e.g. not releasing purifier weights)?
+5. Is it acceptable to keep the overlap with ComGAN's training set (§4.2)? OSN set = CelebA-HQ, so there is no clean alternative within CelebA-HQ.
 
 ---
 
@@ -232,6 +252,7 @@ for (x, t) in pairs:
 | **S1 More realistic simulation** | Add chroma subsampling 4:2:0 explicitly and a "downscale → JPEG" variant to the sweep | Low |
 | **S2 How much of OSN does JPEG explain?** | On the OSN-transmission (original, transmitted) pairs, per platform find the $q$ minimising the error between $J_q(\text{orig})$ and the transmitted image; report fitted $q$ and residual error | Low (no uploads) |
 | **S3 Real-upload validation** | Upload ~100 shielded images (stitched into mosaics) to 1–2 platforms, download, crop back; compare PI(real) with PI(JPEG at fitted $q$) | Medium (manual) |
+| **S4 Seen vs unseen by ComGAN** | Repeat C2/C3 (shield alone) and C4 (purifier trained on CelebA-HQ only) on ~1–2k **FFHQ** images at 256: same Karras alignment as CelebA-HQ, high quality, never seen by ComGAN. Gap in PI(q) / success rate vs the CelebA-HQ test set = effect of ComGAN having seen our images (§4.2). Fallback: plain CelebA images not in CelebA-HQ, with the caveat that quality and crop differ too (178×218 JPEG, upscaled) | Low–medium (download + rerun) |
 
 Report wording if not done: *"We model platform compression as standard JPEG over a quality-factor sweep, the core lossy step of social-media pipelines. Real platforms may add resizing or transcoding, which generally removes further perturbation; our estimates of shield robustness are therefore likely optimistic for the defender."*
 
@@ -253,12 +274,14 @@ repo/
 ├── requirements.txt          # pinned (see 8.1)
 ├── scripts/
 │   ├── setup_dfrap.sh        # clone DF_RAP at pinned commit, extract zips, verify weights (SHA-256), check data
-│   ├── prepare_celebahq.py   # CelebA-HQ 1024 → 256 PNG + index.csv (identity, in_osn)
+│   ├── prepare_celebahq.py   # CelebA-HQ 1024 → 256 PNG + _index.csv (CelebA file, identity)
 │   └── smoke_test.py         # SimSwap half of DF-RAP's demo through dfrap_api (GPU or CPU)
+├── notebooks/
+│   └── 01_baseline_visual.ipynb  # C0–C3 on 3 sources × 4 targets × 6 q: swap grids, FN/AF scores, PI (sanity, not stats)
 ├── src/
 │   ├── dfrap_api.py          # ONLY file importing DF-RAP code (absolute paths, CPU/GPU SimSwap loader)
-│   ├── compression.py        # (Phase 1) JPEG (Pillow), png8 round-trip
-│   ├── metrics.py            # (Phase 1) FaceNet/ArcFace sims, PI, success rate, LPIPS/PSNR/SSIM
+│   ├── compression.py        # JPEG (Pillow, 4:2:0), png8 round-trip — done
+│   ├── metrics.py            # FaceNet/ArcFace embedders, cos, PSNR — done; (Phase 1) PI, success rate, LPIPS/SSIM, bootstrap
 │   └── purifier/             # (Phase 3) U-Net + training
 ├── configs/  pairs.csv (COMMIT), rq1.yaml (QFs, ε, thresholds)      # Phase 1
 ├── experiments/ run_rq1.py, run_rq2.py                             # Phase 2–3
@@ -357,8 +380,10 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 | Setup script (`setup_dfrap.sh`) | Done; weights verified by SHA-256; OSN dataset extracted |
 | Compat patch | Dropped — DF_RAP runs unmodified; CPU support via `src/dfrap_api.py` |
 | `src/dfrap_api.py` + `scripts/smoke_test.py` | Done; demo numbers reproduced on GPU and CPU (fb: DF-RAP id-sim 0.334, fb: PGD 0.672) |
-| CelebA-HQ | Download CelebAMask-HQ → run `prepare_celebahq.py`; **check the OSN overlap (§4.2 ⚠)** |
-| Phase 1 (C0–C2) | Not started |
+| CelebA-HQ | Done; 30k PNGs at 256² + `_index.csv`. Overlap with ComGAN's training set = 29,988/30k → accepted (§4.2) |
+| `src/compression.py`, `src/metrics.py` (minimal) | Done; checked (png8 lossless, PSNR falls with q, FaceNet self-sim 1.0) |
+| `notebooks/01_baseline_visual.ipynb` | Done (C0–C3, 12 pairs, sanity only). PGD's protection gone by q≈85; DF-RAP keeps PI ≈ 0.3–0.35 (FN) down to q=85 and ≈0.15 at q=50; protection only partial even at q=none (FN 0.46 vs clean 0.66 on transfer targets) |
+| Phase 1 (C0–C2, full scale) | Not started: `pairs.csv`, τ calibration, PI / success rate / bootstrap |
 
 ## 12. Decision log
 | Date | Decision | Reason |
@@ -375,4 +400,7 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 | 2026-11-14 | Real-OSN vs JPEG checks → supplementary only | Time; JPEG assumed representative and conservative for our claims |
 | 2026-11-14 | DF_RAP at `./DF_RAP` (ignored), used unmodified, no patches; weights from DF-RAP's Drive, checked by SHA-256 | Reproduce the authors' exact setup; the release-1.0 weights needed compat hacks that broke torch 1.10 |
 | 2026-11-14 | All DF-RAP access through `src/dfrap_api.py` (own SimSwap loader) | One import point; runs on CPU for teammates without NVIDIA GPU; output identical to DF-RAP's loader |
-| 2026-11-14 | CelebA-HQ from the CelebAMask-HQ release | Ships `CelebA-HQ-to-CelebA-mapping.txt` → identities + OSN overlap filter |
+| 2026-11-14 | CelebA-HQ from the CelebAMask-HQ release | Ships `CelebA-HQ-to-CelebA-mapping.txt` → identities for identity-disjoint splits |
+| 2026-11-14 | JPEG chroma subsampling fixed to 4:2:0 explicitly (`compression.SUBSAMPLING`) | = Pillow's default and what platforms use; recorded so the encoder setting can't drift |
+| 2026-11-14 | Supplementary S4: seen vs unseen by ComGAN on FFHQ | Overlap is not leakage for the purifier but may shift the shield distribution; FFHQ isolates "unseen" from image quality (plain CelebA would confound both) |
+| 2026-11-14 | Keep the overlap with ComGAN's training set (supersedes 2026-11-11) | OSN set = CelebA-HQ (29,988/30k), filtering would leave 12 images; ComGAN only models compression, evaluation uses real JPEG, residual bias favours the defender (§4.2) |
