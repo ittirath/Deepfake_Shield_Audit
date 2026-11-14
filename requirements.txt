@@ -1,10 +1,21 @@
-torch
-torchvision
-insightface
-onnxruntime
-facenet-pytorch
-opencv-python
-pillow
-numpy
-pandas
-matplotlib
+# Python 3.8 (conda env "dfrap"). Install with:  pip install -r requirements.txt
+# The +cu113 wheels are not on PyPI → extra index:
+--extra-index-url https://download.pytorch.org/whl/cu113
+
+# --- DF_RAP (versions from DF_RAP/requirements.txt) ---
+torch==1.10.2+cu113
+torchaudio==0.10.2+cu113
+torchvision==0.11.3+cu113
+tqdm==4.58.0
+numpy==1.19.5
+matplotlib==3.3.4
+opencv-python==4.5.5.64
+Pillow==8.4.0
+
+# --- Ours. Pinned: newer versions pull in torch 2.x / numpy >= 1.24 and break the stack above ---
+facenet-pytorch==2.5.3    # FaceNet identity scoring (2.6+ requires torch 2.2)
+lpips==0.1.4              # LPIPS metric + purifier loss
+scikit-image==0.19.3      # PSNR / SSIM
+scipy==1.7.3
+pandas==1.3.5
+ipykernel==6.29.5         # to run DF_RAP/demo.ipynb with this env

@@ -1,11 +1,14 @@
-# --- Données & poids (trop lourds pour git, local uniquement) ---
+# --- Data, weights & generated images (too large / licensed → local only) ---
 data/
+outputs/
 *.onnx
 *.pth
 *.pt
 *.ckpt
-results/*.png
-results/*.csv
+
+# --- External code, weights & data (set up by scripts/setup_dfrap.sh) ---
+DF_RAP/
+external/
 
 # --- Python ---
 __pycache__/
