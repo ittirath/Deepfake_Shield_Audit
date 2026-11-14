@@ -112,7 +112,7 @@ fi
 for f in "CelebAMask-HQ/CelebA-HQ-to-CelebA-mapping.txt" "celeba/Anno/identity_CelebA.txt"; do
   [ -f "$ROOT/data/$f" ] && ok "data/$f" || warn "missing data/$f (README, Setup step 4)"
 done
-if [ -f "$ROOT/data/celebahq_256/index.csv" ]; then
+if [ -f "$ROOT/data/celebahq_256/_index.csv" ]; then
   ok "data/celebahq_256/ prepared"
 else
   warn "data/celebahq_256/ not prepared yet → python scripts/prepare_celebahq.py"

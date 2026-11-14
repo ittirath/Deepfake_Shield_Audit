@@ -8,7 +8,7 @@ Inputs (see README → Setup step 4; run scripts/setup_dfrap.sh first to extract
 
 Outputs:
   data/celebahq_256/{hq_idx:05d}.png   RGB, 8-bit PNG, LANCZOS downscale 1024 → 256 (existing files are skipped)
-  data/celebahq_256/index.csv          hq_idx, celeba_file, identity, in_osn
+  data/celebahq_256/_index.csv          hq_idx, celeba_file, identity, in_osn
 
 Usage (dfrap env):
   python scripts/prepare_celebahq.py               # resize + index (~a few minutes)
@@ -87,11 +87,11 @@ def main():
             if k % 2000 == 0 or k == len(jobs):
                 print(f"  resized {k}/{len(jobs)}", flush=True)
 
-    with open(args.out / "index.csv", "w", newline="") as f:
+    with open(args.out / "_index.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["hq_idx", "celeba_file", "identity", "in_osn"])
         w.writerows(rows)
-    print(f"→ {args.out}/ ({n} PNGs + index.csv)")
+    print(f"→ {args.out}/ ({n} PNGs + _index.csv)")
 
 
 if __name__ == "__main__":
