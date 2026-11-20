@@ -109,7 +109,7 @@ if [ -d "$HQ/CelebA-HQ-img" ]; then
 else
   warn "missing data/CelebAMask-HQ.zip (README, Setup step 4)"
 fi
-for f in "CelebAMask-HQ/CelebA-HQ-to-CelebA-mapping.txt" "celeba/Anno/identity_CelebA.txt"; do
+for f in "CelebAMask-HQ/CelebA-HQ-to-CelebA-mapping.txt" "celeba/Anno/identity_CelebA.txt" "celeba/Anno/list_attr_celeba.txt"; do
   [ -f "$ROOT/data/$f" ] && ok "data/$f" || warn "missing data/$f (README, Setup step 4)"
 done
 if [ -f "$ROOT/data/celebahq_256/_index.csv" ]; then

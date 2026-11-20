@@ -1,7 +1,7 @@
 # Deepfake Shield Audit
 Is social-media compression a vulnerability factor for anti-deepfake shields?
 We audit DF-RAP against SimSwap under compression, and train a U-Net to strip the shield.
-Project context, methods and decisions: [PROJECT.md](PROJECT.md).
+Project context, methods and decisions: [PROJECT.md](PROJECT.md). Short proposal for the supervisor: [docs/proposal/proposal.pdf](docs/proposal/proposal.pdf) (source: `proposal.html`).
 
 ## Pipeline
 CelebA-HQ (256) -> DF-RAP (shield) -> JPEG compression -> U-Net (purify) -> SimSwap -> FaceNet / ArcFace (score)
@@ -16,6 +16,7 @@ Target layout. Only our own code and results are tracked; everything else is git
 ```
 deepfake-shield-audit/
 ├── PROJECT.md  README.md  requirements.txt
+├── docs/proposal/  proposal.html (source) · proposal.pdf
 ├── scripts/  setup_dfrap.sh · prepare_celebahq.py · smoke_test.py
 ├── src/      dfrap_api.py   ← the only module that imports DF_RAP
 │             compression.py (JPEG) · metrics.py (FaceNet / ArcFace)
@@ -28,7 +29,7 @@ deepfake-shield-audit/
 │   └── data/OSN-transmission_mini_CelebA/            (ComGAN's training set = CelebA-HQ, see PROJECT.md §4.2)
 ├── data/                    ← ignored
 │   ├── CelebAMask-HQ/       CelebA-HQ-img/ (30k × 1024²) + CelebA-HQ-to-CelebA-mapping.txt
-│   ├── celeba/Anno/         identity_CelebA.txt
+│   ├── celeba/Anno/         identity_CelebA.txt · list_attr_celeba.txt
 │   └── celebahq_256/        our 256×256 PNGs + _index.csv (made by prepare_celebahq.py)
 └── outputs/                 ← generated images: shields, swaps (ignored)
 ```
@@ -76,13 +77,16 @@ That is expected. The weights go *inside* `DF_RAP/`, so it has to exist first.
 |---|---|---|
 | **CelebAMask-HQ.zip** (CelebA-HQ images at 1024×1024 + the CelebA-HQ → CelebA mapping file) | Google Drive link in the [CelebAMask-HQ README](https://github.com/switchablenorms/CelebAMask-HQ) | `data/CelebAMask-HQ.zip` |
 | CelebA identity labels `Anno/identity_CelebA.txt` | Google Drive link on the [CelebA page](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) | `data/celeba/Anno/identity_CelebA.txt` |
+| CelebA attributes `Anno/list_attr_celeba.txt` (gender `Male`, age `Young`, for matched pairs) | same Drive folder (`Anno/`) | `data/celeba/Anno/list_attr_celeba.txt` |
 
 - We use CelebAMask-HQ as the source of CelebA-HQ because it also contains `CelebA-HQ-to-CelebA-mapping.txt`, which links
   every CelebA-HQ image to its CelebA file. That gives the identity of each image (for identity-disjoint splits).
 - No need to check the overlap with ComGAN's training set: we already did. The OSN set *is* CelebA-HQ (29,988 / 30,000
   images), and we keep all images on purpose (PROJECT.md §4.2).
 - Leave the zip as it is (`setup_dfrap.sh` extracts it). The masks in it are not used.
-- From CelebA we only need the identity file. The CelebA images themselves (`img_align_celeba.zip`) are not needed.
+- From CelebA we only need these two annotation files. The CelebA images themselves (`img_align_celeba.zip`) are not needed.
+- Everything runs in the single `dfrap` env, including the later FairFace and AdaFace models (their weights will be added to
+  this table when the code that uses them lands).
 
 ### 5. Finish the setup and build the 256×256 image set
 
@@ -107,7 +111,7 @@ Facebook compression erases plain PGD, and DF-RAP survives it. The image grid is
 
 Then open `notebooks/01_baseline_visual.ipynb` with the `dfrap` kernel and run all cells (~1 min on GPU). It shows swaps
 of 3 CelebA-HQ sources (clean / PGD / DF-RAP) at several JPEG qualities, scored with FaceNet and ArcFace. The first run
-downloads the FaceNet weights (~110 MB, to `~/.cache/torch`). Figures go to `outputs/baseline_visual/`.
+downloads the FaceNet weights (~110 MB, to `~/.cache/torch`).
 
 You can also open `DF_RAP/demo.ipynb` with the `dfrap` kernel (GPU only). Its StarGAN lines (`stargan_model()`,
 `stargan_*`) fail because we don't download StarGAN; comment them out. Note that it overwrites the example images in

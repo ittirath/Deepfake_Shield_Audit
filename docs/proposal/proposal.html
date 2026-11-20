@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Breaking the Shield — project proposal v3.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tinos:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<style>
+  :root { --accent: #a8361d; --ink: #1d1d1f; --muted: #6b6b70; --rule: #d8d8dc; --box: #f4f2ef; --code: #f3f3f1; }
+  @page {
+    size: A4; margin: 18mm 19mm 20mm 19mm;
+    @bottom-left { content: "Breaking the Shield — project proposal v3.2 (draft)"; font: 8pt Inter, sans-serif; color: #444; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Inter, sans-serif; color: #444; }
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Tinos, "Times New Roman", serif; font-size: 10.6pt; line-height: 1.55; color: var(--ink); background: #fff; margin: 0; }
+  h1, h2, h3, .kicker, .meta, table th, .callout .label, .flow > span { font-family: Inter, sans-serif; }
+  .kicker { color: var(--accent); font-size: 8.5pt; font-weight: 700; letter-spacing: .08em; margin: 0 0 6pt; }
+  h1 { font-size: 22pt; line-height: 1.15; font-weight: 700; margin: 0 0 6pt; }
+  .subtitle { font-style: italic; color: var(--muted); font-size: 12pt; margin: 0 0 4pt; }
+  .meta { font-size: 8.5pt; color: var(--muted); padding-bottom: 10pt; border-bottom: 2.5pt solid var(--ink); margin-bottom: 14pt; }
+  h2 { font-size: 15pt; font-weight: 700; margin: 16pt 0 6pt; padding-top: 8pt; border-top: 1pt solid var(--rule); break-after: avoid; }
+  h2 .n { color: var(--accent); margin-right: 4pt; }
+  h3 { font-size: 11.5pt; font-weight: 700; margin: 12pt 0 4pt; break-after: avoid; }
+  h4 { font-family: Inter, sans-serif; font-size: 9.5pt; font-weight: 700; margin: 10pt 0 2pt; break-after: avoid; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  ul, ol { margin: 0 0 7pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  code { font-family: "JetBrains Mono", monospace; font-size: 8.3pt; background: var(--code); padding: 0 2pt; border-radius: 2pt; }
+  .callout { background: var(--box); border-left: 3pt solid var(--accent); padding: 8pt 12pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .callout .label { color: var(--accent); font-size: 8pt; font-weight: 700; letter-spacing: .06em; display: block; margin-bottom: 3pt; }
+  .callout p { margin: 0; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4pt; margin: 6pt 0 10pt; font-size: 8.5pt; }
+  .flow > span { border: .8pt solid #333; border-radius: 3pt; padding: 2pt 6pt; }
+  .flow > span.hl { border-color: var(--accent); background: #fbeee9; }
+  .flow i { font-style: normal; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9pt; line-height: 1.4; break-inside: auto; }
+  tr { break-inside: avoid; }
+  table { break-inside: avoid; }
+  th { text-align: left; font-size: 8.3pt; font-weight: 700; border-bottom: 1.2pt solid var(--ink); padding: 4pt 6pt; }
+  td { border-bottom: .6pt solid var(--rule); padding: 4pt 6pt; vertical-align: top; }
+  td.ours { color: #1c6b3a; font-weight: 700; font-family: Inter, sans-serif; font-size: 8.5pt; }
+  .note { font-size: 8.5pt; color: var(--muted); }
+  pre { font-family: "JetBrains Mono", monospace; font-size: 7.2pt; line-height: 1.4; background: var(--code); border-left: 2pt solid #c9c9c4; padding: 8pt 10pt; white-space: pre; overflow: hidden; margin: 6pt 0 10pt; break-inside: avoid; }
+  pre .c { color: #8a8a86; }
+  pre .k { color: var(--accent); font-weight: 700; }
+  .refs { font-size: 8.5pt; line-height: 1.4; }
+  .refs li { margin-bottom: 1pt; }
+  .katex { font-size: 1.02em; }
+</style>
+</head>
+<body>
+
+<p class="kicker">ML FOR SCIENCE · PROJECT PROPOSAL · V3.2</p>
+<h1>Breaking the Shield: Can Social-Media Compression and a Learned Purifier Defeat Anti-Deepfake Protection?</h1>
+<p class="subtitle">An attacker-side audit of DF-RAP against the SimSwap face-swapper</p>
+<p class="meta">Draft · 20 November 2026</p>
+
+<h2><span class="n">1</span>Motivation</h2>
+<p>One-shot face-swappers such as <b>SimSwap</b> need a single photo to transplant a person's identity onto any target face, and social media is the obvious source of such photos. <b>Proactive defences</b> add an imperceptible adversarial perturbation (a “shield”) to a photo before upload so that a face-swapper fed with it produces a broken or wrong-identity result. Platforms, however, re-encode uploads with lossy compression, which removes much of the high-frequency structure such perturbations rely on.</p>
+<p><b>DF-RAP</b> (Qu et al., TIFS 2024) addresses this by optimising the shield <i>through</i> a learned model of real platform compression (ComGAN), and reports strong protection of SimSwap, also after real platform transmission. Independent evidence under compression is less favourable. A recent preprint (EOLT, arXiv 2512.07228) reports that on SimSwap DF-RAP is barely better than plain PGD (identity similarity ≈0.36 vs. ≈0.37). That result is scored only with ArcFace (the network the shields attack), groups JPEG with other compression types, uses 150 PGD steps against DF-RAP's 10, does not separate the shield's target from the attacker's, and has no public code. Newer shields exist (e.g. NullSwap, ICCV 2025), but no common benchmark establishes a state of the art; these works all respond by building stronger shields.</p>
+<div class="callout">
+  <span class="label">OUR APPROACH: ATTACKER-SIDE AUDIT OF DF-RAP</span>
+  <p>We take the complementary attacker's view and ask whether an adversary can <b>remove</b> an existing compression-aware shield: compression as a free first step, a learned purifier as the second. Purification of protective perturbations has been studied for artwork and diffusion protections (IMPRESS; Hönig et al.), but is underexplored for compression-robust face-swap shields. We add what prior evaluations lack: a protection curve per JPEG quality factor, independent face-recognition judges, and targets the shield was not optimised for. If a cheap purifier re-enables the swap, users of such shields have a false sense of security.</p>
+</div>
+
+<h2><span class="n">2</span>Research questions</h2>
+<p><b style="color:var(--accent);font-family:Inter">RQ1</b>&nbsp; To what extent does realistic social-media (JPEG) compression degrade DF-RAP's protection against SimSwap face swapping, including on targets the shield was not optimised for?</p>
+<p><b style="color:var(--accent);font-family:Inter">RQ2</b>&nbsp; Can a learned purifier remove the protection that survives compression, and at what cost to image quality?</p>
+<p>RQ1 is a controlled measurement; RQ2 is the novel contribution. Both outcomes are informative: if the purifier fails, DF-RAP is more robust than the defender-side results suggest.</p>
+
+<h2><span class="n">3</span>Methods</h2>
+<div class="flow">
+  <span>Source face $x$</span><i>→</i><span>Shield $x+\delta$</span><i>→</i><span>JPEG $J_q$</span><i>→</i><span class="hl">Purifier $P_\phi$ (RQ2)</span><i>→</i><span>SimSwap $S(\cdot,t)$</span><i>→</i><span>FaceNet / AdaFace / ArcFace</span>
+</div>
+
+<h3>3.1 System under test</h3>
+<ul>
+  <li><b>SimSwap</b> (224-px “people” checkpoint, as used by DF-RAP). ArcFace turns the source face into a 512-d identity vector $z_{id}$; the generator re-renders the target $t$ with that identity via AdaIN blocks. The generator receives only $t$ and $z_{id}$, so a shield on the source acts <b>entirely through the ArcFace identity vector</b>.</li>
+  <li><b>DF-RAP shield</b> (released code and ComGAN checkpoint, used unmodified). Per image, $L_\infty$ PGD on the source maximises the distortion of the swap obtained from the ComGAN-compressed shielded image; ComGAN draws a random JPEG quality factor from measured platform statistics at every step:
+  $$\delta^\star = \arg\max_{\|\delta\|_\infty \le \epsilon} \big\| S(\mathrm{ComG}(x+\delta), t_{sh}) - S(x, t_{sh}) \big\|_2^2$$
+  Code defaults: $\epsilon = 0.05$ on $[-1,1]$ (≈6.4/255), 10 iterations, step 0.01, random start. No network is trained; $\delta$ is computed per image.</li>
+  <li><b>Plain PGD reference</b>: the same attack without ComGAN, to isolate what compression-awareness adds.</li>
+  <li><b>PGD-EOT</b> (optional): the same loop with a differentiable JPEG in place of ComGAN, at a quality factor drawn from the same platform distribution as ComGAN's, same budget. It is DF-RAP without the learned part, so the comparison isolates what ComGAN's learning adds; it is also a best-case defender, since it is optimised against nearly the JPEG we evaluate with.</li>
+  <li><b>Shield target</b>: $\delta$ is computed once per source with a fixed target $t_{sh}$ (DF-RAP's <code>target.png</code>). A real user does not know the attacker's target, so the shield is evaluated on $t_{sh}$ (seen) and on 5 other targets (unseen).</li>
+</ul>
+
+<h3>3.2 Data</h3>
+<table>
+  <tr><th style="width:16%">Dataset</th><th style="width:34%">What it is</th><th style="width:20%">Role in DF-RAP</th><th>Role in our project</th></tr>
+  <tr><td><b>CelebA</b> (aligned)</td><td>202,599 web-crawled celebrity face images, ≈10,177 identities, 178×218, stored as JPEG.</td><td>Source of both training and test images.</td><td>Not used directly; provides identity and gender/age labels behind CelebA-HQ.</td></tr>
+  <tr><td><b>OSN-transmission mini CelebA</b></td><td>The 30,000 CelebA-HQ images at 256×256 (verified), 7,500 each uploaded to and downloaded from Facebook, Twitter, WeChat and Weibo, stored as (original, transmitted) pairs.</td><td><b>ComGAN's training data.</b></td><td>Not used: its images are CelebA-HQ itself (see below).</td></tr>
+  <tr><td><b>CelebA-HQ</b></td><td>30,000 images selected from CelebA, re-cropped and enhanced (Karras et al. 2018), 1024×1024. We use the CelebAMask-HQ release (high-quality JPEG, plus a mapping to CelebA files); downscaled to 256×256.</td><td>Not used for evaluation.</td><td class="ours">Our source and target images (all 30,000).</td></tr>
+</table>
+
+<h4>Why CelebA-HQ</h4>
+<ul>
+  <li><b>(Near-)uncompressed starting point.</b> CelebA files are small JPEGs, so our sweep would measure re-compression. CelebAMask-HQ files are high-quality 1024×1024 JPEGs, and the 4× downscale to 256 removes most block artefacts.</li>
+  <li><b>Identity labels</b> via the CelebA mapping, needed for identity-disjoint splits and threshold calibration (3.4).</li>
+</ul>
+
+<h4>Overlap with ComGAN's training set (checked, accepted)</h4>
+<p>The OSN-transmission originals <i>are</i> CelebA-HQ: 29,988 of the 30,000 images match by file name and pixels. Removing the overlap would leave 12 images, so <b>we keep all 30,000</b> and report it as a limitation. ComGAN models compression, not faces; $\delta$ is computed per image; evaluation uses real JPEG, never ComGAN. Any residual effect can only make the shield stronger on our images, which is conservative for our attacker-side claims.</p>
+
+<h4>Demographic matching</h4>
+<p>Swaps between faces of different gender, age or skin tone look unrealistic, and an attacker would choose a similar-looking target. Each image gets gender and age (CelebA's <code>Male</code>, <code>Young</code>) and ethnicity predicted by the pretrained FairFace classifier (4 classes); we report the resulting distribution. The 5 evaluation targets of each source match it on these three attributes and are a different person. The shield target $t_{sh}$ stays fixed.</p>
+
+<h4>Splits</h4>
+<ul>
+  <li><b>Test</b>: ≈500 sources, one per identity, each with $t_{sh}$ and 5 matched targets; fixed in <code>pairs.csv</code>.</li>
+  <li><b>Purifier</b> (RQ2): 10–20k training images plus a small validation set, all from identities disjoint from the test set.</li>
+</ul>
+
+<h3>3.3 Compression</h3>
+<p>We simulate platform compression with <b>standard JPEG (Pillow)</b> and assume it is representative of real platforms. JPEG quantises 8×8 block DCT coefficients, $\hat F(u,v) = \mathrm{round}\big(F(u,v)/Q_q(u,v)\big)$, with a quantisation table that grows as the quality factor $q$ drops and is largest at high frequencies, so low-amplitude high-frequency perturbations are rounded away first.</p>
+<ul>
+  <li>Sweep $q \in \{\text{none}, 95, 92, 90, 85, 80, 70, 50\}$; $q = 92$ (Facebook-like) and $q = 85$ (Twitter-like) are named points. Chroma subsampling fixed to 4:2:0; Pillow version recorded.</li>
+  <li>“none” is an 8-bit PNG round-trip. JPEG is applied to the source only; targets stay clean.</li>
+  <li><b>ComGAN is never used for evaluation</b>: the shield was optimised through it.</li>
+  <li><b>Resizing is out of scope</b>, as in DF-RAP. Platforms downscale large photos, which removes further perturbation, so real-world protection is likely lower than our estimates.</li>
+</ul>
+
+<h3 style="break-before: page">3.4 Metrics</h3>
+<p>For a pair $(x,t)$ and quality factor $q$: $sw_{cl} = S(J_q(x), t)$ is the unprotected swap and $sw_{sh} = S(J_q(x+\delta), t)$ the protected one. Similarities are cosine similarities of L2-normalised face embeddings from three judges: <b>FaceNet</b> (main, independent), <b>AdaFace</b> (independent, modern) and <b>ArcFace</b> (optimistic: the network the shield attacks). The judges are measuring instruments; agreement between the two independent ones makes conclusions robust.</p>
+<table>
+  <tr><th style="width:22%">Metric</th><th style="width:40%">Definition</th><th>Question answered</th></tr>
+  <tr><td><b>M1 Identity transfer</b></td><td>$s_{cl} = \cos(J(sw_{cl}), J(x))$<br>$s_{sh} = \cos(J(sw_{sh}), J(x))$, for judge $J$</td><td>Does the swap look like the source person? $s_{cl}$ is the achievable ceiling at this $q$.</td></tr>
+  <tr><td><b>Protection index</b> (main)</td><td>$\mathrm{PI}'(q) = \dfrac{\bar s_{cl}(q) - \bar s_{sh}(q)}{\bar s_{cl}(q) - \bar s_{imp}}$, means over pairs</td><td>Fraction of achievable identity transfer removed by the shield. $\bar s_{imp}$ is the matched-impostor mean, so PI′ ≈ 1 means “looks like a similar stranger” and ≈ 0 means broken.</td></tr>
+  <tr><td><b>Success rate</b> (headline)</td><td>Fraction of pairs with $s_{sh} &lt; \tau$; also reported for clean swaps</td><td>Would face verification reject the swap as the source? The clean-swap rate is the ceiling.</td></tr>
+  <tr><td><b>M2 Shield effect</b></td><td>$d = \cos(J(sw_{sh}), J(sw_{cl}))$; report $1 - \bar d(q)$</td><td>Did the shield change the swap's identity relative to the attacker's intended output at the same $q$?</td></tr>
+  <tr><td><b>Judge gap</b></td><td>$\mathrm{PI}'_{AF} - \mathrm{PI}'_{FN}$</td><td>How much protection is specific to the attacked network vs. visible to independent recognisers.</td></tr>
+  <tr><td><b>Prior-work metrics</b></td><td>Mean L1 $\|sw_{sh} - sw_{cl}\|_1$; DF-RAP's SimSwap defence success rate (ArcFace similarity &lt; 0.4)</td><td>Comparability with the DF-RAP paper.</td></tr>
+  <tr><td><b>Visibility / fidelity</b></td><td>PSNR, SSIM, LPIPS: $x$ vs. $x+\delta$; $x$ vs. purifier output</td><td>Is the shield invisible? Does purification preserve the image?</td></tr>
+</table>
+<p><b>Threshold calibration.</b> Each judge has its own similarity scale, so each gets its own threshold $\tau$, computed once on clean training-identity images. $\tau$ is set at a false-accept rate of $10^{-3}$: the 99.9th percentile of <i>impostor</i> scores, from pairs of different people matched on gender, age and ethnicity (similar-looking strangers are the hard case). We report the genuine-accept rate at $\tau$ (pairs of two photos of the same person) as a sanity check, and the matched-impostor mean gives $\bar s_{imp}$. Thresholds and the PI′ “broken” level (0.1) are fixed before the experiments; means come with bootstrap 95% confidence intervals.</p>
+
+<h3>3.5 Target generalisation (part of RQ1)</h3>
+<p>Because $\delta$ is optimised against $t_{sh}$, part of the protection may be specific to that target. We compare PI′ and success rate on $t_{sh}$ vs. the unseen targets, and plot PI′ against the similarity between each unseen target and $t_{sh}$. When comparing demographic groups we control for this similarity, since matched targets differ more from $t_{sh}$ for some groups.</p>
+
+<h3 style="break-before: page">3.6 Full pipeline</h3>
+<pre><span class="c"># ── 0. Setup (once) ─────────────────────────────────────────────────────</span>
+labels = CelebA {identity, Male, Young} + FairFace ethnicity        <span class="c"># per image</span>
+test_src, val_src, train_src = split_by_identity(CelebA_HQ_256)    <span class="c"># all 30k (overlap accepted)</span>
+pairs = for x in test_src: (x, t_sh) + 5 (x, t) with t matched to x, other identity  <span class="c"># pairs.csv</span>
+for J in [FN, ADA, AF]:                                            <span class="c"># on train identities</span>
+    tau[J]   = quantile(matched_impostor_sims[J], 0.999)          <span class="c"># FAR = 1e-3</span>
+    s_imp[J] = mean(matched_impostor_sims[J]);  log TAR(genuine_sims[J] >= tau[J])
+Q = [none, 95, 92, 90, 85, 80, 70, 50]
+
+<span class="c"># ── 1. Shields (once per source; nets frozen, only δ is optimised) ─────</span>
+for x in test_src:
+    x_adv[x] = png8(x + DF-RAP(x, t_sh));  x_pgd[x] = png8(x + PGD(x, t_sh))
+    x_eot[x] = png8(x + PGD_EOT(x, t_sh))                         <span class="c"># optional</span>
+    log visibility: PSNR/SSIM/LPIPS vs x
+
+<span class="c"># ── 2. RQ1: compression sweep ─────────────────────────────────────────</span>
+for (x, t) in pairs:
+  for q in Q:
+    sw_cl = S(J_q(x), t)                                          <span class="c"># C0 / C1</span>
+    for shield in [x_adv, x_pgd, x_eot]:
+      sw_sh = S(J_q(shield[x]), t)                                <span class="c"># C2 / C3</span>
+      for J in [FN, ADA, AF]:
+        s_cl = cos(J(sw_cl), J(x));  s_sh = cos(J(sw_sh), J(x));  d = cos(J(sw_sh), J(sw_cl))
+      log row(pair, t, seen = (t == t_sh), shield, q, judge, s_cl, s_sh, d, L1)
+
+aggregate per (shield, q, judge, seen/unseen): PI', success (shield and clean), 1 − d̄, CIs
+<span class="k">→ RQ1:</span>   PI'(q), success(q); breaking point = highest q with PI' &lt; 0.1
+<span class="k">→ RQ1b:</span>  seen vs unseen targets; PI' vs sim(t, t_sh)
+<span class="k">→ Check:</span> DF-RAP at q=none protects on t_sh: PI' 95% CI above 0 (FN and AF)
+
+<span class="c"># ── 3. RQ2: purifier training (train_src; checkpoint chosen on val_src) ─</span>
+for x in train_src:  store (x, png8(x + DF-RAP(x, t_sh)))         <span class="c"># setup A</span>
+train residual U-Net P_φ:
+    q ~ Q;  x̃ = J_q(x_adv)   (p ≈ 0.2: x̃ = J_q(x), keep clean images intact)
+    L = λ1·|P(x̃) − x|₁ + λ2·LPIPS(P(x̃), x) + λ3·(1 − cos(AF(P(x̃)), AF(x)))
+
+<span class="c"># ── 4. RQ2: evaluation on test pairs ──────────────────────────────────</span>
+B = [P_φ, extra JPEG, Gaussian blur, median, FBCNN, DiffPure]
+for (x, t) in pairs, q in Q, shield in [x_adv, x_pgd, x_eot], b in B:
+    sw_pu = S(b(J_q(shield[x])), t)        <span class="c"># C4/C5 (x_adv), C7 (x_pgd, x_eot: unseen shields)</span>
+    log s_pu, d_pu per judge; fidelity PSNR/SSIM/LPIPS(b(J_q(shield[x])), x)
+sanity: S(P_φ(J_q(x)), t) vs sw_cl                                <span class="c"># C6</span>
+<span class="k">→ RQ2:</span> PI'/success vs q: compressed (C3) vs compressed + purified (C4);
+       P_φ vs baselines at q = 92, 85; transfer to unseen shields; fidelity cost</pre>
+
+<h3>3.7 Conditions</h3>
+<table>
+  <tr><th style="width:8%">ID</th><th style="width:34%">Source fed to SimSwap</th><th>Purpose</th></tr>
+  <tr><td>C0</td><td>$x$</td><td>Upper bound of identity transfer.</td></tr>
+  <tr><td>C1</td><td>$J_q(x)$</td><td>Control: compression alone; reference $s_{cl}$ for PI′ and M2.</td></tr>
+  <tr><td>C2</td><td>$x+\delta$</td><td>Shield without compression; reproduction check.</td></tr>
+  <tr><td>C3</td><td>$J_q(x+\delta)$</td><td><b>RQ1</b>: passive degradation, per shield, seen vs. unseen targets.</td></tr>
+  <tr><td>C4</td><td>$P_\phi(J_q(x+\delta))$</td><td><b>RQ2</b>: active removal.</td></tr>
+  <tr><td>C5</td><td>$b(J_q(x+\delta))$, $b \in$ baselines</td><td>Is a learned purifier needed?</td></tr>
+  <tr><td>C6</td><td>$P_\phi(J_q(x))$</td><td>Sanity: purifier does not damage clean images.</td></tr>
+  <tr><td>C7</td><td>$P_\phi(J_q(x+\delta'))$, $\delta'$ ∈ {PGD, PGD-EOT}</td><td>Generalisation to shields not seen in training.</td></tr>
+</table>
+
+<h3>3.8 Purifier</h3>
+<p><b>Threat model.</b> DF-RAP is public, so the attacker shields their <i>own</i> face images to obtain (shielded, clean) training pairs; the victim's original photo is never available. At inference the purifier sees only the compressed, shielded photo. The identity-disjoint split simulates this. <b>Model.</b> A U-Net (encoder–decoder with skip connections) at 256×256 that predicts the perturbation as a residual. Shields are generated once and JPEG-compressed on the fly with a random $q$; the ArcFace loss term targets the channel SimSwap reads, while evaluation relies on FaceNet and AdaFace. <b>Shields.</b> Setup A (main): train on DF-RAP, test on DF-RAP, PGD and PGD-EOT. Setup B (stretch): train on a mix of shields. Leave-one-out is future work. <b>Baselines</b>: extra JPEG, Gaussian/median blur, FBCNN (JPEG-artefact removal) and DiffPure (diffusion purification).</p>
+
+<h2><span class="n">4</span>Plan</h2>
+<table>
+  <tr><th style="width:9%">Phase</th><th style="width:57%">Work</th><th>Exit criterion</th></tr>
+  <tr><td>1</td><td>Demographic labels; <code>pairs.csv</code> with matched targets; $\tau$ calibration for the three judges; metrics; C0–C2.</td><td>Without compression, on $t_{sh}$: PI′ 95% CI above 0 for FaceNet and ArcFace.</td></tr>
+  <tr><td>2</td><td>JPEG sweep (C1, C3) for DF-RAP and plain PGD; seen vs. unseen targets.</td><td>PI′ / success-vs-$q$ curves with CIs (RQ1).</td></tr>
+  <tr><td>3</td><td>Purifier training data; U-Net (setup A); baselines; C4–C7.</td><td>Purifier vs. baselines comparison (RQ2).</td></tr>
+  <tr><td>S</td><td>Stretch: PGD-EOT; purifier setup B; FFHQ as a second test set; downscale→JPEG; real-upload checks.</td><td>As time allows.</td></tr>
+</table>
+
+<h2><span class="n">5</span>Limitations</h2>
+<ul>
+  <li>Test images overlap ComGAN's training set (accepted, 3.2); the shields may behave differently on photos ComGAN has never seen.</li>
+  <li>Compression is JPEG only; platform resizing and transcoding are not modelled, which likely overstates protection.</li>
+  <li>One fixed shield target, as in DF-RAP's code; shields optimised over several targets are a defender-side improvement and out of scope.</li>
+  <li>Demographic attributes are classifier predictions, used only to build realistic pairs; CelebA-HQ is demographically skewed, so some groups are small.</li>
+  <li>The purifier assumes white-box access to the shield algorithm (but not to the victim's photo).</li>
+</ul>
+
+<h2><span class="n">6</span>Open questions for the supervisor</h2>
+<ol>
+  <li>Shield target: is computing $\delta$ once per source with a fixed $t_{sh}$ and evaluating on unseen targets the right protocol, or should $\delta$ be computed per (source, target) pair as a best case?</li>
+  <li>Is a purifier trained with white-box access to DF-RAP an acceptable threat model, or should the main result be on an unseen shield?</li>
+  <li>Is PGD-EOT a sufficient stronger defender, given that EOLT and NullSwap have no public code?</li>
+  <li>Any requirements for reporting an attack on a privacy protection (e.g. not releasing purifier weights)?</li>
+  <li>Is it acceptable to keep the overlap with ComGAN's training set (3.2)?</li>
+</ol>
+
+<h2><span class="n">7</span>References</h2>
+<ol class="refs">
+  <li>Qu, Xi, Lu, Luo, Wang, Li. <i>DF-RAP: A Robust Adversarial Perturbation for Defending against Deepfakes in Real-world Social Network Scenarios.</i> IEEE TIFS, 2024.</li>
+  <li><i>Towards Robust Protective Perturbation against DeepFake Face Swapping</i> (EOLT). arXiv:2512.07228, 2025.</li>
+  <li>Wang et al. <i>NullSwap: Proactive Identity Cloaking Against Deepfake Face Swapping.</i> ICCV, 2025.</li>
+  <li>Chen, Chen, Ni, Ge. <i>SimSwap: An Efficient Framework for High Fidelity Face Swapping.</i> ACM MM, 2020.</li>
+  <li>Deng et al. <i>ArcFace.</i> CVPR, 2019 · Schroff et al. <i>FaceNet.</i> CVPR, 2015 · Kim, Jain, Liu. <i>AdaFace.</i> CVPR, 2022.</li>
+  <li>Madry et al. <i>Towards Deep Learning Models Resistant to Adversarial Attacks</i> (PGD). ICLR, 2018 · Athalye et al. <i>Synthesizing Robust Adversarial Examples</i> (EOT). ICML, 2018.</li>
+  <li>Hönig, Rando, Carlini, Tramèr. <i>Adversarial Perturbations Cannot Reliably Protect Artists from Generative AI.</i> ICLR, 2025 · Cao et al. <i>IMPRESS.</i> NeurIPS, 2023.</li>
+  <li>Ronneberger, Fischer, Brox. <i>U-Net.</i> MICCAI, 2015 · Zhang et al. <i>LPIPS.</i> CVPR, 2018.</li>
+  <li>Jiang, Zhang, Timofte. <i>FBCNN.</i> ICCV, 2021 · Nie et al. <i>DiffPure.</i> ICML, 2022.</li>
+  <li>Liu et al. <i>CelebA.</i> ICCV, 2015 · Karras et al. <i>Progressive Growing of GANs</i> (CelebA-HQ). ICLR, 2018 · Lee et al. <i>MaskGAN</i> (CelebAMask-HQ). CVPR, 2020 · Kärkkäinen, Joo. <i>FairFace.</i> WACV, 2021.</li>
+</ol>
+
+</body>
+</html>
