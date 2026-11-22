@@ -19,6 +19,7 @@ Usage:
     x_adv = api.shield(x, t, simG, ComG, ComG_woj, comgan=True, seed=0)   # DF-RAP
     x_pgd = api.shield(x, t, simG, ComG, ComG_woj, comgan=False, seed=0)  # plain PGD reference
     sw = api.swap(x_adv, t, simG)
+    # PGD-EOT (third shield, DiffJPEG instead of ComGAN): see shields.py, which uses DiffJPEG / QF_TXT from here.
 """
 import sys
 from pathlib import Path
@@ -31,12 +32,12 @@ from PIL import Image
 from torchvision import transforms as T
 
 ROOT = Path(__file__).resolve().parents[1]
-DFRAP = ROOT / "DF_RAP"
+DFRAP = ROOT / "external" / "DF_RAP"   # upstream repo, set up by scripts/setup_dfrap.sh
 SIMSWAP_G = DFRAP / "SimSwap" / "checkpoints" / "people" / "latest_net_G.pth"
 ARCFACE = DFRAP / "SimSwap" / "arcface_model" / "arcface_checkpoint.tar"
 COMGAN = DFRAP / "checkpoints" / "ComGAN" / "ComG_model.pt"
 T_SH = DFRAP / "data" / "simswap_target" / "target.png"   # DF-RAP's target, used to compute every shield
-OSN_ORIGINALS = DFRAP / "data" / "OSN-transmission_mini_CelebA" / "original_images"   # ComGAN's training images
+QF_TXT = DFRAP / "data" / "qf.txt"   # ComGAN's JPEG quality distribution: line 1 = QFs (100 = no JPEG), line 2 = freqs
 EPSILON = 0.05
 
 # DF_RAP's modules import each other as top-level packages (`utils`, `net`, `deepfakes`), and the pickled ArcFace
@@ -48,6 +49,7 @@ for _p in (DFRAP / "SimSwap", DFRAP):
 from attack import adv_attack, device as _dfrap_device          # noqa: E402  (DF_RAP)
 from deepfakes import simswap_fake                               # noqa: E402  (DF_RAP)
 from SimSwap.models.fs_networks import Generator_Adain_Upsample  # noqa: E402  (DF_RAP's SimSwap copy)
+from DiffJPEG.DiffJPEG import DiffJPEG                           # noqa: E402,F401  (DF_RAP; used by shields.py)
 
 # DF_RAP fixes its device at import time (cuda if available, else cpu), e.g. inside ComGAN's JPEG block.
 # Everything must live on that same device, so it is not configurable.

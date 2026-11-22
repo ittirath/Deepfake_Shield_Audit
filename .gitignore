@@ -1,13 +1,19 @@
 # --- Data, weights & generated images (too large / licensed → local only) ---
-data/
+# everything in data/ is ignored except the FairFace labels (one-off, weights deleted afterwards: PROJECT.md §4.2)
+data/*
+!data/celebahq_256/
+data/celebahq_256/*
+!data/celebahq_256/_demographics.csv
 *.onnx
 *.pth
 *.pt
 *.ckpt
 
 # --- External code, weights & data (set up by scripts/setup_dfrap.sh) ---
-DF_RAP/
+# external/DF_RAP/ and external/AdaFace/: upstream repos at pinned commits + their weights
 external/
+# old location of DF_RAP (before 2026-11-22), moved by setup_dfrap.sh; kept ignored for un-migrated checkouts
+/DF_RAP/
 
 # --- Python ---
 __pycache__/

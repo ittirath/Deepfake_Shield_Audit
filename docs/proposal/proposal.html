@@ -107,7 +107,7 @@
 <p>The OSN-transmission originals <i>are</i> CelebA-HQ: 29,988 of the 30,000 images match by file name and pixels. Removing the overlap would leave 12 images, so <b>we keep all 30,000</b> and report it as a limitation. ComGAN models compression, not faces; $\delta$ is computed per image; evaluation uses real JPEG, never ComGAN. Any residual effect can only make the shield stronger on our images, which is conservative for our attacker-side claims.</p>
 
 <h4>Demographic matching</h4>
-<p>Swaps between faces of different gender, age or skin tone look unrealistic, and an attacker would choose a similar-looking target. Each image gets gender and age (CelebA's <code>Male</code>, <code>Young</code>) and ethnicity predicted by the pretrained FairFace classifier (4 classes); we report the resulting distribution. The 5 evaluation targets of each source match it on these three attributes and are a different person. The shield target $t_{sh}$ stays fixed.</p>
+<p>Swaps between faces of different gender, age or skin tone look unrealistic, and an attacker would choose a similar-looking target. Each image gets gender and age (CelebA's <code>Male</code>, <code>Young</code>) and ethnicity predicted by the pretrained FairFace classifier (White, Black, Asian, Indian; where its 4- and 7-class models disagree, about 13&nbsp;% of identities, we resolve the label by manual inspection, which adds a Hispanic group and drops 34 ambiguous identities); we report the resulting distribution. The 5 evaluation targets of each source match it on these three attributes and are a different person. The shield target $t_{sh}$ stays fixed.</p>
 
 <h4>Splits</h4>
 <ul>

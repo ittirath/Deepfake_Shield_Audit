@@ -1,4 +1,4 @@
-"""Setup check: the SimSwap half of DF_RAP/demo.ipynb (StarGAN skipped), run through src/dfrap_api.py.
+"""Setup check: the SimSwap half of external/DF_RAP/demo.ipynb (StarGAN skipped), run through src/dfrap_api.py.
 
 Builds a plain-PGD and a DF-RAP (ComGAN) shield for DF_RAP's demo face, swaps it onto DF_RAP's
 target with SimSwap, and also swaps the authors' Facebook-transmitted shields.

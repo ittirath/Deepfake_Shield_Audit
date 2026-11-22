@@ -4,11 +4,11 @@ We audit DF-RAP against SimSwap under compression, and train a U-Net to strip th
 Project context, methods and decisions: [PROJECT.md](PROJECT.md). Short proposal for the supervisor: [docs/proposal/proposal.pdf](docs/proposal/proposal.pdf) (source: `proposal.html`).
 
 ## Pipeline
-CelebA-HQ (256) -> DF-RAP (shield) -> JPEG compression -> U-Net (purify) -> SimSwap -> FaceNet / ArcFace (score)
+CelebA-HQ (256) -> DF-RAP (shield) -> JPEG compression -> U-Net (purify) -> SimSwap -> FaceNet / AdaFace / ArcFace (score)
 
 ## Setup
 
-Requirements: Linux (or WSL2), ~25 GB of disk, an **NVIDIA GPU** recommended (~3 GB VRAM).
+Requirements: Linux (or WSL2), ~15 GB of disk, an **NVIDIA GPU** recommended (~3 GB VRAM).
 Everything also runs on CPU through `src/dfrap_api.py`, which is fine for small tests but too slow for the experiments.
 
 Target layout. Only our own code and results are tracked; everything else is git-ignored:
@@ -17,20 +17,23 @@ Target layout. Only our own code and results are tracked; everything else is git
 deepfake-shield-audit/
 ├── PROJECT.md  README.md  requirements.txt
 ├── docs/proposal/  proposal.html (source) · proposal.pdf
-├── scripts/  setup_dfrap.sh · prepare_celebahq.py · smoke_test.py
+├── scripts/  setup_dfrap.sh · prepare_celebahq.py · annotate_demographics.py · smoke_test.py
 ├── src/      dfrap_api.py   ← the only module that imports DF_RAP
-│             compression.py (JPEG) · metrics.py (FaceNet / ArcFace)
-├── notebooks/ 01_baseline_visual.ipynb
+│             compression.py (JPEG) · metrics.py (FaceNet / AdaFace / ArcFace) · shields.py (PGD-EOT)
+│             demographics.py (final ethnicity per person)
+├── notebooks/ 01_baseline_visual.ipynb · 02_demographic_labels.ipynb (FairFace conflicts → final ethnicity)
 ├── results/                 ← result CSVs + final figures (committed)
-├── DF_RAP/                  ← upstream repo, set up by scripts/setup_dfrap.sh (ignored)
-│   ├── checkpoints/ComGAN/ComG_model.pt
-│   ├── SimSwap/arcface_model/arcface_checkpoint.tar
-│   ├── SimSwap/checkpoints/people/latest_net_G.pth   (+ the other files of that folder)
-│   └── data/OSN-transmission_mini_CelebA/            (ComGAN's training set = CelebA-HQ, see PROJECT.md §4.2)
-└── data/                    ← ignored
+├── external/                ← ignored: upstream repos at pinned commits, set up by scripts/setup_dfrap.sh, never edited
+│   ├── AdaFace/             judge (only net.py is used) + pretrained/adaface_ir101_webface12m.ckpt
+│   └── DF_RAP/              the audited shield
+│       ├── checkpoints/ComGAN/ComG_model.pt
+│       ├── SimSwap/arcface_model/arcface_checkpoint.tar
+│       └── SimSwap/checkpoints/people/latest_net_G.pth   (+ the other files of that folder)
+└── data/                    ← ignored, except data/celebahq_256/_demographics.csv
     ├── CelebAMask-HQ/       CelebA-HQ-img/ (30k × 1024²) + CelebA-HQ-to-CelebA-mapping.txt
     ├── celeba/Anno/         identity_CelebA.txt · list_attr_celeba.txt
     └── celebahq_256/        our 256×256 PNGs + _index.csv (made by prepare_celebahq.py)
+                             + _demographics.csv (FairFace ethnicity + CelebA gender/age, committed)
 ```
 
 ### 1. Environment
@@ -46,29 +49,50 @@ pip freeze > results/env_used.txt                     # record exact versions (P
 Do not install unpinned packages into this env (`pip install facenet-pytorch` without a version, for example):
 recent versions upgrade torch/numpy and break DF_RAP.
 
-### 2. Clone DF_RAP
+### 2. Clone the upstream code: DF_RAP and AdaFace
 
 ```bash
 bash scripts/setup_dfrap.sh
 ```
 
-The first run clones DF_RAP at the pinned commit into `DF_RAP/`, then stops with `✘ missing ...`.
-That is expected. The weights go *inside* `DF_RAP/`, so it has to exist first.
+The first run clones two repositories at pinned commits into `external/` (git-ignored; used as released, never edited):
 
-### 3. Download the DF-RAP weights and dataset (manual, Google Drive / GitHub)
+| Repository | Role in the project | Folder |
+|---|---|---|
+| [DF_RAP](https://github.com/ZOMIN28/DF_RAP) | The audited shield; also ships SimSwap, ComGAN and DiffJPEG | `external/DF_RAP/` |
+| [AdaFace](https://github.com/mk-minchul/AdaFace) | Second independent face recogniser (judge); we only use its `net.py` | `external/AdaFace/` |
+
+It then stops with `✘ missing ...`. That is expected: the weights of step 3 go *inside* these two folders, so they have
+to exist first. Don't create them by hand before this run (the clone would then fail; the script tells you if so).
+(Older checkouts had `DF_RAP/` at the project root: the script moves it into `external/` with its weights and data.)
+
+### 3. Download the weights (manual, Google Drive)
+
+**DF-RAP** (shield, SimSwap, SimSwap's ArcFace = the optimistic judge, ComGAN):
 
 | What | Link | Put it at |
 |---|---|---|
-| ComGAN & PertG | [Drive file](https://drive.google.com/file/d/18opqlLzn5MCTboKkwcq58sSdkxKE3WOU/view?usp=drive_link) | `DF_RAP/checkpoints/checkpoints.zip` |
-| ArcFace | [SimSwap (old) Drive folder](https://drive.google.com/drive/folders/1tGqLa87UogpMoDbzthsclIcL52-jHbk_?usp=drive_link) | `DF_RAP/SimSwap/arcface_model/arcface_checkpoint.tar`. **Do not extract**: despite the `.tar`, it is a PyTorch file |
-| SimSwap generator | same Drive folder | `DF_RAP/SimSwap/checkpoints/people/` (folder with `latest_net_G.pth`, `latest_net_D1/D2.pth`, `opt.txt`, …) |
-| OSN-transmission mini CelebA (5.5 GB) | [GitHub](https://github.com/ZOMIN28/OSN-transmission_mini_CelebA) | `DF_RAP/data/OSN-transmission_mini_CelebA.zip` |
+| ComGAN & PertG | [Drive file](https://drive.google.com/file/d/18opqlLzn5MCTboKkwcq58sSdkxKE3WOU/view?usp=drive_link) | `external/DF_RAP/checkpoints/checkpoints.zip` |
+| ArcFace | [SimSwap (old) Drive folder](https://drive.google.com/drive/folders/1tGqLa87UogpMoDbzthsclIcL52-jHbk_?usp=drive_link) | `external/DF_RAP/SimSwap/arcface_model/arcface_checkpoint.tar`. **Do not extract**: despite the `.tar`, it is a PyTorch file |
+| SimSwap generator | same Drive folder | `external/DF_RAP/SimSwap/checkpoints/people/` (folder with `latest_net_G.pth`, `latest_net_D1/D2.pth`, `opt.txt`, …) |
 
 - Leave the zips as they are: `setup_dfrap.sh` extracts them to the right place.
 - Use the **Google Drive "old" SimSwap weights**, not the SimSwap GitHub release: DF_RAP's code expects that ArcFace format.
   The script checks SHA-256 sums and will reject other versions.
-- The OSN dataset goes in `DF_RAP/data/`, **not** `DF_RAP/SimSwap/data/`.
 - StarGAN weights are not needed (not part of this project).
+
+**AdaFace** (second independent judge):
+
+| What | Link | Put it at |
+|---|---|---|
+| AdaFace IR-101 WebFace12M (1.5 GB) | [Drive file](https://drive.google.com/file/d/1dswnavflETcnAuplZj1IOKKP0eM8ITgT/view?usp=sharing) (row "R100 WebFace12M" of the [AdaFace README](https://github.com/mk-minchul/AdaFace)) | `external/AdaFace/pretrained/adaface_ir101_webface12m.ckpt` (create `pretrained/`) |
+
+- The file is a training checkpoint, mostly the classification head. On first use `src/metrics.py` extracts the
+  recognition backbone into `adaface_ir101_webface12m_backbone.pt` (~250 MB) next to it, so later loads are fast.
+- The script checks its SHA-256 (an interrupted Drive download is the usual cause of a mismatch).
+
+The third judge, **FaceNet**, needs no manual download: `facenet-pytorch` fetches its weights (~110 MB) to
+`~/.cache/torch` on first use.
 
 ### 4. Download our dataset: CelebA-HQ (manual)
 
@@ -80,12 +104,11 @@ That is expected. The weights go *inside* `DF_RAP/`, so it has to exist first.
 
 - We use CelebAMask-HQ as the source of CelebA-HQ because it also contains `CelebA-HQ-to-CelebA-mapping.txt`, which links
   every CelebA-HQ image to its CelebA file. That gives the identity of each image (for identity-disjoint splits).
-- No need to check the overlap with ComGAN's training set: we already did. The OSN set *is* CelebA-HQ (29,988 / 30,000
-  images), and we keep all images on purpose (PROJECT.md §4.2).
+- DF-RAP's OSN-transmission dataset (ComGAN's training set) is **not** needed. We used it once to check its overlap with
+  CelebA-HQ: it *is* CelebA-HQ (29,988 / 30,000 images), and we keep all images on purpose (PROJECT.md §4.2).
 - Leave the zip as it is (`setup_dfrap.sh` extracts it). The masks in it are not used.
 - From CelebA we only need these two annotation files. The CelebA images themselves (`img_align_celeba.zip`) are not needed.
-- Everything runs in the single `dfrap` env, including the later FairFace and AdaFace models (their weights will be added to
-  this table when the code that uses them lands).
+- Everything runs in the single `dfrap` env, including AdaFace and FairFace.
 
 ### 5. Finish the setup and build the 256×256 image set
 
@@ -95,7 +118,21 @@ python scripts/prepare_celebahq.py        # → data/celebahq_256/*.png + _index
 ```
 
 Both are safe to re-run. `setup_dfrap.sh` also tells DF_RAP's own git to ignore the downloads, so VS Code's view of
-the `DF_RAP` repository only shows real edits to its code (there should be none: we use DF_RAP as released).
+the `external/DF_RAP` repository only shows real edits to its code (there should be none: we use DF_RAP as released).
+
+### Demographic labels (already in the repo)
+
+`data/celebahq_256/_demographics.csv` holds, per image, CelebA's gender/age and the ethnicity predicted by the
+[FairFace](https://github.com/joojs/fairface) classifier (4- and 7-class models, one label per person). It is raw model output: the final
+label used for matched pairs is `demographics.load_demographics()["ethnicity"]` (`src/demographics.py`), where the
+conflicts between the two models are resolved by rules set by manual inspection (`notebooks/02_demographic_labels.ipynb`). It is committed, so **you don't need FairFace**. To regenerate it (method: PROJECT.md §4.2):
+
+| What | Link | Put it at | SHA-256 |
+|---|---|---|---|
+| FairFace 4-class | [Drive file](https://drive.google.com/file/d/1fUJSLseDpgilArB_YKep9PnsR7QrPW5I/view) | `external/FairFace/fairface_alldata_4race_20191111.pt` | `c6b3494eb17d1f02a9c9e0931cb03d0f1be80a2b7400ff6b8e20e6ec435deef3` |
+| FairFace 7-class (comparison only) | [Drive file](https://drive.google.com/file/d/11y0Wi3YQf21a_VcspUV4FwqzhMcfaVAB/view) | `external/FairFace/res34_fair_align_multi_7_20190809.pt` | `37f2e74c0e7da196f8edd7dae0c88cffdbef7923beebebcc27381f0ad0fdb2c1` |
+
+then `python scripts/annotate_demographics.py` (a few minutes on GPU). No extra packages: dlib is not needed.
 
 ### 6. Verify
 
@@ -108,13 +145,14 @@ ArcFace identity similarities of `clean 0.723 | fb: pgd 0.672 | fb: DF-RAP 0.334
 computed `pgd` / `DF-RAP` shields (these vary slightly between runs and devices). In words: both shields break the swap,
 Facebook compression erases plain PGD, and DF-RAP survives it.
 
-Then open `notebooks/01_baseline_visual.ipynb` with the `dfrap` kernel and run all cells (~1 min on GPU). It shows swaps
-of 3 CelebA-HQ sources (clean / PGD / DF-RAP) at several JPEG qualities, scored with FaceNet and ArcFace. The first run
-downloads the FaceNet weights (~110 MB, to `~/.cache/torch`).
+Then open `notebooks/01_baseline_visual.ipynb` with the `dfrap` kernel and run all cells (~2 min on GPU). It shows swaps
+of 3 CelebA-HQ sources (clean / PGD / DF-RAP / PGD-EOT) at the 8 JPEG qualities of the sweep, scored with FaceNet,
+AdaFace and ArcFace. The first run downloads the FaceNet weights (~110 MB, to `~/.cache/torch`) and caches AdaFace's
+backbone next to its checkpoint.
 
-You can also open `DF_RAP/demo.ipynb` with the `dfrap` kernel (GPU only). Its StarGAN lines (`stargan_model()`,
+You can also open `external/DF_RAP/demo.ipynb` with the `dfrap` kernel (GPU only). Its StarGAN lines (`stargan_model()`,
 `stargan_*`) fail because we don't download StarGAN; comment them out. Note that it overwrites the example images in
-`DF_RAP/data/images/adv/`.
+`external/DF_RAP/data/images/adv/`.
 
 ## Using DF_RAP from our code
 

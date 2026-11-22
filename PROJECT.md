@@ -84,18 +84,18 @@ RGB → YCbCr → chroma subsampling (usually 4:2:0) → 8×8 block DCT → quan
 
 ### 3.5 PGD-EOT (optional third shield)
 - **EOT** (Expectation over Transformation, Athalye et al. 2018): maximise the loss *in expectation* over random transformations, $\max_\delta \mathbb{E}_{T}\big[\mathcal{L}(S(T(x+\delta),t))\big]$, estimated by sampling one (or a few) $T$ per PGD step.
-- **Here:** $T$ = differentiable JPEG (`DiffJPEG`, already in DF_RAP) at a QF drawn from **the same distribution as ComGAN's PDJB**: `DF_RAP/data/qf.txt` (QF 71–100 with the measured platform frequencies; 100 = no JPEG). Same loss, ε = 0.05, step 0.01, **10 steps**, random start as DF-RAP → equal compute (`n_samples=1`).
+- **Here:** $T$ = differentiable JPEG (`DiffJPEG`, already in DF_RAP) at a QF drawn from **the same distribution as ComGAN's PDJB**: `external/DF_RAP/data/qf.txt` (QF 71–100 with the measured platform frequencies; 100 = no JPEG). Same loss, ε = 0.05, step 0.01, **10 steps**, random start as DF-RAP → equal compute (`n_samples=1`).
 - Interpretation: plain PGD ($T$ = identity) → DF-RAP ($T$ = ComGAN: learned U-Net + DiffJPEG) → PGD-EOT ($T$ = DiffJPEG only). With the **same QF distribution**, the DF-RAP vs PGD-EOT difference isolates what ComGAN's *learning* adds over plain JPEG maths. (A wider QF range, e.g. down to 50, would change two things at once: optional variant only, clearly labelled.)
 - **Best-case defender caveat:** DiffJPEG uses standard JPEG tables, i.e. almost what we evaluate with (Pillow) → state it in the report. Note that neither shield optimises for $q < 71$, so the low end of our sweep is unseen by both.
-- Implementation sketch in `src/shields.py` (via `dfrap_api`): copy the SimSwap branch of `LinfPGDAttack.perturb`, replace `self.ComG(X)` by `rand_jpeg(X)`; the swap must be differentiable — not `simswap_fake`, which runs under `no_grad`. Sample with torch (as ComGAN does) so `seed=` covers it:
+- **Implemented** in `src/shields.py` (`pgd_eot`, `RandomDiffJPEG`; DiffJPEG and `qf.txt` reached via `dfrap_api`): copy the SimSwap branch of `LinfPGDAttack.perturb`, replace `self.ComG(X)` by `rand_jpeg(X)`; the swap must be differentiable — not `simswap_fake`, which runs under `no_grad`. Sample with torch (as ComGAN does) so `seed=` covers it:
 ```python
-freq, qf = [[float(v) for v in l.split(",")] for l in open(DFRAP / "data" / "qf.txt")]   # line 1 freqs, line 2 QFs
+qf, freq = [[float(v) for v in l.split(",")] for l in open(DFRAP / "data" / "qf.txt")]   # line 1 QFs, line 2 freqs
 _jpeg = {int(q): DiffJPEG(256, 256, differentiable=True, quality=int(q)).to(dev) for q in qf if q < 100}
-def rand_jpeg(x):                       # x in [-1, 1]; DiffJPEG works in [0, 1]
+def rand_jpeg(x):                       # x in [-1, 1]; DF_RAP's DiffJPEG takes [0, 1] and RETURNS [-1, 1]
     q = int(qf[torch.multinomial(torch.tensor(freq), 1).item()])
-    return x if q == 100 else _jpeg[q]((x + 1) / 2) * 2 - 1
+    return x if q == 100 else _jpeg[q]((x + 1) / 2)   # no rescale (decompression.py already maps to [-1, 1])
 ```
-- Checks: print DiffJPEG output min/max once; PSNR(rand_jpeg(x) at q=71, x) must drop clearly; the sampled QF histogram must match `qf.txt`.
+- Checks (done 2026-11-22): DiffJPEG output in [-1, 1]; PSNR at q=71 = 34.1 dB (Pillow: 33.3 dB); sampled QF histogram matches `qf.txt`; L∞ = ε; ≈2 s per shield on the GTX 1660 Ti.
 
 ### 3.6 Face verification thresholds (τ) — background
 - A face recogniser maps a face to an embedding; two faces are declared "same person" if $\cos \ge \tau$.
@@ -135,7 +135,7 @@ Source x → shield x+δ → JPEG J_q → [Purifier P_φ (RQ2)] → SimSwap S(·
 | Dataset | What it is | Role in DF-RAP | Role in our project |
 |---|---|---|---|
 | **CelebA** (aligned) | 202,599 web-crawled celebrity faces, ≈10,177 identities, 178×218, stored as JPEG | Source of train and test images | Not used directly; provides identity labels (`identity_CelebA.txt`) and gender/age attributes (`list_attr_celeba.txt`) behind CelebA-HQ |
-| **OSN-transmission mini CelebA** | The 30,000 CelebA-HQ images at 256×256 (verified, see below); 7,500 each uploaded/downloaded via Facebook, Twitter, WeChat, Weibo; (original, transmitted) pairs; each original went through **one** platform | **ComGAN's training data** | Not used in the main experiments (overlap accepted, see below). *(Supplementary: JPEG-fit check, §7)* |
+| **OSN-transmission mini CelebA** | The 30,000 CelebA-HQ images at 256×256 (verified, see below); 7,500 each uploaded/downloaded via Facebook, Twitter, WeChat, Weibo; (original, transmitted) pairs; each original went through **one** platform | **ComGAN's training data** | Not used: only for the one-off overlap check below (data deleted locally 2026-11-22; S2 dropped) |
 | **CelebA-HQ** | 30,000 images selected from CelebA, re-cropped and enhanced (Karras et al. 2018), 1024×1024; we use the CelebAMask-HQ release (high-quality JPEG + mapping to CelebA) | Not used | **Our source and target images**, downscaled to 256×256 |
 
 **Why CelebA-HQ**
@@ -153,10 +153,10 @@ Why this is acceptable (state it as a limitation in the report):
 - Our evaluation compresses with real Pillow JPEG, never ComGAN (§4.3). SimSwap, FaceNet and ArcFace were not trained on the OSN set. (Our purifier does train on CelebA-HQ, but on identities disjoint from the test set, as planned.)
 - Any residual effect (ComGAN approximating compression slightly better on images it was trained on) can only make DF-RAP's shield *stronger* on our images. That favours the defender, so it is conservative for our attacker-side claims, the same direction as §4.3.
 
-Re-check it (prints 29988):
+Re-check it (prints 29988; needs the OSN set re-downloaded from github.com/ZOMIN28/OSN-transmission_mini_CelebA into `external/DF_RAP/data/`):
 ```bash
 comm -12 <(awk 'NR>1{sub(/\.jpg$/,"",$3); print $3}' data/CelebAMask-HQ/CelebA-HQ-to-CelebA-mapping.txt | sort) \
-         <(ls DF_RAP/data/OSN-transmission_mini_CelebA/original_images | sed 's/\.png$//' | sort) | wc -l
+         <(ls external/DF_RAP/data/OSN-transmission_mini_CelebA/original_images | sed 's/\.png$//' | sort) | wc -l
 ```
 
 **Purifier (RQ2): no data leakage, but a distribution-shift caveat.** Leakage means information about test images
@@ -177,7 +177,16 @@ unknown, and for RQ2 so is the direction of any bias. Measured by supplementary 
 (With a one-photo-per-person dataset the first and last come for free, but τ calibration still needs a labelled set.)
 
 **Demographic labels and matched pairs** (`scripts/annotate_demographics.py` → `data/celebahq_256/_demographics.csv`)
-- Gender = CelebA `Male`; age = CelebA `Young` (2 groups); ethnicity = **FairFace 4-class** classifier (White, Black, Asian, Indian), pretrained ResNet-34 from `dchen236/FairFace` (`res34_fair_align_multi_4_20190809.pt`, Google Drive). Skip their dlib detection (faces already aligned); resize 224, ImageNet normalisation; **check the output slicing against their `predict.py`** (race / gender / age logits); spot-check ~50 predictions. Runs in the `dfrap` env (plain torchvision ResNet-34). Gender/age come from `data/celeba/Anno/list_attr_celeba.txt`.
+- Gender = CelebA `Male`; age = CelebA `Young` (2 groups), from `data/celeba/Anno/list_attr_celeba.txt`. Ethnicity = **FairFace 4-class** classifier (White, Black, Asian, Indian), done 2026-11-22:
+  - Weights (Google Drive links in the `joojs/fairface` README): `fairface_alldata_4race_20191111.pt` (SHA-256 `c6b3494e…5deef3`) for the labels, and the 7-class `res34_fair_align_multi_7_20190809.pt` (SHA-256 `37f2e74c…0fdb2c1`) for comparison only. Both are plain torchvision ResNet-34 state dicts with an **18-output** head (not 15).
+  - Inference follows `predict.py` of `dchen236/FairFace` @ `74b4f93`: race = outputs `[:4]` (4-class model) / `[:7]` (7-class: White, Black, Latino_Hispanic, East Asian, Southeast Asian, Indian, Middle Eastern); 7-class model also gender `[7:9]` (Male, Female) and age `[9:18]`; one softmax per slice. Their dlib detection + `get_face_chips` (300 px, padding 0.25) is skipped: CelebA-HQ is already aligned (crops are looser than dlib's chips). Then resize 224, ImageNet normalisation. Runs in `dfrap`, no extra packages.
+  - Per identity: `race4_id` = argmax of the mean race4 probabilities over that person's images (per-image labels disagree for 28 % of identities; per-image `race4` is kept too); `race7_id` likewise. `race4_ok = 0` flags a **conflict**: `race7_id` ∈ {White, Black, Indian, East/Southeast Asian→Asian} maps to another group, or race4 Asian vs race7 Latino_Hispanic / Middle Eastern. 388 / 6,217 identities conflict. Spot-check: the 4-class model puts many White people in Asian (≈ 15 % of race4-Asian identities had race7 White) and Indian.
+  - **Matching uses `ethnicity`** (`src/demographics.load_demographics()`): `race4_id` where `race4_ok = 1`; every conflicted identity was inspected (`notebooks/02_demographic_labels.ipynb`) and resolved by rule: any conflict involving White (either model) → **White** (both models are most reliable on White faces); Asian / Black / Indian ∧ Latino_Hispanic → new group **Hispanic** (the 4-class model has no such class); Asian ∧ Indian → Indian; Indian ∧ East Asian → Indian; Black ∧ Indian → Black; Black ∧ Southeast Asian → Black; Black ∧ East Asian → White; Black ∧ Middle Eastern → White; White ∧ anything → White; Asian ∧ Black, Asian ∧ Middle Eastern, Indian ∧ Black, Indian ∧ Southeast Asian, Indian ∧ Middle Eastern → **dropped** (ambiguous). An unknown conflict raises an error. The raw CSV is never edited; the rules live in code.
+  - **Caveats:** Hispanic collects the race7-Latino people whose race4 label is Asian, Black or Indian; those with race4 White (188 ids) stay White, so "Hispanic" covers only non-White-looking Hispanics. Labels mix model output and our visual judgement.
+  - **Review status** is tracked per (race4_id, race7_id) cell in `demographics.REVIEWED` (notebook 02 shows it and by default pages only through unreviewed cells). 2026-11-22: all 23 non-agreeing cells reviewed (17 conflict cells, 388 ids, + race4 White/Black/Indian ∧ race7 Latino_Hispanic / Middle Eastern, 6 cells, 410 ids).
+  - **Result (2026-11-22):** 30,000 images, 6,217 identities. FairFace gender = CelebA `Male` on 96.0 % of images (preprocessing sanity check). Final `ethnicity` for 6,183 identities (99.5 %; 34 dropped), 29,923 images: White 80.3 %, Black 7.9 %, Asian 6.3 %, Hispanic 3.4 %, Indian 2.1 % of identities. Smallest (gender, age, ethnicity) groups: female/not-young Indian 5 images (5 ids), Hispanic 18 (7), Asian 30 (14) → the (gender, age) fallback below will apply to some groups.
+  - Other columns: per-image `race4_conf`, `p_*`, `race7`, `race7_conf`, `ff_male` (FairFace gender).
+  - The CSV is **committed** (a `.gitignore` exception inside `data/`) and the FairFace weights were deleted after labelling: to regenerate, download them again (README → Demographic labels) and run the script.
 - Report the resulting distribution in the data section (CelebA is reported to be skewed towards White faces — FairFace paper — so measure, don't assume).
 - **Evaluation targets:** 5 per source, same (gender, age, ethnicity) group, different identity. If a group has < ~10 test-eligible images, fall back to (gender, age) matching for that group and note it.
 - **Shield target $t_{sh}$ stays fixed** (not matched): matching is the attacker's choice, the defender doesn't know the target.
@@ -370,7 +379,7 @@ Priority is fixed: RQ1 (DF-RAP + plain PGD) → RQ2 (purifier) → extra shields
 | Check | How | Cost |
 |---|---|---|
 | **S1 More realistic simulation** | "Downscale → JPEG": downscale the shielded image by $r \in \{0.75, 0.5\}$ (any standard resampler — the factor matters, not the platform), JPEG at $q$ = 92 and 85 only, rescale to 256 before SimSwap (as the attacker would when re-cropping). 4 extra conditions, one resize call. (4:2:0 subsampling is already fixed) | Low |
-| **S2 How much of OSN does JPEG explain?** | On the OSN-transmission (original, transmitted) pairs, per platform find the $q$ minimising the error between $J_q(\text{orig})$ and the transmitted image; report fitted $q$ and residual error | Low (no uploads) |
+| ~~**S2 How much of OSN does JPEG explain?**~~ **Dropped 2026-11-22** (OSN data deleted) | On the OSN-transmission (original, transmitted) pairs, per platform find the $q$ minimising the error between $J_q(\text{orig})$ and the transmitted image; report fitted $q$ and residual error | Low (no uploads) |
 | **S3 Real-upload validation** | Upload ~100 shielded images (stitched into mosaics) to 1–2 platforms, download, crop back; compare PI(real) with PI(JPEG at fitted $q$) | Medium (manual) |
 | **S4 Seen vs unseen by ComGAN (FFHQ)** | Repeat C2/C3 (shield alone) and C4 (purifier trained on CelebA-HQ only) on ~500–2k **FFHQ** images at 256 (70k Flickr faces, 1024² PNG, Karras alignment, more diverse, **no identity/attribute labels**, never seen by ComGAN; also used by EOLT and in DF-RAP's own test set). Gap in PI′(q) / success rate vs CelebA-HQ = effect of ComGAN having seen our images + generalisation of the purifier to a new face distribution; also gives comparability with EOLT. Evaluation only, no retraining; τ from CelebA-HQ; demographics via FairFace; random split ≈ identity-disjoint (mostly one image per person). Use a downscaled 256 mirror (full 1024 set ≈ 90 GB). Fallback: plain CelebA images not in CelebA-HQ (quality and crop differ too) | Low–medium (download + rerun) |
 | **S5 PGD-EOT reproduction of EOLT's ranking** | If PGD-EOT is run (§3.5), compare its PI′ vs DF-RAP under JPEG: independently checks EOLT Table 1's ranking (PGD-EOT > DF-RAP under compression) | Free once PGD-EOT exists |
@@ -383,6 +392,7 @@ Report wording if not done: *"We model platform compression as standard JPEG ove
 
 ### 8.1 Environment
 - Conda env **`dfrap`**: Python **3.8**, DF-RAP's pinned stack (`torch==1.10.2+cu113`, `torchvision==0.11.3+cu113`, `torchaudio==0.10.2+cu113`, `numpy==1.19.5`, `matplotlib==3.3.4`, `opencv-python==4.5.5.64`, `Pillow==8.4.0`, `tqdm==4.58.0`) plus ours, all pinned in `requirements.txt` (which includes the PyTorch cu113 index): `facenet-pytorch==2.5.3`, `lpips==0.1.4`, `scikit-image==0.19.3`, `scipy==1.7.3`, `pandas==1.3.5`, `ipykernel==6.29.5`.
+- AdaFace and FairFace add **no packages**: AdaFace's `requirements.txt` (Lightning, mxnet, bcolz, menpo…) is for training/benchmarks, we only use its `net.py` (torch only) with a tensor-only checkpoint; FairFace needs only torch/torchvision/Pillow/pandas (dlib skipped).
 - **Never install unpinned extras:** e.g. `facenet-pytorch` 2.6+ requires torch 2.2 and numpy ≥ 1.24 and silently breaks the env.
 - torch 1.10 wheels exist only for Python ≤ 3.9; CUDA 11.3 supports up to sm_86 (V100, A100, RTX 20/30xx), **not** H100 / L40S → check the cluster's GPUs.
 - Record versions used (`pip freeze > results/env_used.txt`), especially Pillow (JPEG encoder differences).
@@ -394,7 +404,7 @@ repo/
 ├── README.md                 # setup: conda env → downloads → scripts → smoke test
 ├── requirements.txt          # pinned (see 8.1)
 ├── scripts/
-│   ├── setup_dfrap.sh        # clone DF_RAP at pinned commit, extract zips, verify weights (SHA-256), check data
+│   ├── setup_dfrap.sh        # clone DF_RAP + AdaFace into external/ at pinned commits, extract zips, verify weights (SHA-256), check data
 │   ├── prepare_celebahq.py   # CelebA-HQ 1024 → 256 PNG + _index.csv (CelebA file, identity)
 │   ├── annotate_demographics.py  # (Phase 1) FairFace 4-class + CelebA Male/Young → _demographics.csv
 │   ├── make_pairs.py         # (Phase 1) identity splits + matched targets → configs/pairs.csv
@@ -402,28 +412,32 @@ repo/
 │   └── smoke_test.py         # SimSwap half of DF-RAP's demo through dfrap_api (GPU or CPU)
 ├── docs/proposal/            # proposal.html (source) + proposal.pdf: short version of this file for the supervisor
 ├── notebooks/
-│   └── 01_baseline_visual.ipynb  # C0–C3 on 3 sources × 4 targets × 6 q: swap grids, FN/AF scores, PI (sanity, not stats)
+│   ├── 01_baseline_visual.ipynb  # C0–C3, 3 shields × 3 judges, 3 sources × 4 targets × 8 q: swap grids, PI′, success, M2 (sanity, not stats)
+│   └── 02_demographic_labels.ipynb  # FairFace conflicts (race4_ok = 0): inspect per person, rules applied, final ethnicity / group sizes
 ├── src/
 │   ├── dfrap_api.py          # ONLY file importing DF-RAP code (absolute paths, CPU/GPU SimSwap loader)
 │   ├── compression.py        # JPEG (Pillow, 4:2:0), png8 round-trip — done
-│   ├── metrics.py            # FaceNet/ArcFace embedders, cos, PSNR — done; (Phase 1) AdaFace, PI′, success rate, LPIPS/SSIM, bootstrap
-│   ├── shields.py            # (stretch) PGD-EOT (DiffJPEG at qf.txt QFs in the PGD loop), via dfrap_api
+│   ├── metrics.py            # FaceNet/AdaFace/ArcFace embedders, cos, PSNR — done; (Phase 1) PI′, success rate, LPIPS/SSIM, bootstrap
+│   ├── demographics.py       # final ethnicity per identity: race4_id + manual rules for 4- vs 7-class conflicts — done
+│   ├── shields.py            # PGD-EOT (DiffJPEG at qf.txt QFs in the PGD loop), via dfrap_api — done
 │   └── purifier/             # (Phase 3) U-Net + training
 ├── configs/  pairs.csv, tau.yaml (τ, s_imp per judge), rq1.yaml (QFs, ε, PI′ threshold) — all COMMITTED   # Phase 1
 ├── experiments/ run_rq1.py, run_rq2.py                             # Phase 2–3
 ├── results/                  # CSVs + final figures (commit)
-├── DF_RAP/                   # gitignored, upstream repo at pinned commit 14eb38f, keeps its .git
-└── data/                     # gitignored: CelebAMask-HQ/, celeba/Anno/, celebahq_256/
+├── external/                 # gitignored: upstream repos at pinned commits, each keeps its .git, never edited
+│   ├── DF_RAP/               # at 14eb38f (+ its weights; the OSN dataset is not needed)
+│   └── AdaFace/              # at c60eaa7 (judge; metrics.py loads its net.py) + pretrained/*.ckpt
+└── data/                     # gitignored: CelebAMask-HQ/, celeba/Anno/, celebahq_256/ — except celebahq_256/_demographics.csv (committed)
 ```
-- Never commit data, weights or generated images (size; CelebA licence). Commit `pairs.csv`, configs, result CSVs, final figures.
+- Never commit data, weights or generated images (size; CelebA licence); one exception: `data/celebahq_256/_demographics.csv` (FairFace labels, weights deleted). Commit `pairs.csv`, configs, result CSVs, final figures.
 - **DF_RAP is used as released — never edited, no patches.** Our code wraps it from `src/dfrap_api.py`. `setup_dfrap.sh` warns if DF_RAP's code has local edits, and writes DF_RAP's `.git/info/exclude` so that its own `git status` (and VS Code's nested-repo view) ignores our downloads.
 
 ### 8.3 Weights & checkpoints (manual downloads, see README)
 | File | Where it goes | Source |
 |---|---|---|
-| `checkpoints.zip` → `ComGAN/ComG_model.pt` (dict with `ComG`, `ComG_woj`) | `DF_RAP/checkpoints/` (zip left as is; the script extracts it) | DF-RAP README, Google Drive |
-| SimSwap 224 generator `latest_net_G.pth` (+ D1, D2, opt.txt) | `DF_RAP/SimSwap/checkpoints/people/` | DF-RAP's Drive folder "SimSwap (old)" |
-| `arcface_checkpoint.tar` (a torch file — do NOT extract) | `DF_RAP/SimSwap/arcface_model/` | DF-RAP's Drive folder "SimSwap (old)" |
+| `checkpoints.zip` → `ComGAN/ComG_model.pt` (dict with `ComG`, `ComG_woj`) | `external/DF_RAP/checkpoints/` (zip left as is; the script extracts it) | DF-RAP README, Google Drive |
+| SimSwap 224 generator `latest_net_G.pth` (+ D1, D2, opt.txt) | `external/DF_RAP/SimSwap/checkpoints/people/` | DF-RAP's Drive folder "SimSwap (old)" |
+| `arcface_checkpoint.tar` (a torch file — do NOT extract) | `external/DF_RAP/SimSwap/arcface_model/` | DF-RAP's Drive folder "SimSwap (old)" |
 | PertG / StarGAN | — | **not needed** (StarGAN-only) |
 
 `setup_dfrap.sh` verifies `ComG_model.pt`, `latest_net_G.pth` and `arcface_checkpoint.tar` by SHA-256. We use DF-RAP's Drive copies, **not** the SimSwap GitHub release 1.0: the Drive ArcFace is the dict format DF-RAP's code expects (`{'model': DataParallel(ResNet)}`, classes in `models.models`), so no alias module or format handling is needed.
@@ -432,11 +446,12 @@ repo/
 - **Hard-coded CUDA** in SimSwap's `fsModel` (`cuda:0`, `.cuda()`): bypassed by `dfrap_api.SimSwap`, which builds the same generator + ArcFace on any device; its swaps are identical to `deepfakes.simswap_model` (max diff 0.0). Everything else in DF_RAP already falls back to CPU. CPU: ≈30 s per shield (16 threads) vs ≈4–20 s on a GTX 1660 Ti.
 - **Device is fixed at import** by DF_RAP's module globals (`attack.py`, `net/ComGAN.py`: cuda if available) → `dfrap_api.DEVICE` follows it; to force CPU, hide the GPU (`CUDA_VISIBLE_DEVICES=""`).
 - **`weights_only`:** not used anywhere (torch 1.10 raises `TypeError` on it).
+- **DiffJPEG ranges:** DF_RAP's `DiffJPEG` takes [0, 1] but returns **[-1, 1]** (`DiffJPEG/modules/decompression.py`). So ComGAN's output is [-1, 1] with or without its JPEG block (consistent), and wrappers must not rescale it again. `data/qf.txt`: line 1 = QFs, line 2 = frequencies.
 - **Relative paths** are only used at load time (SimSwap options, `data/qf.txt` read in `ComGenerator.__init__`, already in the pickle) → `dfrap_api` uses absolute paths and never `chdir`s.
 - **Seeding:** PGD's random start uses `np.random` (the demo only seeds torch) and ComGAN's QF sampling uses `torch.multinomial` → seed both (`dfrap_api.shield(..., seed=)`). Even seeded, GPU runs differ slightly (cuDNN non-determinism) → generate shields once, save as PNG, reuse.
-- `demo.ipynb` writes its shields into `DF_RAP/data/images/adv/`, overwriting the shipped examples.
+- `demo.ipynb` writes its shields into `external/DF_RAP/data/images/adv/`, overwriting the shipped examples.
 - `SimSwap/models/base_model.py` has a Python-2 `from sets import Set` in a fallback branch; only triggers if checkpoint weights mismatch (= wrong checkpoint).
-- `sys.path` must include `DF_RAP` and `DF_RAP/SimSwap` (pickled ArcFace needs `models.*` importable) — done by `dfrap_api`.
+- `sys.path` must include `external/DF_RAP` and `external/DF_RAP/SimSwap` (pickled ArcFace needs `models.*` importable) — done by `dfrap_api`.
 
 ### 8.5 Key DF-RAP API (from `attack.py`, `deepfakes.py`)
 ```python
@@ -458,8 +473,8 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 ### 8.5b Third-party models for evaluation and labelling
 | Model | Source | Use | Env / notes |
 |---|---|---|---|
-| FairFace ResNet-34 (4-class) | `dchen236/FairFace`, Google Drive (`res34_fair_align_multi_4_20190809.pt`) | Ethnicity (+ gender/age) labels | `dfrap` env; plain torchvision ResNet-34, `fc` → 4 race + 2 gender + 9 age = 15 logits (7-class model: 18) — **verify slicing vs `predict.py`**; skip dlib |
-| AdaFace IR-101 | `mk-minchul/AdaFace` (weights linked in README) | Second independent judge | `dfrap` env (one env for the whole project); likely needs only its `net.py` (plain torch). 112×112 aligned, **BGR**, own normalisation |
+| FairFace ResNet-34 (4-class; 7-class for comparison) | `joojs/fairface` README Drive links: `fairface_alldata_4race_20191111.pt`, `res34_fair_align_multi_7_20190809.pt`; code `dchen236/FairFace` @ 74b4f93 (not cloned) | Ethnicity labels → `_demographics.csv` | `dfrap` env; ResNet-34, 18-output head for both models; race = `[:4]` / `[:7]`, 7-class gender `[7:9]`, age `[9:18]` (verified vs `predict.py`); no dlib. Weights deleted after labelling (SHA-256 in §4.2) |
+| AdaFace IR-101 | `mk-minchul/AdaFace` at c60eaa7 in `external/AdaFace` (cloned by `setup_dfrap.sh`); weights `adaface_ir101_webface12m.ckpt` (1.5 GB, Drive, SHA-256 checked) | Second independent judge | `dfrap` env; only its `net.py` (plain torch, loaded as `adaface_net`: DF_RAP owns the name `net`). Checkpoint holds only tensors (no Lightning needed); backbone cached as `*_backbone.pt`. Input = our [-1, 1] flipped to **BGR**, resized to 112 (no alignment). Gate passed (150 ids): d′ 4.2, AUC 0.98 (FaceNet: 3.9, 0.98); a 0.8 centre crop only adds d′ +0.4, so plain resize is kept |
 | FaceNet | `facenet-pytorch==2.5.3` (pinned) | Main judge | `dfrap` env; never upgrade (2.6+ needs torch 2.2) |
 | FBCNN | `jiaxi-jiang/FBCNN`, `fbcnn_color.pth` (288 MB) | Purifier baseline | Phase 3 |
 | DiffPure | `NVlabs/DiffPure` | Purifier baseline | Phase 3; slow → subset |
@@ -522,14 +537,15 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 |---|---|
 | Proposal v3.2 | Done (2026-11-20): `docs/proposal/proposal.html` + `proposal.pdf` (short version of this file) |
 | `dfrap` conda env | Done; GPU verified (GTX 1660 Ti, torch 1.10.2+cu113) |
-| Setup script (`setup_dfrap.sh`) | Done; weights verified by SHA-256; OSN dataset extracted |
+| Setup script (`setup_dfrap.sh`) | Done; weights verified by SHA-256 (OSN dataset step removed 2026-11-22) |
 | Compat patch | Dropped — DF_RAP runs unmodified; CPU support via `src/dfrap_api.py` |
 | `src/dfrap_api.py` + `scripts/smoke_test.py` | Done; demo numbers reproduced on GPU and CPU (fb: DF-RAP id-sim 0.334, fb: PGD 0.672) |
 | CelebA-HQ | Done; 30k PNGs at 256² + `_index.csv`. Overlap with ComGAN's training set = 29,988/30k → accepted (§4.2) |
 | `src/compression.py`, `src/metrics.py` (minimal) | Done; checked (png8 lossless, PSNR falls with q, FaceNet self-sim 1.0) |
-| `notebooks/01_baseline_visual.ipynb` | Done (C0–C3, 12 pairs, sanity only). PGD's protection gone by q≈85; DF-RAP keeps PI ≈ 0.3–0.35 (FN) down to q=85 and ≈0.15 at q=50; protection only partial even at q=none (FN 0.46 vs clean 0.66 on transfer targets) |
-| Demographic labels (`annotate_demographics.py`) | Not started: FairFace weights + inference + spot-check |
-| AdaFace judge | Not started: weights, preprocessing (BGR, 112), env decision |
+| `notebooks/01_baseline_visual.ipynb` | Updated 2026-11-22 to the proposal: 3 shields (PGD, DF-RAP, PGD-EOT), 3 judges (FN, ADA, AF), 8-q sweep, PI′ + success rate (provisional τ / $\bar s_{imp}$ from 100 random-impostor ids), M2, judge gap, prior-work metrics; `SHOW_SOURCE` picks the person whose swaps are shown. Targets still random (not matched). Sanity results (12 pairs): PGD broken by q≈85 (PI′_FN ≈ 0.1); DF-RAP and PGD-EOT similar, PI′_FN ≈ 0.35 down to q=80, ≈0.2 at q=70, 0.04–0.15 at q=50; ADA sees more protection than FN, AF ≈ ADA |
+| Demographic labels (`annotate_demographics.py`, `src/demographics.py`) | Done 2026-11-22: raw FairFace output `data/celebahq_256/_demographics.csv` (committed); final `ethnicity` = `demographics.load_demographics()`, all non-agreeing (race4, race7) cells reviewed and resolved by manual rules (6,183 / 6,217 ids; White 80.3 %, Black 7.9 %, Asian 6.3 %, Hispanic 3.4 %, Indian 2.1 %); §4.2 |
+| AdaFace judge | Done: `metrics.adaface_embedder` (IR-101 WebFace12M, `external/AdaFace`), gate passed (§8.5b) |
+| PGD-EOT shield | Done: `src/shields.py`, checks of §3.5 passed |
 | Phase 1 (C0–C2, full scale) | Not started: `pairs.csv` (matched targets), τ / $\bar s_{imp}$ calibration ×3 judges, PI′ / success rate / bootstrap |
 | EOLT code | Action: email the authors |
 
@@ -567,3 +583,13 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 | 2026-11-20 | One conda env (`dfrap`) for everything, incl. FairFace and AdaFace | Teammates set up a single env |
 | 2026-11-20 | One `PROJECT.md` + one proposal (`docs/proposal/proposal.html` / `.pdf`), unversioned file names | Avoid confusion; versions live in git |
 | 2026-11-22 | No `outputs/` folder; smoke test only prints numbers | Figures live inline in notebooks; `results/` (eval) and `runs/` (purifier) to be added when needed |
+| 2026-11-22 | AdaFace = IR-101 WebFace12M, repo cloned at a pinned commit into `external/` (like DF_RAP), plain resize to 112 + BGR | Best released AdaFace model; passes the genuine ≫ impostor gate without alignment (d′ 4.2); same preprocessing as the other judges |
+| 2026-11-22 | PGD-EOT implemented now (`src/shields.py`) rather than as stretch | Cheap (≈2 s per shield, no new dependency); needed in notebook 01 and for C7 |
+| 2026-11-22 | DF_RAP moved from `./DF_RAP` to `external/DF_RAP` (next to AdaFace); `setup_dfrap.sh` moves old checkouts | One place for upstream code used as released; only `dfrap_api.DFRAP` and docs changed |
+| 2026-11-22 | Keep PGD-EOT as a DF-RAP ablation, not a competitor; no `ComG_woj` (U-Net-only) shield for now | DF-RAP's `ComG` already ends in the same DiffJPEG at the same QFs, so PGD-EOT = DF-RAP minus the learned U-Net; it tells whether JPEG losses are DF-RAP-specific or inherent. Pillow evaluation favours PGD-EOT → never read "PGD-EOT > DF-RAP" as a real-world ranking |
+| 2026-11-22 | Notebook 01 uses provisional τ / $\bar s_{imp}$ (random impostors, 100 CelebA-HQ ids) and random targets | `calibrate_tau.py` and matched pairs not written yet; to be swapped in once they exist |
+| 2026-11-22 | Supplementary S2 dropped; OSN-transmission dataset deleted locally (10.5 GB) | Only needed for S2 and the (done) overlap check; nothing in the code reads it |
+| 2026-11-22 | FairFace labels: 4-class `race4_id` per identity (mean probabilities), restricted to identities where the 7-class model doesn't conflict (`race4_ok`); no dlib | Per-person label keeps a person in one group; spot-check showed the 4-class model puts White people in Asian/Indian where the 7-class one is right; CelebA-HQ already aligned; no new dependency |
+| 2026-11-22 | `_demographics.csv` committed (`.gitignore` exception in `data/`); FairFace weights deleted after labelling, SHA-256 + source commit recorded | Teammates get the labels without FairFace; disk space |
+| 2026-11-22 | Resolve FairFace 4- vs 7-class conflicts by manual rules instead of dropping them (supersedes the `race4_ok` filter); add Hispanic group (race4 Asian ∧ race7 Latino only) | Every conflicted identity inspected: White side reliable, Asian ∧ Latino were Hispanic, other cells clear or dropped (20 ids); keeps 99.7 % of identities. Rules in `src/demographics.py`, raw CSV untouched |
+| 2026-11-22 | Also review the non-conflict cells race4 White/Black/Indian ∧ race7 Latino / Middle Eastern: Black/Indian ∧ Latino → Hispanic, Black ∧ Middle Eastern → White, Indian ∧ Middle Eastern → drop, White ∧ any → White | Inspection: race4 Black/Indian with race7 Latino were Hispanic; Hispanic group grows 76 → 213 ids; 34 ids dropped in total |

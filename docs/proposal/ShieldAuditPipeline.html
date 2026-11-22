@@ -1,0 +1,343 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shield Audit Pipeline</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one tall figure, five phase bands top to bottom, legend above, caption below. Palette follows the proposal. */
+  :root {
+    --bg: #fbfaf8; --ink: #1d1d1f; --muted: #62626a; --line: #55555c;
+    --band: #f2f0ec; --surface: #ffffff; --data: #e8eef4; --data-stroke: #7f93ab;
+    --accent: #a8361d; --accent-soft: #f6e1d9;
+    --serif: Tinos, "Times New Roman", serif; --sans: Inter, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #141416; --ink: #ececef; --muted: #a3a3ab; --line: #a9a9b2;
+    --band: #1d1d21; --surface: #25252a; --data: #1e2833; --data-stroke: #6f87a3;
+    --accent: #e27a5d; --accent-soft: #3b231c; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #141416; --ink: #ececef; --muted: #a3a3ab; --line: #a9a9b2;
+    --band: #1d1d21; --surface: #25252a; --data: #1e2833; --data-stroke: #6f87a3;
+    --accent: #e27a5d; --accent-soft: #3b231c; color-scheme: dark; }
+
+  body { background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.55; }
+  main { max-width: 960px; margin: 0 auto; padding-block: 32px 48px;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .kicker { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent); margin: 0 0 6px; }
+  h1 { font-family: var(--sans); font-size: 28px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+  .lede { color: var(--muted); max-width: 65ch; margin: 0 0 20px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: var(--sans); font-size: 13px; color: var(--muted); margin: 0 0 14px; padding: 0; list-style: none; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .sw { width: 26px; height: 16px; flex: none; border: 1.4px solid var(--line); background: var(--surface); }
+  .sw.data { background: var(--data); border-color: var(--data-stroke); border-radius: 8px; }
+  .sw.art { border: 2px solid var(--accent); border-radius: 3px; }
+  .sw.train { background: var(--accent-soft); border: 2px solid var(--accent); border-radius: 3px; }
+  .sw.dash { border: 0; height: 0; border-top: 1.6px dashed var(--line); }
+  figure { margin: 0; }
+  .scroll { overflow-x: auto; }
+  svg.pipe { display: block; width: 100%; min-width: 720px; height: auto; color: var(--line); font-family: var(--sans); }
+  figcaption { font-size: 15px; color: var(--muted); max-width: 70ch; margin-top: 14px; }
+  figcaption b { color: var(--ink); }
+
+  .band { fill: var(--band); }
+  .bt { font-size: 13px; font-weight: 700; fill: var(--accent); letter-spacing: .02em; }
+  .bt .q { font-weight: 400; fill: var(--muted); }
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+  .data { fill: var(--data); stroke: var(--data-stroke); stroke-width: 1.2; }
+  .art { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+  .train { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .e { fill: none; stroke: var(--line); stroke-width: 1.3; }
+  .dash { stroke-dasharray: 5 4; }
+  .t1 { font-size: 13px; font-weight: 600; fill: var(--ink); }
+  .t2 { font-size: 11px; fill: var(--muted); }
+  .lb { font-size: 10.5px; font-style: italic; fill: var(--muted); }
+  .s { font-size: .72em; }
+  .acc { fill: var(--accent); font-weight: 600; }
+</style>
+
+<main>
+  <p class="kicker">BREAKING THE SHIELD · PROPOSAL §3.6</p>
+  <h1>Shield audit pipeline</h1>
+  <p class="lede">The full pipeline from the proposal's pseudocode, phase by phase. Only δ is optimised in phases 1–2 and only the purifier P<sub>φ</sub> is trained in phase 3. SimSwap, ComGAN and the three judges stay frozen throughout.</p>
+
+  <ul class="legend">
+    <li><span class="sw data"></span>Input data</li>
+    <li><span class="sw"></span>Operation (frozen network or transform)</li>
+    <li><span class="sw train"></span>Trained network</li>
+    <li><span class="sw art"></span>Output kept and reused later</li>
+    <li><span class="sw dash"></span>Optimisation or training signal</li>
+  </ul>
+
+  <figure>
+    <div class="scroll">
+    <svg class="pipe" viewBox="0 0 900 1460" role="img"
+         aria-label="Five-phase pipeline: setup builds splits, pairs and judge thresholds; shields are computed once per test source against t_sh; the RQ1 sweep swaps clean and shielded sources after JPEG at each quality and scores them with three judges; a U-Net purifier is trained on the attacker's own shielded faces; RQ2 re-runs the sweep with a purifier or baseline inserted before SimSwap.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- ═════ Band 0 · Setup ═════ -->
+      <rect class="band" x="0" y="0" width="900" height="300" rx="10"/>
+      <text class="bt" x="20" y="26">0 · SETUP <tspan class="q">once</tspan></text>
+
+      <rect class="data" x="20" y="44" width="170" height="62" rx="14"/>
+      <text class="t1" x="105" y="70" text-anchor="middle">CelebA-HQ</text>
+      <text class="t2" x="105" y="88" text-anchor="middle">30,000 images, 256 × 256</text>
+
+      <rect class="box" x="230" y="44" width="250" height="62" rx="3"/>
+      <text class="t1" x="355" y="64" text-anchor="middle">Attach labels</text>
+      <text class="t2" x="355" y="81" text-anchor="middle">identity, Male, Young: CelebA</text>
+      <text class="t2" x="355" y="95" text-anchor="middle">ethnicity: FairFace</text>
+
+      <rect class="box" x="520" y="44" width="170" height="62" rx="3"/>
+      <text class="t1" x="605" y="70" text-anchor="middle">Split by identity</text>
+      <text class="t2" x="605" y="88" text-anchor="middle">no person in two splits</text>
+
+      <path class="e" d="M190 75 H228" marker-end="url(#ah)"/>
+      <path class="e" d="M480 75 H518" marker-end="url(#ah)"/>
+      <path class="e" d="M605 106 V124 M110 124 H790" />
+      <path class="e" d="M110 124 V138" marker-end="url(#ah)"/>
+      <path class="e" d="M450 124 V138" marker-end="url(#ah)"/>
+      <path class="e" d="M790 124 V138" marker-end="url(#ah)"/>
+
+      <rect class="art" x="20" y="140" width="180" height="50" rx="3"/>
+      <text class="t1" x="110" y="161" text-anchor="middle">train_src</text>
+      <text class="t2" x="110" y="178" text-anchor="middle">10–20k images</text>
+      <rect class="art" x="360" y="140" width="180" height="50" rx="3"/>
+      <text class="t1" x="450" y="161" text-anchor="middle">val_src</text>
+      <text class="t2" x="450" y="178" text-anchor="middle">small, picks checkpoint</text>
+      <rect class="art" x="700" y="140" width="180" height="50" rx="3"/>
+      <text class="t1" x="790" y="161" text-anchor="middle">test_src</text>
+      <text class="t2" x="790" y="178" text-anchor="middle">≈500, one per identity</text>
+
+      <path class="e" d="M110 190 V224" marker-end="url(#ah)"/>
+      <text class="lb" x="118" y="212">genuine + matched-impostor similarities</text>
+      <path class="e" d="M790 190 V224" marker-end="url(#ah)"/>
+      <text class="lb" x="782" y="212" text-anchor="end">match gender · age · ethnicity</text>
+
+      <rect class="art" x="20" y="226" width="300" height="56" rx="3"/>
+      <text class="t1" x="170" y="249" text-anchor="middle">τ[J], s̄<tspan class="s" dy="3">imp</tspan><tspan dy="-3">[J] for each judge</tspan></text>
+      <text class="t2" x="170" y="267" text-anchor="middle">τ = 99.9th pct of impostors (FAR 10⁻³)</text>
+      <rect class="art" x="580" y="226" width="300" height="56" rx="3"/>
+      <text class="t1" x="730" y="249" text-anchor="middle">pairs.csv</text>
+      <text class="t2" x="730" y="267" text-anchor="middle">each x with t<tspan class="s" dy="3">sh</tspan><tspan dy="-3"> + 5 matched targets t</tspan></text>
+
+      <!-- ═════ Band 1 · Shields ═════ -->
+      <rect class="band" x="0" y="310" width="900" height="190" rx="10"/>
+      <text class="bt" x="20" y="336">1 · SHIELDS <tspan class="q">once per test source; only δ is optimised</tspan></text>
+
+      <rect class="data" x="20" y="356" width="140" height="62" rx="14"/>
+      <text class="t1" x="90" y="382" text-anchor="middle">Clean x</text>
+      <text class="t2" x="90" y="400" text-anchor="middle">from test_src</text>
+
+      <rect class="box" x="200" y="356" width="230" height="62" rx="3"/>
+      <text class="t1" x="315" y="376" text-anchor="middle">Optimise δ through SimSwap</text>
+      <text class="t2" x="315" y="393" text-anchor="middle">DF-RAP · PGD · PGD-EOT (opt.)</text>
+      <text class="t2" x="315" y="407" text-anchor="middle">ε = 0.05, 10 steps</text>
+
+      <rect class="box" x="470" y="356" width="140" height="62" rx="3"/>
+      <text class="t1" x="540" y="382" text-anchor="middle">Save 8-bit PNG</text>
+      <text class="t2" x="540" y="400" text-anchor="middle">x + δ, stored once</text>
+
+      <rect class="art" x="650" y="356" width="230" height="62" rx="3"/>
+      <text class="t1" x="765" y="382" text-anchor="middle">Shielded sources</text>
+      <text class="t2" x="765" y="400" text-anchor="middle">x<tspan class="s" dy="3">adv</tspan><tspan dy="-3"> · x</tspan><tspan class="s" dy="3">pgd</tspan><tspan dy="-3"> · x</tspan><tspan class="s" dy="3">eot</tspan></text>
+
+      <path class="e" d="M160 387 H198" marker-end="url(#ah)"/>
+      <path class="e" d="M430 387 H468" marker-end="url(#ah)"/>
+      <path class="e" d="M610 387 H648" marker-end="url(#ah)"/>
+
+      <rect class="data" x="225" y="448" width="180" height="32" rx="14"/>
+      <text class="t1" x="315" y="469" text-anchor="middle">t<tspan class="s" dy="3">sh</tspan><tspan dy="-3"> = target.png</tspan></text>
+      <path class="e dash" d="M315 448 V420" marker-end="url(#ah)"/>
+      <text class="lb" x="323" y="438">optimised against</text>
+
+      <path class="e" d="M540 418 V446" marker-end="url(#ah)"/>
+      <rect class="box" x="445" y="448" width="190" height="32" rx="3"/>
+      <text class="t2" x="540" y="468" text-anchor="middle">log PSNR · SSIM · LPIPS vs x</text>
+
+      <!-- ═════ Band 2 · RQ1 ═════ -->
+      <rect class="band" x="0" y="510" width="900" height="410" rx="10"/>
+      <text class="bt" x="20" y="536">2 · RQ1 COMPRESSION SWEEP <tspan class="q">every pair × q × shield</tspan></text>
+
+      <!-- shielded row -->
+      <rect class="data" x="20" y="560" width="140" height="52" rx="14"/>
+      <text class="t1" x="90" y="582" text-anchor="middle">Shielded source</text>
+      <text class="t2" x="90" y="599" text-anchor="middle">from phase 1</text>
+      <rect class="box" x="200" y="560" width="110" height="52" rx="3"/>
+      <text class="t1" x="255" y="582" text-anchor="middle">JPEG J<tspan class="s" dy="3">q</tspan></text>
+      <text class="t2" x="255" y="599" text-anchor="middle">source only</text>
+      <rect class="box" x="350" y="560" width="160" height="52" rx="3"/>
+      <text class="t1" x="430" y="582" text-anchor="middle">SimSwap</text>
+      <text class="t2" x="430" y="599" text-anchor="middle">S(·, t)</text>
+      <rect class="data" x="550" y="560" width="110" height="52" rx="14"/>
+      <text class="t1" x="605" y="582" text-anchor="middle">sw<tspan class="s" dy="3">sh</tspan></text>
+      <text class="t2" x="605" y="599" text-anchor="middle">C2 · C3</text>
+
+      <!-- clean row -->
+      <rect class="data" x="20" y="680" width="140" height="52" rx="14"/>
+      <text class="t1" x="90" y="702" text-anchor="middle">Clean x</text>
+      <text class="t2" x="90" y="719" text-anchor="middle">from pairs.csv</text>
+      <rect class="box" x="200" y="680" width="110" height="52" rx="3"/>
+      <text class="t1" x="255" y="702" text-anchor="middle">JPEG J<tspan class="s" dy="3">q</tspan></text>
+      <text class="t2" x="255" y="719" text-anchor="middle">same q</text>
+      <rect class="box" x="350" y="680" width="160" height="52" rx="3"/>
+      <text class="t1" x="430" y="702" text-anchor="middle">SimSwap</text>
+      <text class="t2" x="430" y="719" text-anchor="middle">S(·, t)</text>
+      <rect class="data" x="550" y="680" width="110" height="52" rx="14"/>
+      <text class="t1" x="605" y="702" text-anchor="middle">sw<tspan class="s" dy="3">cl</tspan></text>
+      <text class="t2" x="605" y="719" text-anchor="middle">C0 · C1</text>
+
+      <!-- target between the rows -->
+      <rect class="data" x="365" y="632" width="130" height="28" rx="14"/>
+      <text class="t2" x="430" y="650" text-anchor="middle">t = t<tspan class="s" dy="3">sh</tspan><tspan dy="-3"> or matched</tspan></text>
+      <path class="e" d="M430 632 V614" marker-end="url(#ah)"/>
+      <path class="e" d="M430 660 V678" marker-end="url(#ah)"/>
+      <text class="lb" x="255" y="650" text-anchor="middle">q ∈ {none, 95 … 50}</text>
+
+      <path class="e" d="M160 586 H198 M310 586 H348 M510 586 H548 M660 586 H698" />
+      <path class="e" d="M160 586 H198" marker-end="url(#ah)"/>
+      <path class="e" d="M310 586 H348" marker-end="url(#ah)"/>
+      <path class="e" d="M510 586 H548" marker-end="url(#ah)"/>
+      <path class="e" d="M660 586 H698" marker-end="url(#ah)"/>
+      <path class="e" d="M160 706 H198" marker-end="url(#ah)"/>
+      <path class="e" d="M310 706 H348" marker-end="url(#ah)"/>
+      <path class="e" d="M510 706 H548" marker-end="url(#ah)"/>
+      <path class="e" d="M660 706 H698" marker-end="url(#ah)"/>
+
+      <!-- judges -->
+      <rect class="box" x="700" y="560" width="180" height="172" rx="3"/>
+      <text class="t1" x="790" y="590" text-anchor="middle">Judges J</text>
+      <text class="t2" x="790" y="616" text-anchor="middle">FaceNet (main)</text>
+      <text class="t2" x="790" y="636" text-anchor="middle">AdaFace (independent)</text>
+      <text class="t2" x="790" y="656" text-anchor="middle">ArcFace (optimistic)</text>
+      <text class="lb" x="790" y="690" text-anchor="middle">embed both swaps</text>
+      <text class="lb" x="790" y="706" text-anchor="middle">and the clean x</text>
+
+      <path class="e" d="M790 732 V756 H145 V778" marker-end="url(#ah)"/>
+
+      <rect class="box" x="20" y="780" width="250" height="62" rx="3"/>
+      <text class="t1" x="145" y="800" text-anchor="middle">Scores per row</text>
+      <text class="t2" x="145" y="817" text-anchor="middle">s<tspan class="s" dy="3">cl</tspan><tspan dy="-3">, s</tspan><tspan class="s" dy="3">sh</tspan><tspan dy="-3">: cos to J(x)</tspan></text>
+      <text class="t2" x="145" y="832" text-anchor="middle">d: cos(J(sw<tspan class="s" dy="3">sh</tspan><tspan dy="-3">), J(sw</tspan><tspan class="s" dy="3">cl</tspan><tspan dy="-3">)) · L1</tspan></text>
+
+      <rect class="box" x="320" y="780" width="250" height="62" rx="3"/>
+      <text class="t1" x="445" y="800" text-anchor="middle">Aggregate</text>
+      <text class="t2" x="445" y="817" text-anchor="middle">per shield · q · judge · seen/unseen</text>
+      <text class="t2" x="445" y="832" text-anchor="middle">means + bootstrap 95% CIs</text>
+
+      <rect class="art" x="620" y="780" width="260" height="62" rx="3"/>
+      <text class="t1" x="750" y="800" text-anchor="middle">RQ1 results</text>
+      <text class="t2" x="750" y="817" text-anchor="middle">PI′(q) · success(q) · 1 − d̄</text>
+      <text class="t2" x="750" y="832" text-anchor="middle">breaking point (PI′ &lt; 0.1) · seen vs unseen</text>
+
+      <path class="e" d="M270 811 H318" marker-end="url(#ah)"/>
+      <path class="e" d="M570 811 H618" marker-end="url(#ah)"/>
+
+      <rect class="data" x="320" y="870" width="250" height="30" rx="14"/>
+      <text class="t2" x="445" y="889" text-anchor="middle">τ[J], s̄<tspan class="s" dy="3">imp</tspan><tspan dy="-3">[J] from phase 0</tspan></text>
+      <path class="e" d="M445 870 V844" marker-end="url(#ah)"/>
+
+      <!-- ═════ Band 3 · Purifier training ═════ -->
+      <rect class="band" x="0" y="930" width="900" height="230" rx="10"/>
+      <text class="bt" x="20" y="956">3 · RQ2 PURIFIER TRAINING <tspan class="q">setup A, train identities only</tspan></text>
+
+      <rect class="data" x="20" y="976" width="130" height="62" rx="14"/>
+      <text class="t1" x="85" y="1002" text-anchor="middle">train_src</text>
+      <text class="t2" x="85" y="1020" text-anchor="middle">attacker's own faces</text>
+
+      <rect class="box" x="185" y="976" width="160" height="62" rx="3"/>
+      <text class="t1" x="265" y="1002" text-anchor="middle">DF-RAP shield</text>
+      <text class="t2" x="265" y="1020" text-anchor="middle">vs t<tspan class="s" dy="3">sh</tspan><tspan dy="-3">, stored as PNG</tspan></text>
+
+      <rect class="box" x="380" y="976" width="160" height="62" rx="3"/>
+      <text class="t1" x="460" y="1002" text-anchor="middle">JPEG, random q</text>
+      <text class="t2" x="460" y="1020" text-anchor="middle">p ≈ 0.2: clean x instead</text>
+
+      <rect class="train" x="575" y="976" width="150" height="62" rx="3"/>
+      <text class="t1" x="650" y="1002" text-anchor="middle">U-Net P<tspan class="s" dy="3">φ</tspan></text>
+      <text class="t2" x="650" y="1020" text-anchor="middle">predicts the residual</text>
+
+      <rect class="art" x="760" y="976" width="120" height="62" rx="3"/>
+      <text class="t1" x="820" y="1002" text-anchor="middle">P<tspan class="s" dy="3">φ</tspan></text>
+      <text class="t2" x="820" y="1020" text-anchor="middle">frozen weights</text>
+
+      <path class="e" d="M150 1007 H183" marker-end="url(#ah)"/>
+      <path class="e" d="M345 1007 H378" marker-end="url(#ah)"/>
+      <path class="e" d="M540 1007 H573" marker-end="url(#ah)"/>
+      <path class="e" d="M725 1007 H758" marker-end="url(#ah)"/>
+
+      <rect class="box" x="520" y="1086" width="230" height="52" rx="3"/>
+      <text class="t1" x="635" y="1108" text-anchor="middle">Loss vs clean x</text>
+      <text class="t2" x="635" y="1125" text-anchor="middle">L1 + LPIPS + (1 − cos ArcFace)</text>
+
+      <path class="e" d="M610 1038 V1084" marker-end="url(#ah)"/>
+      <text class="lb" x="602" y="1066" text-anchor="end">P<tspan class="s" dy="3">φ</tspan><tspan dy="-3">(x̃)</tspan></text>
+      <path class="e dash" d="M690 1086 V1040" marker-end="url(#ah)"/>
+      <text class="lb" x="698" y="1066">update φ</text>
+
+      <path class="e" d="M85 1038 V1112 H518" marker-end="url(#ah)"/>
+      <text class="lb" x="300" y="1105" text-anchor="middle">clean x is the target</text>
+
+      <rect class="data" x="780" y="1100" width="100" height="30" rx="14"/>
+      <text class="t2" x="830" y="1119" text-anchor="middle">val_src</text>
+      <path class="e" d="M830 1100 V1040" marker-end="url(#ah)"/>
+      <text class="lb" x="838" y="1076">best</text>
+      <text class="lb" x="838" y="1089">ckpt</text>
+
+      <!-- ═════ Band 4 · RQ2 evaluation ═════ -->
+      <rect class="band" x="0" y="1170" width="900" height="280" rx="10"/>
+      <text class="bt" x="20" y="1196">4 · RQ2 EVALUATION <tspan class="q">test pairs × q × shield × purifier</tspan></text>
+
+      <rect class="data" x="20" y="1214" width="140" height="70" rx="14"/>
+      <text class="t1" x="90" y="1243" text-anchor="middle">Shielded source</text>
+      <text class="t2" x="90" y="1261" text-anchor="middle">or clean x (C6)</text>
+
+      <rect class="box" x="195" y="1214" width="100" height="70" rx="3"/>
+      <text class="t1" x="245" y="1243" text-anchor="middle">JPEG J<tspan class="s" dy="3">q</tspan></text>
+      <text class="t2" x="245" y="1261" text-anchor="middle">q ∈ Q</text>
+
+      <rect class="box" x="330" y="1214" width="230" height="70" rx="3"/>
+      <text class="t1" x="445" y="1238" text-anchor="middle">Purify b ∈ B</text>
+      <text class="t2" x="445" y="1256" text-anchor="middle"><tspan class="acc">P<tspan class="s" dy="3">φ</tspan><tspan dy="-3"></tspan></tspan> · extra JPEG · blur · median</text>
+      <text class="t2" x="445" y="1272" text-anchor="middle">FBCNN · DiffPure</text>
+
+      <rect class="box" x="595" y="1214" width="130" height="70" rx="3"/>
+      <text class="t1" x="660" y="1243" text-anchor="middle">SimSwap</text>
+      <text class="t2" x="660" y="1261" text-anchor="middle">S(·, t)</text>
+
+      <rect class="box" x="760" y="1214" width="120" height="70" rx="3"/>
+      <text class="t1" x="820" y="1243" text-anchor="middle">Judges J</text>
+      <text class="t2" x="820" y="1261" text-anchor="middle">FN · ADA · AF</text>
+
+      <path class="e" d="M160 1249 H193" marker-end="url(#ah)"/>
+      <path class="e" d="M295 1249 H328" marker-end="url(#ah)"/>
+      <path class="e" d="M560 1249 H593" marker-end="url(#ah)"/>
+      <path class="e" d="M725 1249 H758" marker-end="url(#ah)"/>
+
+      <rect class="data" x="370" y="1304" width="150" height="28" rx="14"/>
+      <text class="t2" x="445" y="1322" text-anchor="middle">P<tspan class="s" dy="3">φ</tspan><tspan dy="-3"> from phase 3</tspan></text>
+      <path class="e" d="M445 1304 V1286" marker-end="url(#ah)"/>
+
+      <path class="e" d="M820 1284 V1352 H185 V1370" marker-end="url(#ah)"/>
+
+      <rect class="box" x="20" y="1372" width="330" height="62" rx="3"/>
+      <text class="t1" x="185" y="1392" text-anchor="middle">Scores and fidelity per row</text>
+      <text class="t2" x="185" y="1409" text-anchor="middle">s<tspan class="s" dy="3">pu</tspan><tspan dy="-3">, d</tspan><tspan class="s" dy="3">pu</tspan><tspan dy="-3"> for each judge</tspan></text>
+      <text class="t2" x="185" y="1424" text-anchor="middle">PSNR · SSIM · LPIPS of b(J<tspan class="s" dy="3">q</tspan><tspan dy="-3">(·)) vs x</tspan></text>
+
+      <rect class="art" x="400" y="1372" width="480" height="62" rx="3"/>
+      <text class="t1" x="640" y="1392" text-anchor="middle">RQ2 results</text>
+      <text class="t2" x="640" y="1409" text-anchor="middle">compressed (C3) vs purified (C4) vs baselines (C5), at q = 92 and 85</text>
+      <text class="t2" x="640" y="1424" text-anchor="middle">unseen shields PGD, PGD-EOT (C7) · clean sanity (C6) · fidelity cost</text>
+
+      <path class="e" d="M350 1403 H398" marker-end="url(#ah)"/>
+    </svg>
+    </div>
+    <figcaption><b>One pair's path through the audit.</b> The shield δ is computed once per source against DF-RAP's fixed target t<sub>sh</sub>, then reused on every target t and JPEG quality q. Phase 2 swaps the clean and the shielded source side by side at the same q, so the shield's effect is measured against what compression alone already does (C0/C1 vs C2/C3). Phase 4 inserts a purifier or a baseline between JPEG and SimSwap and asks how much of the remaining protection it removes.</figcaption>
+  </figure>
+</main>
+
+</body></html>
