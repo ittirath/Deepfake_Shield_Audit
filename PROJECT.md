@@ -413,8 +413,7 @@ repo/
 ├── experiments/ run_rq1.py, run_rq2.py                             # Phase 2–3
 ├── results/                  # CSVs + final figures (commit)
 ├── DF_RAP/                   # gitignored, upstream repo at pinned commit 14eb38f, keeps its .git
-├── data/                     # gitignored: CelebAMask-HQ/, celeba/Anno/, celebahq_256/
-└── outputs/                  # gitignored: shields, swaps, smoke test
+└── data/                     # gitignored: CelebAMask-HQ/, celeba/Anno/, celebahq_256/
 ```
 - Never commit data, weights or generated images (size; CelebA licence). Commit `pairs.csv`, configs, result CSVs, final figures.
 - **DF_RAP is used as released — never edited, no patches.** Our code wraps it from `src/dfrap_api.py`. `setup_dfrap.sh` warns if DF_RAP's code has local edits, and writes DF_RAP's `.git/info/exclude` so that its own `git status` (and VS Code's nested-repo view) ignores our downloads.
@@ -567,3 +566,4 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 | 2026-11-20 | Phase 1 exit = own check (PI′ 95 % CI > 0 on $t_{sh}$, FN and AF); Huang et al. and DCT-SAP dropped | Huang's "≈99 %" is a pixel-distortion rate (mean distance > 0.05), not identity; DCT-SAP has no SimSwap. Prior-work metric = DF-RAP's own (ArcFace < 0.4, L1) |
 | 2026-11-20 | One conda env (`dfrap`) for everything, incl. FairFace and AdaFace | Teammates set up a single env |
 | 2026-11-20 | One `PROJECT.md` + one proposal (`docs/proposal/proposal.html` / `.pdf`), unversioned file names | Avoid confusion; versions live in git |
+| 2026-11-22 | No `outputs/` folder; smoke test only prints numbers | Figures live inline in notebooks; `results/` (eval) and `runs/` (purifier) to be added when needed |

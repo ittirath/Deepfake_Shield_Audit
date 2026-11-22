@@ -1,6 +1,5 @@
 # --- Data, weights & generated images (too large / licensed → local only) ---
 data/
-outputs/
 *.onnx
 *.pth
 *.pt

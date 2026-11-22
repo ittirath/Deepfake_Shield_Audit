@@ -27,11 +27,10 @@ deepfake-shield-audit/
 │   ├── SimSwap/arcface_model/arcface_checkpoint.tar
 │   ├── SimSwap/checkpoints/people/latest_net_G.pth   (+ the other files of that folder)
 │   └── data/OSN-transmission_mini_CelebA/            (ComGAN's training set = CelebA-HQ, see PROJECT.md §4.2)
-├── data/                    ← ignored
-│   ├── CelebAMask-HQ/       CelebA-HQ-img/ (30k × 1024²) + CelebA-HQ-to-CelebA-mapping.txt
-│   ├── celeba/Anno/         identity_CelebA.txt · list_attr_celeba.txt
-│   └── celebahq_256/        our 256×256 PNGs + _index.csv (made by prepare_celebahq.py)
-└── outputs/                 ← generated images: shields, swaps (ignored)
+└── data/                    ← ignored
+    ├── CelebAMask-HQ/       CelebA-HQ-img/ (30k × 1024²) + CelebA-HQ-to-CelebA-mapping.txt
+    ├── celeba/Anno/         identity_CelebA.txt · list_attr_celeba.txt
+    └── celebahq_256/        our 256×256 PNGs + _index.csv (made by prepare_celebahq.py)
 ```
 
 ### 1. Environment
@@ -107,7 +106,7 @@ python scripts/smoke_test.py
 This runs the SimSwap half of DF_RAP's demo through `src/dfrap_api.py` (~10 s on GPU, ~1 min on CPU). It should print
 ArcFace identity similarities of `clean 0.723 | fb: pgd 0.672 | fb: DF-RAP 0.334`, and roughly 0.15–0.35 for the freshly
 computed `pgd` / `DF-RAP` shields (these vary slightly between runs and devices). In words: both shields break the swap,
-Facebook compression erases plain PGD, and DF-RAP survives it. The image grid is written to `outputs/smoke/smoke_grid.png`.
+Facebook compression erases plain PGD, and DF-RAP survives it.
 
 Then open `notebooks/01_baseline_visual.ipynb` with the `dfrap` kernel and run all cells (~1 min on GPU). It shows swaps
 of 3 CelebA-HQ sources (clean / PGD / DF-RAP) at several JPEG qualities, scored with FaceNet and ArcFace. The first run

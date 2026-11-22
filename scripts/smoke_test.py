@@ -10,7 +10,6 @@ Expected ArcFace id-similarity(source, swap) (GTX 1660 Ti, torch 1.10.2+cu113):
     clean 0.723 | fb: pgd 0.672 | fb: DF-RAP 0.334      (fixed input files → reproducible)
     pgd, DF-RAP: ~0.15-0.35                              (fresh shields; GPU non-determinism → vary slightly per run)
 i.e. both shields work, plain PGD is erased by Facebook compression, DF-RAP survives it.
-Writes outputs/smoke/smoke_grid.png (top row: sources, bottom row: swaps).
 """
 import sys
 import time
@@ -21,12 +20,9 @@ warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-import torch                                      # noqa: E402
 import torch.nn.functional as F                   # noqa: E402
-from torchvision.utils import save_image          # noqa: E402
 import dfrap_api as api                           # noqa: E402
 
-OUT = ROOT / "outputs" / "smoke"
 DEMO = api.DFRAP / "data" / "images"
 
 simG = api.load_simswap()
@@ -51,7 +47,3 @@ swaps = {k: api.swap(v, t, simG) for k, v in srcs.items()}
 for k, sw in swaps.items():
     print(f"{k:12s} id-sim = {api.arcface_sim(x, sw, simG):.3f}   "
           f"MSE vs clean swap = {F.mse_loss(sw, swaps['clean']).item():.4f}")
-
-OUT.mkdir(parents=True, exist_ok=True)
-save_image(torch.cat([api.denorm(v) for v in [*srcs.values(), *swaps.values()]]), OUT / "smoke_grid.png", nrow=len(srcs))
-print(f"→ {OUT.relative_to(ROOT)}/smoke_grid.png")
