@@ -4,7 +4,7 @@
 > Can social-media compression and a learned purifier defeat anti-deepfake protection?
 >
 > ML for Science (EPFL) · group of 3 · living document — update the *Status* and *Decision log* sections as work progresses.
-> Last updated: 2026-11-20 (proposal v3.2: judges + τ calibration, demographic matching, target generalisation, PGD-EOT, purifier setups, limitations). Short version for the supervisor: `docs/proposal/proposal.html` / `.pdf`.
+> Last updated: 2026-11-22 (RQ1 notebook 03: splits, matched pairs, τ calibration, full JPEG sweep). Proposal v3.2 of 2026-11-20. Short version for the supervisor: `docs/proposal/proposal.html` / `.pdf`.
 
 ---
 
@@ -193,7 +193,8 @@ unknown, and for RQ2 so is the direction of any bias. Measured by supplementary 
 - Labels are predictions, used only to build pairs and calibrate τ; never reported per person. Per-group fairness analysis = future work.
 
 **Splits** (all by identity)
-- **Test:** ≈500 sources, one per identity, each with $t_{sh}$ + 5 matched targets. Fixed once in `configs/pairs.csv` — never regenerate.
+- **Test:** 500 sources, one per identity, each with $t_{sh}$ + 5 matched targets. Fixed once in `configs/pairs.csv` — never regenerate.
+- **Implemented** in `src/pairs.py` (2026-11-22), written once by notebook 03 to `configs/splits.csv` / `configs/pairs.csv`: 500 test / 300 validation / 5,383 train identities (random, not stratified; 2,278 / 1,230 / 26,415 photos). Gender and age per identity = majority vote over the person's photos (CelebA `Young` disagrees within 788 identities, `Male` within 164; tie → 1). Targets = one random photo each of 5 distinct other **test** identities, drawn uniformly over identities. Fallback to (gender, age) when the group has < 10 eligible test photos or < 5 identities: 23 / 500 sources.
 - **Validation (RQ2):** a few hundred images, for λ tuning and checkpoint selection.
 - **Purifier training (RQ2):** 10–20k CelebA-HQ images; also used for τ calibration. Identities **disjoint** from test and validation.
 
@@ -226,9 +227,9 @@ Notation for a pair $(x,t)$ at quality $q$: $sw_{cl} = S(J_q(x), t)$ (unprotecte
 | **Visibility / fidelity** | PSNR, SSIM, LPIPS: $x$ vs $x+\delta$; $x$ vs purifier output | Shield invisible? Purification preserves image? |
 
 - Always compare against $J$ of the **clean original** $x$ (the impersonated person).
-- Bootstrap 95 % CIs (resample pairs, ~1,000×). Fix all $\tau_J$, $\bar s_{imp,J}$ and the PI′ "broken" threshold (0.1) **before** running experiments.
+- Bootstrap 95 % CIs (resample **sources**, 1,000×: the 6 pairs of a source share its δ, so pairs are not independent; `metrics.bootstrap_cell_means`). Fix all $\tau_J$, $\bar s_{imp,J}$ and the PI′ "broken" threshold (0.1) **before** running experiments.
 
-**τ calibration procedure** (`scripts/calibrate_tau.py` → `configs/tau.yaml`), once, on **clean** images of **training identities** (test set untouched), per judge:
+**τ calibration procedure** (`src/calibration.py`, run by notebook 03 → `configs/tau.json`), once, on **clean** images of **training identities** (test set untouched), per judge:
 ```python
 emb = {img: J(img) for img in calib_images}          # embed each image once
 gen = cos over genuine pairs   (same identity, different photos)
@@ -407,23 +408,26 @@ repo/
 │   ├── setup_dfrap.sh        # clone DF_RAP + AdaFace into external/ at pinned commits, extract zips, verify weights (SHA-256), check data
 │   ├── prepare_celebahq.py   # CelebA-HQ 1024 → 256 PNG + _index.csv (CelebA file, identity)
 │   ├── annotate_demographics.py  # (Phase 1) FairFace 4-class + CelebA Male/Young → _demographics.csv
-│   ├── make_pairs.py         # (Phase 1) identity splits + matched targets → configs/pairs.csv
-│   ├── calibrate_tau.py      # (Phase 1) genuine / matched-impostor sims per judge → configs/tau.yaml
 │   └── smoke_test.py         # SimSwap half of DF-RAP's demo through dfrap_api (GPU or CPU)
 ├── docs/proposal/            # proposal.html (source) + proposal.pdf: short version of this file for the supervisor
 ├── notebooks/
 │   ├── 01_baseline_visual.ipynb  # C0–C3, 3 shields × 3 judges, 3 sources × 4 targets × 8 q: swap grids, PI′, success, M2 (sanity, not stats)
-│   └── 02_demographic_labels.ipynb  # FairFace conflicts (race4_ok = 0): inspect per person, rules applied, final ethnicity / group sizes
+│   ├── 02_demographic_labels.ipynb  # FairFace conflicts (race4_ok = 0): inspect per person, rules applied, final ethnicity / group sizes
+│   └── 03_RQ1.ipynb          # RQ1 full run: splits + matched pairs, τ calibration, shields, JPEG sweep, PI′ / success / M2 with CIs, RQ1b
 ├── src/
 │   ├── dfrap_api.py          # ONLY file importing DF-RAP code (absolute paths, CPU/GPU SimSwap loader)
 │   ├── compression.py        # JPEG (Pillow, 4:2:0), png8 round-trip — done
-│   ├── metrics.py            # FaceNet/AdaFace/ArcFace embedders, cos, PSNR — done; (Phase 1) PI′, success rate, LPIPS/SSIM, bootstrap
+│   ├── metrics.py            # FaceNet/AdaFace/ArcFace embedders, cos, PSNR, PI′, success rate, source bootstrap, breaking point — done
 │   ├── demographics.py       # final ethnicity per identity: race4_id + manual rules for 4- vs 7-class conflicts — done
 │   ├── shields.py            # PGD-EOT (DiffJPEG at qf.txt QFs in the PGD loop), via dfrap_api — done
+│   ├── configs.py            # write-once CSV / JSON configs (read after the first write) — done
+│   ├── pairs.py              # identity labels, splits, matched (source, target) pairs + invariant checks — done
+│   ├── calibration.py        # judge embeddings of training photos, genuine / matched / random impostor scores, τ — done
+│   ├── rq1.py                # resumable loops: shields → PNG, swaps → per-row CSV; shield visibility — done
 │   └── purifier/             # (Phase 3) U-Net + training
-├── configs/  pairs.csv, tau.yaml (τ, s_imp per judge), rq1.yaml (QFs, ε, PI′ threshold) — all COMMITTED   # Phase 1
-├── experiments/ run_rq1.py, run_rq2.py                             # Phase 2–3
-├── results/                  # CSVs + final figures (commit)
+├── configs/  splits.csv, pairs.csv, tau.json (τ, s_imp per judge), rq1.json (QFs, ε, FAR, PI′ threshold, seed) — written once by notebook 03, COMMITTED
+├── results/                  # CSVs (commit): rq1/swap_scores.csv = one row per (pair, condition, q)
+│                             # data/rq1/ (ignored): shields as PNG, calibration embedding cache
 ├── external/                 # gitignored: upstream repos at pinned commits, each keeps its .git, never edited
 │   ├── DF_RAP/               # at 14eb38f (+ its weights; the OSN dataset is not needed)
 │   └── AdaFace/              # at c60eaa7 (judge; metrics.py loads its net.py) + pretrained/*.ckpt
@@ -483,7 +487,7 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 - Save every intermediate image as **8-bit PNG** (shielded, purified) before the next stage; "q = none" = PNG round-trip.
 - JPEG: Pillow `img.save(buf, "JPEG", quality=q, subsampling=<fixed>)`, reload, convert back to [-1,1].
 - Log one CSV row per (pair, target, shield, q, judge[, purifier]); compute aggregates from the CSV, not inside the loop.
-- Seeds fixed; QF list, ε and the PI′ threshold in `configs/rq1.yaml`; τ and $\bar s_{imp}$ per judge in `configs/tau.yaml`.
+- Seeds fixed; QF list, ε and the PI′ threshold in `configs/rq1.json`; τ and $\bar s_{imp}$ per judge in `configs/tau.json` (JSON: PyYAML is not in the env).
 - **One conda env (`dfrap`)** for everything, including FairFace and AdaFace.
 
 ---
@@ -546,7 +550,7 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 | Demographic labels (`annotate_demographics.py`, `src/demographics.py`) | Done 2026-11-22: raw FairFace output `data/celebahq_256/_demographics.csv` (committed); final `ethnicity` = `demographics.load_demographics()`, all non-agreeing (race4, race7) cells reviewed and resolved by manual rules (6,183 / 6,217 ids; White 80.3 %, Black 7.9 %, Asian 6.3 %, Hispanic 3.4 %, Indian 2.1 %); §4.2 |
 | AdaFace judge | Done: `metrics.adaface_embedder` (IR-101 WebFace12M, `external/AdaFace`), gate passed (§8.5b) |
 | PGD-EOT shield | Done: `src/shields.py`, checks of §3.5 passed |
-| Phase 1 (C0–C2, full scale) | Not started: `pairs.csv` (matched targets), τ / $\bar s_{imp}$ calibration ×3 judges, PI′ / success rate / bootstrap |
+| Phase 1 + 2 (RQ1, full scale) | Code done 2026-11-22: `notebooks/03_RQ1.ipynb` + `src/{configs,pairs,calibration,rq1}.py`, PI′ / success / bootstrap in `metrics.py`; dry run on 3 sources passed. **Next:** run it (writes `configs/`, shields ≈3 h, then swaps), then commit `configs/` + `results/rq1/` |
 | EOLT code | Action: email the authors |
 
 ## 12. Decision log
@@ -587,9 +591,14 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 | 2026-11-22 | PGD-EOT implemented now (`src/shields.py`) rather than as stretch | Cheap (≈2 s per shield, no new dependency); needed in notebook 01 and for C7 |
 | 2026-11-22 | DF_RAP moved from `./DF_RAP` to `external/DF_RAP` (next to AdaFace); `setup_dfrap.sh` moves old checkouts | One place for upstream code used as released; only `dfrap_api.DFRAP` and docs changed |
 | 2026-11-22 | Keep PGD-EOT as a DF-RAP ablation, not a competitor; no `ComG_woj` (U-Net-only) shield for now | DF-RAP's `ComG` already ends in the same DiffJPEG at the same QFs, so PGD-EOT = DF-RAP minus the learned U-Net; it tells whether JPEG losses are DF-RAP-specific or inherent. Pillow evaluation favours PGD-EOT → never read "PGD-EOT > DF-RAP" as a real-world ranking |
-| 2026-11-22 | Notebook 01 uses provisional τ / $\bar s_{imp}$ (random impostors, 100 CelebA-HQ ids) and random targets | `calibrate_tau.py` and matched pairs not written yet; to be swapped in once they exist |
+| 2026-11-22 | Notebook 01 uses provisional τ / $\bar s_{imp}$ (random impostors, 100 CelebA-HQ ids) and random targets | Calibration and matched pairs not written yet; superseded by notebook 03 for RQ1 |
 | 2026-11-22 | Supplementary S2 dropped; OSN-transmission dataset deleted locally (10.5 GB) | Only needed for S2 and the (done) overlap check; nothing in the code reads it |
 | 2026-11-22 | FairFace labels: 4-class `race4_id` per identity (mean probabilities), restricted to identities where the 7-class model doesn't conflict (`race4_ok`); no dlib | Per-person label keeps a person in one group; spot-check showed the 4-class model puts White people in Asian/Indian where the 7-class one is right; CelebA-HQ already aligned; no new dependency |
 | 2026-11-22 | `_demographics.csv` committed (`.gitignore` exception in `data/`); FairFace weights deleted after labelling, SHA-256 + source commit recorded | Teammates get the labels without FairFace; disk space |
 | 2026-11-22 | Resolve FairFace 4- vs 7-class conflicts by manual rules instead of dropping them (supersedes the `race4_ok` filter); add Hispanic group (race4 Asian ∧ race7 Latino only) | Every conflicted identity inspected: White side reliable, Asian ∧ Latino were Hispanic, other cells clear or dropped (20 ids); keeps 99.7 % of identities. Rules in `src/demographics.py`, raw CSV untouched |
 | 2026-11-22 | Also review the non-conflict cells race4 White/Black/Indian ∧ race7 Latino / Middle Eastern: Black/Indian ∧ Latino → Hispanic, Black ∧ Middle Eastern → White, Indian ∧ Middle Eastern → drop, White ∧ any → White | Inspection: race4 Black/Indian with race7 Latino were Hispanic; Hispanic group grows 76 → 213 ids; 34 ids dropped in total |
+| 2026-11-22 | RQ1 runs in `notebooks/03_RQ1.ipynb`, calling resumable functions in `src/` (no `experiments/run_rq1.py`, no `make_pairs.py` / `calibrate_tau.py` scripts) | One place to run and read RQ1; shields (PNG) and swap scores (CSV, per source) are written as they go, so a killed kernel resumes |
+| 2026-11-22 | Splits 500 test / 300 validation / rest train (random by identity); targets from test-split photos of other identities | Proposal sizes; train (~26k photos) serves τ calibration now and the purifier later; test photos stay untouched by calibration |
+| 2026-11-22 | Gender / age per identity by majority vote over photos | CelebA `Male` / `Young` are per photo and disagree within a person; per-identity labels keep a person in one group, as ethnicity |
+| 2026-11-22 | τ from 1M matched impostor pairs, uniform over all same-group pairs, pooled; random impostors as sensitivity; configs as JSON (`tau.json`, `rq1.json`) written once | Proposal §4.4; PyYAML not in the env (no new dependency) |
+| 2026-11-22 | Bootstrap CIs resample sources, not pairs | The 6 pairs of a source share the same δ (correlated); resampling pairs would give too narrow CIs |

@@ -20,9 +20,12 @@ deepfake-shield-audit/
 ├── scripts/  setup_dfrap.sh · prepare_celebahq.py · annotate_demographics.py · smoke_test.py
 ├── src/      dfrap_api.py   ← the only module that imports DF_RAP
 │             compression.py (JPEG) · metrics.py (FaceNet / AdaFace / ArcFace) · shields.py (PGD-EOT)
-│             demographics.py (final ethnicity per person)
+│             demographics.py (final ethnicity per person) · pairs.py (splits, matched pairs) · calibration.py (τ)
+│             rq1.py (resumable shield / swap loops) · configs.py (write-once configs)
 ├── notebooks/ 01_baseline_visual.ipynb · 02_demographic_labels.ipynb (FairFace conflicts → final ethnicity)
-├── results/                 ← result CSVs + final figures (committed)
+│             03_RQ1.ipynb (RQ1 full run)
+├── configs/                 ← splits.csv · pairs.csv · tau.json · rq1.json, written once by notebook 03 (committed)
+├── results/                 ← result CSVs, e.g. rq1/swap_scores.csv (committed)
 ├── external/                ← ignored: upstream repos at pinned commits, set up by scripts/setup_dfrap.sh, never edited
 │   ├── AdaFace/             judge (only net.py is used) + pretrained/adaface_ir101_webface12m.ckpt
 │   └── DF_RAP/              the audited shield
@@ -32,8 +35,9 @@ deepfake-shield-audit/
 └── data/                    ← ignored, except data/celebahq_256/_demographics.csv
     ├── CelebAMask-HQ/       CelebA-HQ-img/ (30k × 1024²) + CelebA-HQ-to-CelebA-mapping.txt
     ├── celeba/Anno/         identity_CelebA.txt · list_attr_celeba.txt
-    └── celebahq_256/        our 256×256 PNGs + _index.csv (made by prepare_celebahq.py)
-                             + _demographics.csv (FairFace ethnicity + CelebA gender/age, committed)
+    ├── celebahq_256/        our 256×256 PNGs + _index.csv (made by prepare_celebahq.py)
+    │                        + _demographics.csv (FairFace ethnicity + CelebA gender/age, committed)
+    └── rq1/                 shields as PNG + calibration embedding cache (made by notebook 03)
 ```
 
 ### 1. Environment
