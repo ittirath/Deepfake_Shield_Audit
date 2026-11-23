@@ -1,0 +1,28 @@
+{
+  "qualities": [
+    "none",
+    "95",
+    "92",
+    "90",
+    "85",
+    "80",
+    "70",
+    "50"
+  ],
+  "shields": [
+    "PGD",
+    "DF-RAP",
+    "PGD-EOT"
+  ],
+  "epsilon": 0.05,
+  "n_test_sources": 500,
+  "n_validation_identities": 300,
+  "n_targets_per_source": 5,
+  "min_group_images": 10,
+  "far": 0.001,
+  "n_impostor_pairs": 1000000,
+  "pi_broken": 0.1,
+  "seed": 0,
+  "pillow_version": "8.4.0",
+  "jpeg_subsampling": "4:2:0"
+}

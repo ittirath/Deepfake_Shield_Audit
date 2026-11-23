@@ -1,0 +1,3001 @@
+source_hq,source_identity,target,target_hq,target_identity,seen,match_level
+295,8472,t_sh,-1,-1,True,shield target (fixed)
+295,8472,hq29883,29883,730,False,gender+age+ethnicity
+295,8472,hq26122,26122,8834,False,gender+age+ethnicity
+295,8472,hq00427,427,4119,False,gender+age+ethnicity
+295,8472,hq05245,5245,3532,False,gender+age+ethnicity
+295,8472,hq15762,15762,7780,False,gender+age+ethnicity
+349,5953,t_sh,-1,-1,True,shield target (fixed)
+349,5953,hq24768,24768,2870,False,gender+age+ethnicity
+349,5953,hq18216,18216,4663,False,gender+age+ethnicity
+349,5953,hq11223,11223,8526,False,gender+age+ethnicity
+349,5953,hq09462,9462,9731,False,gender+age+ethnicity
+349,5953,hq27724,27724,6620,False,gender+age+ethnicity
+376,5140,t_sh,-1,-1,True,shield target (fixed)
+376,5140,hq29076,29076,9267,False,gender+age+ethnicity
+376,5140,hq07613,7613,9735,False,gender+age+ethnicity
+376,5140,hq26496,26496,799,False,gender+age+ethnicity
+376,5140,hq26618,26618,9129,False,gender+age+ethnicity
+376,5140,hq01277,1277,7175,False,gender+age+ethnicity
+498,5438,t_sh,-1,-1,True,shield target (fixed)
+498,5438,hq16943,16943,8224,False,gender+age+ethnicity
+498,5438,hq26618,26618,9129,False,gender+age+ethnicity
+498,5438,hq23885,23885,382,False,gender+age+ethnicity
+498,5438,hq18076,18076,7927,False,gender+age+ethnicity
+498,5438,hq08987,8987,6846,False,gender+age+ethnicity
+568,1628,t_sh,-1,-1,True,shield target (fixed)
+568,1628,hq04919,4919,4119,False,gender+age+ethnicity
+568,1628,hq26340,26340,5036,False,gender+age+ethnicity
+568,1628,hq20711,20711,697,False,gender+age+ethnicity
+568,1628,hq12377,12377,3532,False,gender+age+ethnicity
+568,1628,hq11363,11363,7758,False,gender+age+ethnicity
+604,1220,t_sh,-1,-1,True,shield target (fixed)
+604,1220,hq28163,28163,8302,False,gender+age+ethnicity
+604,1220,hq21866,21866,6884,False,gender+age+ethnicity
+604,1220,hq14071,14071,3039,False,gender+age+ethnicity
+604,1220,hq20080,20080,1889,False,gender+age+ethnicity
+604,1220,hq25464,25464,5073,False,gender+age+ethnicity
+680,1308,t_sh,-1,-1,True,shield target (fixed)
+680,1308,hq06441,6441,2261,False,gender+age+ethnicity
+680,1308,hq02185,2185,6392,False,gender+age+ethnicity
+680,1308,hq06139,6139,448,False,gender+age+ethnicity
+680,1308,hq12337,12337,7861,False,gender+age+ethnicity
+680,1308,hq25695,25695,2239,False,gender+age+ethnicity
+693,5455,t_sh,-1,-1,True,shield target (fixed)
+693,5455,hq28040,28040,5953,False,gender+age+ethnicity
+693,5455,hq24748,24748,2948,False,gender+age+ethnicity
+693,5455,hq18419,18419,4594,False,gender+age+ethnicity
+693,5455,hq29921,29921,9267,False,gender+age+ethnicity
+693,5455,hq13344,13344,849,False,gender+age+ethnicity
+720,6774,t_sh,-1,-1,True,shield target (fixed)
+720,6774,hq20908,20908,2381,False,gender+age+ethnicity
+720,6774,hq21546,21546,9574,False,gender+age+ethnicity
+720,6774,hq28945,28945,7586,False,gender+age+ethnicity
+720,6774,hq19276,19276,4732,False,gender+age+ethnicity
+720,6774,hq22860,22860,8178,False,gender+age+ethnicity
+744,6367,t_sh,-1,-1,True,shield target (fixed)
+744,6367,hq08695,8695,3795,False,gender+age+ethnicity
+744,6367,hq20140,20140,2450,False,gender+age+ethnicity
+744,6367,hq07092,7092,4973,False,gender+age+ethnicity
+744,6367,hq00495,495,3802,False,gender+age+ethnicity
+744,6367,hq12727,12727,2055,False,gender+age+ethnicity
+880,4808,t_sh,-1,-1,True,shield target (fixed)
+880,4808,hq23912,23912,4732,False,gender+age+ethnicity
+880,4808,hq16632,16632,180,False,gender+age+ethnicity
+880,4808,hq18159,18159,4225,False,gender+age+ethnicity
+880,4808,hq27767,27767,3066,False,gender+age+ethnicity
+880,4808,hq10433,10433,6730,False,gender+age+ethnicity
+897,8222,t_sh,-1,-1,True,shield target (fixed)
+897,8222,hq23484,23484,7862,False,gender+age+ethnicity
+897,8222,hq12947,12947,3746,False,gender+age+ethnicity
+897,8222,hq03457,3457,842,False,gender+age+ethnicity
+897,8222,hq14909,14909,3396,False,gender+age+ethnicity
+897,8222,hq21880,21880,3586,False,gender+age+ethnicity
+1028,4276,t_sh,-1,-1,True,shield target (fixed)
+1028,4276,hq28453,28453,7155,False,gender+age+ethnicity
+1028,4276,hq22437,22437,4549,False,gender+age+ethnicity
+1028,4276,hq13023,13023,7984,False,gender+age+ethnicity
+1028,4276,hq24467,24467,4983,False,gender+age+ethnicity
+1028,4276,hq28864,28864,1665,False,gender+age+ethnicity
+1036,4103,t_sh,-1,-1,True,shield target (fixed)
+1036,4103,hq27391,27391,21,False,gender+age+ethnicity
+1036,4103,hq28824,28824,9564,False,gender+age+ethnicity
+1036,4103,hq18307,18307,4715,False,gender+age+ethnicity
+1036,4103,hq06677,6677,8345,False,gender+age+ethnicity
+1036,4103,hq09359,9359,7096,False,gender+age+ethnicity
+1301,6615,t_sh,-1,-1,True,shield target (fixed)
+1301,6615,hq11363,11363,7758,False,gender+age+ethnicity
+1301,6615,hq26349,26349,8762,False,gender+age+ethnicity
+1301,6615,hq22299,22299,730,False,gender+age+ethnicity
+1301,6615,hq24339,24339,2055,False,gender+age+ethnicity
+1301,6615,hq19957,19957,5036,False,gender+age+ethnicity
+1580,2878,t_sh,-1,-1,True,shield target (fixed)
+1580,2878,hq24980,24980,1599,False,gender+age+ethnicity
+1580,2878,hq06500,6500,849,False,gender+age+ethnicity
+1580,2878,hq24748,24748,2948,False,gender+age+ethnicity
+1580,2878,hq20121,20121,7175,False,gender+age+ethnicity
+1580,2878,hq18419,18419,4594,False,gender+age+ethnicity
+1761,327,t_sh,-1,-1,True,shield target (fixed)
+1761,327,hq16101,16101,448,False,gender+age+ethnicity
+1761,327,hq03808,3808,9610,False,gender+age+ethnicity
+1761,327,hq04641,4641,7119,False,gender+age+ethnicity
+1761,327,hq22883,22883,3801,False,gender+age+ethnicity
+1761,327,hq27141,27141,2133,False,gender+age+ethnicity
+2123,7611,t_sh,-1,-1,True,shield target (fixed)
+2123,7611,hq28394,28394,5302,False,gender+age+ethnicity
+2123,7611,hq22997,22997,4596,False,gender+age+ethnicity
+2123,7611,hq20538,20538,5702,False,gender+age+ethnicity
+2123,7611,hq15774,15774,7987,False,gender+age+ethnicity
+2123,7611,hq12706,12706,138,False,gender+age+ethnicity
+2131,8150,t_sh,-1,-1,True,shield target (fixed)
+2131,8150,hq14379,14379,9651,False,gender+age+ethnicity
+2131,8150,hq28745,28745,8302,False,gender+age+ethnicity
+2131,8150,hq18156,18156,3746,False,gender+age+ethnicity
+2131,8150,hq02567,2567,5507,False,gender+age+ethnicity
+2131,8150,hq10730,10730,9488,False,gender+age+ethnicity
+2163,138,t_sh,-1,-1,True,shield target (fixed)
+2163,138,hq28862,28862,7987,False,gender+age+ethnicity
+2163,138,hq12499,12499,6998,False,gender+age+ethnicity
+2163,138,hq29754,29754,4596,False,gender+age+ethnicity
+2163,138,hq11744,11744,6674,False,gender+age+ethnicity
+2163,138,hq28394,28394,5302,False,gender+age+ethnicity
+2229,1538,t_sh,-1,-1,True,shield target (fixed)
+2229,1538,hq29756,29756,6844,False,gender+age+ethnicity
+2229,1538,hq17181,17181,1308,False,gender+age+ethnicity
+2229,1538,hq19922,19922,7237,False,gender+age+ethnicity
+2229,1538,hq10307,10307,3350,False,gender+age+ethnicity
+2229,1538,hq29343,29343,6949,False,gender+age+ethnicity
+2382,2837,t_sh,-1,-1,True,shield target (fixed)
+2382,2837,hq09944,9944,172,False,gender+age+ethnicity
+2382,2837,hq14561,14561,1004,False,gender+age+ethnicity
+2382,2837,hq29144,29144,5681,False,gender+age+ethnicity
+2382,2837,hq00693,693,5455,False,gender+age+ethnicity
+2382,2837,hq25454,25454,1542,False,gender+age+ethnicity
+2409,745,t_sh,-1,-1,True,shield target (fixed)
+2409,745,hq29801,29801,4854,False,gender+age+ethnicity
+2409,745,hq13427,13427,7454,False,gender+age+ethnicity
+2409,745,hq22852,22852,9378,False,gender+age+ethnicity
+2409,745,hq23056,23056,3274,False,gender+age+ethnicity
+2409,745,hq16671,16671,1163,False,gender+age+ethnicity
+2441,1341,t_sh,-1,-1,True,shield target (fixed)
+2441,1341,hq24970,24970,8340,False,gender+age+ethnicity
+2441,1341,hq20197,20197,8281,False,gender+age+ethnicity
+2441,1341,hq27475,27475,1797,False,gender+age+ethnicity
+2441,1341,hq22549,22549,1068,False,gender+age+ethnicity
+2441,1341,hq22427,22427,6884,False,gender+age+ethnicity
+2567,5507,t_sh,-1,-1,True,shield target (fixed)
+2567,5507,hq05976,5976,4397,False,gender+age+ethnicity
+2567,5507,hq01504,1504,7910,False,gender+age+ethnicity
+2567,5507,hq27273,27273,9411,False,gender+age+ethnicity
+2567,5507,hq20486,20486,3526,False,gender+age+ethnicity
+2567,5507,hq02131,2131,8150,False,gender+age+ethnicity
+2656,3633,t_sh,-1,-1,True,shield target (fixed)
+2656,3633,hq23338,23338,1169,False,gender+age+ethnicity
+2656,3633,hq23998,23998,7861,False,gender+age+ethnicity
+2656,3633,hq22904,22904,6729,False,gender+age+ethnicity
+2656,3633,hq25454,25454,1542,False,gender+age+ethnicity
+2656,3633,hq04938,4938,1529,False,gender+age+ethnicity
+2805,6677,t_sh,-1,-1,True,shield target (fixed)
+2805,6677,hq20918,20918,7175,False,gender+age+ethnicity
+2805,6677,hq05797,5797,7312,False,gender+age+ethnicity
+2805,6677,hq17181,17181,1308,False,gender+age+ethnicity
+2805,6677,hq13992,13992,8221,False,gender+age+ethnicity
+2805,6677,hq07688,7688,5356,False,gender+age+ethnicity
+2912,8989,t_sh,-1,-1,True,shield target (fixed)
+2912,8989,hq10029,10029,6953,False,gender+age+ethnicity
+2912,8989,hq09783,9783,7785,False,gender+age+ethnicity
+2912,8989,hq16726,16726,1351,False,gender+age+ethnicity
+2912,8989,hq12776,12776,4663,False,gender+age+ethnicity
+2912,8989,hq12191,12191,4562,False,gender+age+ethnicity
+2935,7759,t_sh,-1,-1,True,shield target (fixed)
+2935,7759,hq13175,13175,4973,False,gender+age+ethnicity
+2935,7759,hq19335,19335,6134,False,gender+age+ethnicity
+2935,7759,hq18935,18935,6367,False,gender+age+ethnicity
+2935,7759,hq26122,26122,8834,False,gender+age+ethnicity
+2935,7759,hq08956,8956,6523,False,gender+age+ethnicity
+2970,4154,t_sh,-1,-1,True,shield target (fixed)
+2970,4154,hq18219,18219,7456,False,gender+age+ethnicity
+2970,4154,hq26177,26177,5362,False,gender+age+ethnicity
+2970,4154,hq07613,7613,9735,False,gender+age+ethnicity
+2970,4154,hq20206,20206,6647,False,gender+age+ethnicity
+2970,4154,hq27341,27341,5279,False,gender+age+ethnicity
+3120,5394,t_sh,-1,-1,True,shield target (fixed)
+3120,5394,hq27106,27106,8340,False,gender+age+ethnicity
+3120,5394,hq27273,27273,9411,False,gender+age+ethnicity
+3120,5394,hq18981,18981,2061,False,gender+age+ethnicity
+3120,5394,hq24565,24565,1889,False,gender+age+ethnicity
+3120,5394,hq02566,2566,4164,False,gender+age+ethnicity
+3232,3473,t_sh,-1,-1,True,shield target (fixed)
+3232,3473,hq22001,22001,9610,False,gender+age+ethnicity
+3232,3473,hq02569,2569,439,False,gender+age+ethnicity
+3232,3473,hq08223,8223,7984,False,gender+age+ethnicity
+3232,3473,hq02356,2356,6846,False,gender+age+ethnicity
+3232,3473,hq10307,10307,3350,False,gender+age+ethnicity
+3301,5272,t_sh,-1,-1,True,shield target (fixed)
+3301,5272,hq14856,14856,2140,False,gender+age+ethnicity
+3301,5272,hq22786,22786,3158,False,gender+age+ethnicity
+3301,5272,hq21009,21009,992,False,gender+age+ethnicity
+3301,5272,hq19498,19498,9843,False,gender+age+ethnicity
+3301,5272,hq01028,1028,4276,False,gender+age+ethnicity
+3312,7260,t_sh,-1,-1,True,shield target (fixed)
+3312,7260,hq18653,18653,5438,False,gender+age+ethnicity
+3312,7260,hq28709,28709,615,False,gender+age+ethnicity
+3312,7260,hq23334,23334,5665,False,gender+age+ethnicity
+3312,7260,hq26310,26310,1392,False,gender+age+ethnicity
+3312,7260,hq24748,24748,2948,False,gender+age+ethnicity
+3323,8126,t_sh,-1,-1,True,shield target (fixed)
+3323,8126,hq28581,28581,3424,False,gender+age+ethnicity
+3323,8126,hq26885,26885,3503,False,gender+age+ethnicity
+3323,8126,hq26764,26764,9591,False,gender+age+ethnicity
+3323,8126,hq19239,19239,1224,False,gender+age+ethnicity
+3323,8126,hq13850,13850,3361,False,gender+age+ethnicity
+3333,4601,t_sh,-1,-1,True,shield target (fixed)
+3333,4601,hq24439,24439,2870,False,gender+age+ethnicity
+3333,4601,hq26854,26854,4990,False,gender+age+ethnicity
+3333,4601,hq04945,4945,327,False,gender+age+ethnicity
+3333,4601,hq14208,14208,1474,False,gender+age+ethnicity
+3333,4601,hq11529,11529,7984,False,gender+age+ethnicity
+3427,5748,t_sh,-1,-1,True,shield target (fixed)
+3427,5748,hq27571,27571,2403,False,gender+age+ethnicity
+3427,5748,hq14415,14415,8078,False,gender+age+ethnicity
+3427,5748,hq29737,29737,7543,False,gender+age+ethnicity
+3427,5748,hq20479,20479,7705,False,gender+age+ethnicity
+3427,5748,hq11913,11913,4637,False,gender+age+ethnicity
+3443,6998,t_sh,-1,-1,True,shield target (fixed)
+3443,6998,hq02123,2123,7611,False,gender+age+ethnicity
+3443,6998,hq07579,7579,5702,False,gender+age+ethnicity
+3443,6998,hq01585,1585,7985,False,gender+age+ethnicity
+3443,6998,hq20325,20325,138,False,gender+age+ethnicity
+3443,6998,hq11428,11428,6674,False,gender+age+ethnicity
+3659,8079,t_sh,-1,-1,True,shield target (fixed)
+3659,8079,hq12835,12835,9412,False,gender+age+ethnicity
+3659,8079,hq22852,22852,9378,False,gender+age+ethnicity
+3659,8079,hq18224,18224,4854,False,gender+age+ethnicity
+3659,8079,hq23056,23056,3274,False,gender+age+ethnicity
+3659,8079,hq13999,13999,10071,False,gender+age+ethnicity
+3743,5702,t_sh,-1,-1,True,shield target (fixed)
+3743,5702,hq03443,3443,6998,False,gender+age+ethnicity
+3743,5702,hq15774,15774,7987,False,gender+age+ethnicity
+3743,5702,hq29754,29754,4596,False,gender+age+ethnicity
+3743,5702,hq03511,3511,138,False,gender+age+ethnicity
+3743,5702,hq11428,11428,6674,False,gender+age+ethnicity
+3806,322,t_sh,-1,-1,True,shield target (fixed)
+3806,322,hq07961,7961,5176,False,gender+age+ethnicity
+3806,322,hq19553,19553,621,False,gender+age+ethnicity
+3806,322,hq19266,19266,439,False,gender+age+ethnicity
+3806,322,hq02321,2321,4154,False,gender+age+ethnicity
+3806,322,hq11973,11973,815,False,gender+age+ethnicity
+3828,2398,t_sh,-1,-1,True,shield target (fixed)
+3828,2398,hq10036,10036,8124,False,gender+age+ethnicity
+3828,2398,hq05976,5976,4397,False,gender+age+ethnicity
+3828,2398,hq16983,16983,2393,False,gender+age+ethnicity
+3828,2398,hq12054,12054,4825,False,gender+age+ethnicity
+3828,2398,hq23772,23772,8414,False,gender+age+ethnicity
+3865,3043,t_sh,-1,-1,True,shield target (fixed)
+3865,3043,hq28581,28581,3424,False,gender+age+ethnicity
+3865,3043,hq13761,13761,1540,False,gender+age+ethnicity
+3865,3043,hq19160,19160,9502,False,gender+age+ethnicity
+3865,3043,hq15457,15457,2381,False,gender+age+ethnicity
+3865,3043,hq19918,19918,7586,False,gender+age+ethnicity
+3883,898,t_sh,-1,-1,True,shield target (fixed)
+3883,898,hq10036,10036,8124,False,gender+age+ethnicity
+3883,898,hq08539,8539,9810,False,gender+age+ethnicity
+3883,898,hq15532,15532,281,False,gender+age+ethnicity
+3883,898,hq22427,22427,6884,False,gender+age+ethnicity
+3883,898,hq26823,26823,6410,False,gender+age+ethnicity
+3901,9731,t_sh,-1,-1,True,shield target (fixed)
+3901,9731,hq02015,2015,6509,False,gender+age+ethnicity
+3901,9731,hq19783,19783,1442,False,gender+age+ethnicity
+3901,9731,hq03333,3333,4601,False,gender+age+ethnicity
+3901,9731,hq28709,28709,615,False,gender+age+ethnicity
+3901,9731,hq07613,7613,9735,False,gender+age+ethnicity
+4204,7924,t_sh,-1,-1,True,shield target (fixed)
+4204,7924,hq26863,26863,1699,False,gender+age+ethnicity
+4204,7924,hq28430,28430,4702,False,gender+age+ethnicity
+4204,7924,hq23772,23772,8414,False,gender+age+ethnicity
+4204,7924,hq19263,19263,3247,False,gender+age+ethnicity
+4204,7924,hq20847,20847,2622,False,gender+age+ethnicity
+4275,6530,t_sh,-1,-1,True,shield target (fixed)
+4275,6530,hq23750,23750,477,False,gender+age+ethnicity
+4275,6530,hq07434,7434,7175,False,gender+age+ethnicity
+4275,6530,hq26177,26177,5362,False,gender+age+ethnicity
+4275,6530,hq17175,17175,9764,False,gender+age+ethnicity
+4275,6530,hq28790,28790,4600,False,gender+age+ethnicity
+4860,4549,t_sh,-1,-1,True,shield target (fixed)
+4860,4549,hq29433,29433,5140,False,gender+age+ethnicity
+4860,4549,hq10307,10307,3350,False,gender+age+ethnicity
+4860,4549,hq11964,11964,203,False,gender+age+ethnicity
+4860,4549,hq14561,14561,1004,False,gender+age+ethnicity
+4860,4549,hq11973,11973,815,False,gender+age+ethnicity
+5163,7312,t_sh,-1,-1,True,shield target (fixed)
+5163,7312,hq12626,12626,8989,False,gender+age+ethnicity
+5163,7312,hq17237,17237,1984,False,gender+age+ethnicity
+5163,7312,hq28721,28721,10097,False,gender+age+ethnicity
+5163,7312,hq09944,9944,172,False,gender+age+ethnicity
+5163,7312,hq06621,6621,6844,False,gender+age+ethnicity
+5170,8987,t_sh,-1,-1,True,shield target (fixed)
+5170,8987,hq10362,10362,10055,False,gender+age+ethnicity
+5170,8987,hq23875,23875,8266,False,gender+age+ethnicity
+5170,8987,hq18916,18916,3921,False,gender+age+ethnicity
+5170,8987,hq25093,25093,2855,False,gender+age+ethnicity
+5170,8987,hq09315,9315,6119,False,gender+age+ethnicity
+5238,7541,t_sh,-1,-1,True,shield target (fixed)
+5238,7541,hq27378,27378,1749,False,gender+age+ethnicity
+5238,7541,hq09457,9457,3071,False,gender+age+ethnicity
+5238,7541,hq00489,489,7026,False,gender+age+ethnicity
+5238,7541,hq19036,19036,5602,False,gender+age+ethnicity
+5238,7541,hq10877,10877,2687,False,gender+age+ethnicity
+5301,2443,t_sh,-1,-1,True,shield target (fixed)
+5301,2443,hq25801,25801,1392,False,gender+age+ethnicity
+5301,2443,hq17711,17711,9628,False,gender+age+ethnicity
+5301,2443,hq09944,9944,172,False,gender+age+ethnicity
+5301,2443,hq26854,26854,4990,False,gender+age+ethnicity
+5301,2443,hq25368,25368,4450,False,gender+age+ethnicity
+5308,2755,t_sh,-1,-1,True,shield target (fixed)
+5308,2755,hq18791,18791,2291,False,gender+age+ethnicity
+5308,2755,hq28294,28294,3626,False,gender+age+ethnicity
+5308,2755,hq16288,16288,8118,False,gender+age+ethnicity
+5308,2755,hq24982,24982,8316,False,gender+age+ethnicity
+5308,2755,hq24399,24399,4974,False,gender+age+ethnicity
+5352,3532,t_sh,-1,-1,True,shield target (fixed)
+5352,3532,hq24322,24322,1615,False,gender+age+ethnicity
+5352,3532,hq19335,19335,6134,False,gender+age+ethnicity
+5352,3532,hq09526,9526,6946,False,gender+age+ethnicity
+5352,3532,hq12354,12354,3802,False,gender+age+ethnicity
+5352,3532,hq26122,26122,8834,False,gender+age+ethnicity
+5523,1430,t_sh,-1,-1,True,shield target (fixed)
+5523,1430,hq27460,27460,8332,False,gender+age+ethnicity
+5523,1430,hq08401,8401,2061,False,gender+age+ethnicity
+5523,1430,hq06805,6805,9810,False,gender+age+ethnicity
+5523,1430,hq21676,21676,1220,False,gender+age+ethnicity
+5523,1430,hq13832,13832,1813,False,gender+age+ethnicity
+5539,2857,t_sh,-1,-1,True,shield target (fixed)
+5539,2857,hq12192,12192,4864,False,gender+age+ethnicity
+5539,2857,hq13943,13943,6844,False,gender+age+ethnicity
+5539,2857,hq17047,17047,7532,False,gender+age+ethnicity
+5539,2857,hq20776,20776,2154,False,gender+age+ethnicity
+5539,2857,hq05185,5185,5438,False,gender+age+ethnicity
+5892,7985,t_sh,-1,-1,True,shield target (fixed)
+5892,7985,hq25790,25790,7987,False,gender+age+ethnicity
+5892,7985,hq19661,19661,1571,False,gender+age+ethnicity
+5892,7985,hq27410,27410,6674,False,gender+age+ethnicity
+5892,7985,hq28394,28394,5302,False,gender+age+ethnicity
+5892,7985,hq02123,2123,7611,False,gender+age+ethnicity
+5905,1529,t_sh,-1,-1,True,shield target (fixed)
+5905,1529,hq27967,27967,5132,False,gender+age+ethnicity
+5905,1529,hq21800,21800,306,False,gender+age+ethnicity
+5905,1529,hq26596,26596,8018,False,gender+age+ethnicity
+5905,1529,hq20814,20814,4937,False,gender+age+ethnicity
+5905,1529,hq19760,19760,6839,False,gender+age+ethnicity
+5976,4397,t_sh,-1,-1,True,shield target (fixed)
+5976,4397,hq00422,422,2072,False,gender+age+ethnicity
+5976,4397,hq15576,15576,8560,False,gender+age+ethnicity
+5976,4397,hq23772,23772,8414,False,gender+age+ethnicity
+5976,4397,hq21866,21866,6884,False,gender+age+ethnicity
+5976,4397,hq21578,21578,2606,False,gender+age+ethnicity
+6084,7361,t_sh,-1,-1,True,shield target (fixed)
+6084,7361,hq27140,27140,9764,False,gender+age+ethnicity
+6084,7361,hq22507,22507,9013,False,gender+age+ethnicity
+6084,7361,hq26696,26696,8368,False,gender+age+ethnicity
+6084,7361,hq29946,29946,6670,False,gender+age+ethnicity
+6084,7361,hq21820,21820,382,False,gender+age+ethnicity
+6090,9812,t_sh,-1,-1,True,shield target (fixed)
+6090,9812,hq00295,295,8472,False,gender+age
+6090,9812,hq08956,8956,6523,False,gender+age
+6090,9812,hq19833,19833,8896,False,gender+age
+6090,9812,hq24322,24322,1615,False,gender+age
+6090,9812,hq09526,9526,6946,False,gender+age
+6105,4248,t_sh,-1,-1,True,shield target (fixed)
+6105,4248,hq24467,24467,4983,False,gender+age+ethnicity
+6105,4248,hq23766,23766,4601,False,gender+age+ethnicity
+6105,4248,hq25924,25924,7927,False,gender+age+ethnicity
+6105,4248,hq02557,2557,7026,False,gender+age+ethnicity
+6105,4248,hq17711,17711,9628,False,gender+age+ethnicity
+6205,8018,t_sh,-1,-1,True,shield target (fixed)
+6205,8018,hq10354,10354,621,False,gender+age+ethnicity
+6205,8018,hq23081,23081,7456,False,gender+age+ethnicity
+6205,8018,hq14121,14121,10160,False,gender+age+ethnicity
+6205,8018,hq09462,9462,9731,False,gender+age+ethnicity
+6205,8018,hq07860,7860,2858,False,gender+age+ethnicity
+6224,4134,t_sh,-1,-1,True,shield target (fixed)
+6224,4134,hq17740,17740,4626,False,gender+age+ethnicity
+6224,4134,hq08309,8309,4514,False,gender+age+ethnicity
+6224,4134,hq27767,27767,3066,False,gender+age+ethnicity
+6224,4134,hq29991,29991,4046,False,gender+age+ethnicity
+6224,4134,hq13761,13761,1540,False,gender+age+ethnicity
+6399,6730,t_sh,-1,-1,True,shield target (fixed)
+6399,6730,hq15388,15388,7939,False,gender+age+ethnicity
+6399,6730,hq15606,15606,9044,False,gender+age+ethnicity
+6399,6730,hq14458,14458,2366,False,gender+age+ethnicity
+6399,6730,hq05006,5006,3043,False,gender+age+ethnicity
+6399,6730,hq27477,27477,4626,False,gender+age+ethnicity
+6415,9432,t_sh,-1,-1,True,shield target (fixed)
+6415,9432,hq28721,28721,10097,False,gender+age+ethnicity
+6415,9432,hq13395,13395,2456,False,gender+age+ethnicity
+6415,9432,hq19769,19769,2473,False,gender+age+ethnicity
+6415,9432,hq25502,25502,3100,False,gender+age+ethnicity
+6415,9432,hq02529,2529,6846,False,gender+age+ethnicity
+6604,8494,t_sh,-1,-1,True,shield target (fixed)
+6604,8494,hq13992,13992,8221,False,gender+age+ethnicity
+6604,8494,hq11973,11973,815,False,gender+age+ethnicity
+6604,8494,hq05228,5228,1660,False,gender+age+ethnicity
+6604,8494,hq28453,28453,7155,False,gender+age+ethnicity
+6604,8494,hq29894,29894,2078,False,gender+age+ethnicity
+6619,8689,t_sh,-1,-1,True,shield target (fixed)
+6619,8689,hq28518,28518,4972,False,gender+age+ethnicity
+6619,8689,hq15892,15892,8922,False,gender+age+ethnicity
+6619,8689,hq27632,27632,8270,False,gender+age+ethnicity
+6619,8689,hq01451,1451,6025,False,gender+age+ethnicity
+6619,8689,hq03927,3927,7358,False,gender+age+ethnicity
+6621,6844,t_sh,-1,-1,True,shield target (fixed)
+6621,6844,hq14856,14856,2140,False,gender+age+ethnicity
+6621,6844,hq27219,27219,6670,False,gender+age+ethnicity
+6621,6844,hq16489,16489,2239,False,gender+age+ethnicity
+6621,6844,hq11302,11302,2123,False,gender+age+ethnicity
+6621,6844,hq28709,28709,615,False,gender+age+ethnicity
+6659,6025,t_sh,-1,-1,True,shield target (fixed)
+6659,6025,hq17105,17105,783,False,gender+age+ethnicity
+6659,6025,hq12055,12055,1033,False,gender+age+ethnicity
+6659,6025,hq06619,6619,8689,False,gender+age+ethnicity
+6659,6025,hq16888,16888,5976,False,gender+age+ethnicity
+6659,6025,hq20205,20205,8405,False,gender+age+ethnicity
+6677,8345,t_sh,-1,-1,True,shield target (fixed)
+6677,8345,hq27767,27767,3066,False,gender+age+ethnicity
+6677,8345,hq23912,23912,4732,False,gender+age+ethnicity
+6677,8345,hq09359,9359,7096,False,gender+age+ethnicity
+6677,8345,hq01036,1036,4103,False,gender+age+ethnicity
+6677,8345,hq28824,28824,9564,False,gender+age+ethnicity
+6705,3376,t_sh,-1,-1,True,shield target (fixed)
+6705,3376,hq15829,15829,188,False,gender+age+ethnicity
+6705,3376,hq27477,27477,4626,False,gender+age+ethnicity
+6705,3376,hq07675,7675,1857,False,gender+age+ethnicity
+6705,3376,hq19239,19239,1224,False,gender+age+ethnicity
+6705,3376,hq22860,22860,8178,False,gender+age+ethnicity
+6717,8499,t_sh,-1,-1,True,shield target (fixed)
+6717,8499,hq10009,10009,7358,False,gender+age+ethnicity
+6717,8499,hq16888,16888,5976,False,gender+age+ethnicity
+6717,8499,hq12055,12055,1033,False,gender+age+ethnicity
+6717,8499,hq17105,17105,783,False,gender+age+ethnicity
+6717,8499,hq27923,27923,8270,False,gender+age+ethnicity
+6742,1761,t_sh,-1,-1,True,shield target (fixed)
+6742,1761,hq20178,20178,1801,False,gender+age+ethnicity
+6742,1761,hq04780,4780,1392,False,gender+age+ethnicity
+6742,1761,hq14764,14764,8845,False,gender+age+ethnicity
+6742,1761,hq22978,22978,3079,False,gender+age+ethnicity
+6742,1761,hq29588,29588,1629,False,gender+age+ethnicity
+6768,23,t_sh,-1,-1,True,shield target (fixed)
+6768,23,hq19280,19280,5748,False,gender+age+ethnicity
+6768,23,hq11913,11913,4637,False,gender+age+ethnicity
+6768,23,hq20479,20479,7705,False,gender+age+ethnicity
+6768,23,hq27571,27571,2403,False,gender+age+ethnicity
+6768,23,hq08109,8109,4143,False,gender+age+ethnicity
+6924,9837,t_sh,-1,-1,True,shield target (fixed)
+6924,9837,hq05287,5287,4119,False,gender+age+ethnicity
+6924,9837,hq08695,8695,3795,False,gender+age+ethnicity
+6924,9837,hq02935,2935,7759,False,gender+age+ethnicity
+6924,9837,hq00038,38,4262,False,gender+age+ethnicity
+6924,9837,hq06594,6594,3802,False,gender+age+ethnicity
+7092,4973,t_sh,-1,-1,True,shield target (fixed)
+7092,4973,hq10097,10097,708,False,gender+age+ethnicity
+7092,4973,hq13057,13057,2055,False,gender+age+ethnicity
+7092,4973,hq24413,24413,7780,False,gender+age+ethnicity
+7092,4973,hq09059,9059,6367,False,gender+age+ethnicity
+7092,4973,hq11363,11363,7758,False,gender+age+ethnicity
+7123,301,t_sh,-1,-1,True,shield target (fixed)
+7123,301,hq29894,29894,2078,False,gender+age+ethnicity
+7123,301,hq11973,11973,815,False,gender+age+ethnicity
+7123,301,hq11776,11776,5176,False,gender+age+ethnicity
+7123,301,hq00265,265,6677,False,gender+age+ethnicity
+7123,301,hq29611,29611,4663,False,gender+age+ethnicity
+7254,2154,t_sh,-1,-1,True,shield target (fixed)
+7254,2154,hq03312,3312,7260,False,gender+age+ethnicity
+7254,2154,hq10551,10551,382,False,gender+age+ethnicity
+7254,2154,hq16957,16957,327,False,gender+age+ethnicity
+7254,2154,hq17237,17237,1984,False,gender+age+ethnicity
+7254,2154,hq03947,3947,2456,False,gender+age+ethnicity
+7315,4974,t_sh,-1,-1,True,shield target (fixed)
+7315,4974,hq21173,21173,9584,False,gender+age+ethnicity
+7315,4974,hq24587,24587,2420,False,gender+age+ethnicity
+7315,4974,hq28294,28294,3626,False,gender+age+ethnicity
+7315,4974,hq27482,27482,7015,False,gender+age+ethnicity
+7315,4974,hq12153,12153,2755,False,gender+age+ethnicity
+7374,787,t_sh,-1,-1,True,shield target (fixed)
+7374,787,hq15573,15573,4663,False,gender+age+ethnicity
+7374,787,hq12778,12778,5176,False,gender+age+ethnicity
+7374,787,hq14764,14764,8845,False,gender+age+ethnicity
+7374,787,hq10444,10444,4549,False,gender+age+ethnicity
+7374,787,hq11964,11964,203,False,gender+age+ethnicity
+7613,9735,t_sh,-1,-1,True,shield target (fixed)
+7613,9735,hq23081,23081,7456,False,gender+age+ethnicity
+7613,9735,hq03333,3333,4601,False,gender+age+ethnicity
+7613,9735,hq25661,25661,8845,False,gender+age+ethnicity
+7613,9735,hq28709,28709,615,False,gender+age+ethnicity
+7613,9735,hq23803,23803,3473,False,gender+age+ethnicity
+7675,1857,t_sh,-1,-1,True,shield target (fixed)
+7675,1857,hq19160,19160,9502,False,gender+age+ethnicity
+7675,1857,hq23970,23970,1735,False,gender+age+ethnicity
+7675,1857,hq24827,24827,4846,False,gender+age+ethnicity
+7675,1857,hq29991,29991,4046,False,gender+age+ethnicity
+7675,1857,hq26885,26885,3503,False,gender+age+ethnicity
+7778,1984,t_sh,-1,-1,True,shield target (fixed)
+7778,1984,hq20025,20025,9245,False,gender+age+ethnicity
+7778,1984,hq26219,26219,4675,False,gender+age+ethnicity
+7778,1984,hq03157,3157,7361,False,gender+age+ethnicity
+7778,1984,hq05072,5072,8494,False,gender+age+ethnicity
+7778,1984,hq07082,7082,301,False,gender+age+ethnicity
+7853,2055,t_sh,-1,-1,True,shield target (fixed)
+7853,2055,hq23517,23517,6946,False,gender+age+ethnicity
+7853,2055,hq25132,25132,3802,False,gender+age+ethnicity
+7853,2055,hq20711,20711,697,False,gender+age+ethnicity
+7853,2055,hq05352,5352,3532,False,gender+age+ethnicity
+7853,2055,hq19957,19957,5036,False,gender+age+ethnicity
+7886,2261,t_sh,-1,-1,True,shield target (fixed)
+7886,2261,hq06967,6967,5272,False,gender+age+ethnicity
+7886,2261,hq09884,9884,9245,False,gender+age+ethnicity
+7886,2261,hq19922,19922,7237,False,gender+age+ethnicity
+7886,2261,hq16508,16508,3100,False,gender+age+ethnicity
+7886,2261,hq00227,227,2443,False,gender+age+ethnicity
+8037,6119,t_sh,-1,-1,True,shield target (fixed)
+8037,6119,hq25093,25093,2855,False,gender+age+ethnicity
+8037,6119,hq18916,18916,3921,False,gender+age+ethnicity
+8037,6119,hq05170,5170,8987,False,gender+age+ethnicity
+8037,6119,hq21923,21923,10082,False,gender+age+ethnicity
+8037,6119,hq04405,4405,10055,False,gender+age+ethnicity
+8076,9138,t_sh,-1,-1,True,shield target (fixed)
+8076,9138,hq10500,10500,4715,False,gender+age
+8076,9138,hq11355,11355,2381,False,gender+age
+8076,9138,hq13850,13850,3361,False,gender+age
+8076,9138,hq28195,28195,4727,False,gender+age
+8076,9138,hq14432,14432,3601,False,gender+age
+8109,4143,t_sh,-1,-1,True,shield target (fixed)
+8109,4143,hq11682,11682,4637,False,gender+age+ethnicity
+8109,4143,hq20479,20479,7705,False,gender+age+ethnicity
+8109,4143,hq19280,19280,5748,False,gender+age+ethnicity
+8109,4143,hq14175,14175,8078,False,gender+age+ethnicity
+8109,4143,hq01256,1256,7993,False,gender+age+ethnicity
+8151,7358,t_sh,-1,-1,True,shield target (fixed)
+8151,7358,hq17400,17400,5976,False,gender+age+ethnicity
+8151,7358,hq29452,29452,8922,False,gender+age+ethnicity
+8151,7358,hq20205,20205,8405,False,gender+age+ethnicity
+8151,7358,hq12055,12055,1033,False,gender+age+ethnicity
+8151,7358,hq17105,17105,783,False,gender+age+ethnicity
+8223,7984,t_sh,-1,-1,True,shield target (fixed)
+8223,7984,hq07860,7860,2858,False,gender+age+ethnicity
+8223,7984,hq11600,11600,7541,False,gender+age+ethnicity
+8223,7984,hq27219,27219,6670,False,gender+age+ethnicity
+8223,7984,hq03702,3702,439,False,gender+age+ethnicity
+8223,7984,hq24748,24748,2948,False,gender+age+ethnicity
+8237,3497,t_sh,-1,-1,True,shield target (fixed)
+8237,3497,hq26177,26177,5362,False,gender+age+ethnicity
+8237,3497,hq13395,13395,2456,False,gender+age+ethnicity
+8237,3497,hq18330,18330,7142,False,gender+age+ethnicity
+8237,3497,hq24467,24467,4983,False,gender+age+ethnicity
+8237,3497,hq09449,9449,5356,False,gender+age+ethnicity
+8279,9194,t_sh,-1,-1,True,shield target (fixed)
+8279,9194,hq01335,1335,7389,False,gender+age+ethnicity
+8279,9194,hq22536,22536,879,False,gender+age+ethnicity
+8279,9194,hq27141,27141,2133,False,gender+age+ethnicity
+8279,9194,hq11158,11158,1529,False,gender+age+ethnicity
+8279,9194,hq09457,9457,3071,False,gender+age+ethnicity
+8309,4514,t_sh,-1,-1,True,shield target (fixed)
+8309,4514,hq16434,16434,9096,False,gender+age+ethnicity
+8309,4514,hq27714,27714,4727,False,gender+age+ethnicity
+8309,4514,hq22860,22860,8178,False,gender+age+ethnicity
+8309,4514,hq15606,15606,9044,False,gender+age+ethnicity
+8309,4514,hq19276,19276,4732,False,gender+age+ethnicity
+8377,843,t_sh,-1,-1,True,shield target (fixed)
+8377,843,hq04476,4476,6392,False,gender+age+ethnicity
+8377,843,hq20474,20474,3465,False,gender+age+ethnicity
+8377,843,hq16489,16489,2239,False,gender+age+ethnicity
+8377,843,hq11330,11330,1392,False,gender+age+ethnicity
+8377,843,hq14735,14735,621,False,gender+age+ethnicity
+8463,4225,t_sh,-1,-1,True,shield target (fixed)
+8463,4225,hq22860,22860,8178,False,gender+age+ethnicity
+8463,4225,hq28195,28195,4727,False,gender+age+ethnicity
+8463,4225,hq27767,27767,3066,False,gender+age+ethnicity
+8463,4225,hq14458,14458,2366,False,gender+age+ethnicity
+8463,4225,hq06224,6224,4134,False,gender+age+ethnicity
+8498,5359,t_sh,-1,-1,True,shield target (fixed)
+8498,5359,hq09457,9457,3071,False,gender+age+ethnicity
+8498,5359,hq08987,8987,6846,False,gender+age+ethnicity
+8498,5359,hq11191,11191,7119,False,gender+age+ethnicity
+8498,5359,hq06621,6621,6844,False,gender+age+ethnicity
+8498,5359,hq29237,29237,5140,False,gender+age+ethnicity
+8539,9810,t_sh,-1,-1,True,shield target (fixed)
+8539,9810,hq24970,24970,8340,False,gender+age+ethnicity
+8539,9810,hq23484,23484,7862,False,gender+age+ethnicity
+8539,9810,hq05976,5976,4397,False,gender+age+ethnicity
+8539,9810,hq06359,6359,2398,False,gender+age+ethnicity
+8539,9810,hq20803,20803,8668,False,gender+age+ethnicity
+8576,2123,t_sh,-1,-1,True,shield target (fixed)
+8576,2123,hq17251,17251,9610,False,gender+age+ethnicity
+8576,2123,hq03800,3800,6845,False,gender+age+ethnicity
+8576,2123,hq08871,8871,6530,False,gender+age+ethnicity
+8576,2123,hq28453,28453,7155,False,gender+age+ethnicity
+8576,2123,hq17321,17321,4549,False,gender+age+ethnicity
+8857,1660,t_sh,-1,-1,True,shield target (fixed)
+8857,1660,hq29946,29946,6670,False,gender+age+ethnicity
+8857,1660,hq09217,9217,8833,False,gender+age+ethnicity
+8857,1660,hq22960,22960,986,False,gender+age+ethnicity
+8857,1660,hq27093,27093,204,False,gender+age+ethnicity
+8857,1660,hq03692,3692,8224,False,gender+age+ethnicity
+9091,2491,t_sh,-1,-1,True,shield target (fixed)
+9091,2491,hq25078,25078,3497,False,gender+age+ethnicity
+9091,2491,hq22400,22400,986,False,gender+age+ethnicity
+9091,2491,hq28679,28679,5676,False,gender+age+ethnicity
+9091,2491,hq11776,11776,5176,False,gender+age+ethnicity
+9091,2491,hq23333,23333,5357,False,gender+age+ethnicity
+9214,4972,t_sh,-1,-1,True,shield target (fixed)
+9214,4972,hq17105,17105,783,False,gender+age+ethnicity
+9214,4972,hq16811,16811,8689,False,gender+age+ethnicity
+9214,4972,hq23306,23306,1033,False,gender+age+ethnicity
+9214,4972,hq10009,10009,7358,False,gender+age+ethnicity
+9214,4972,hq27923,27923,8270,False,gender+age+ethnicity
+9217,8833,t_sh,-1,-1,True,shield target (fixed)
+9217,8833,hq06767,6767,2816,False,gender+age+ethnicity
+9217,8833,hq28336,28336,8018,False,gender+age+ethnicity
+9217,8833,hq07760,7760,1034,False,gender+age+ethnicity
+9217,8833,hq19712,19712,8989,False,gender+age+ethnicity
+9217,8833,hq11973,11973,815,False,gender+age+ethnicity
+9241,7026,t_sh,-1,-1,True,shield target (fixed)
+9241,7026,hq27141,27141,2133,False,gender+age+ethnicity
+9241,7026,hq04329,4329,2078,False,gender+age+ethnicity
+9241,7026,hq12693,12693,5455,False,gender+age+ethnicity
+9241,7026,hq23885,23885,382,False,gender+age+ethnicity
+9241,7026,hq28721,28721,10097,False,gender+age+ethnicity
+9272,8152,t_sh,-1,-1,True,shield target (fixed)
+9272,8152,hq26885,26885,3503,False,gender+age
+9272,8152,hq19918,19918,7586,False,gender+age
+9272,8152,hq12835,12835,9412,False,gender+age
+9272,8152,hq08729,8729,8126,False,gender+age
+9272,8152,hq29330,29330,5823,False,gender+age
+9359,7096,t_sh,-1,-1,True,shield target (fixed)
+9359,7096,hq14432,14432,3601,False,gender+age+ethnicity
+9359,7096,hq24827,24827,4846,False,gender+age+ethnicity
+9359,7096,hq19671,19671,2815,False,gender+age+ethnicity
+9359,7096,hq13017,13017,4134,False,gender+age+ethnicity
+9359,7096,hq27714,27714,4727,False,gender+age+ethnicity
+9449,5356,t_sh,-1,-1,True,shield target (fixed)
+9449,5356,hq22883,22883,3801,False,gender+age+ethnicity
+9449,5356,hq13269,13269,5125,False,gender+age+ethnicity
+9449,5356,hq05228,5228,1660,False,gender+age+ethnicity
+9449,5356,hq23417,23417,4663,False,gender+age+ethnicity
+9449,5356,hq02371,2371,2489,False,gender+age+ethnicity
+9457,3071,t_sh,-1,-1,True,shield target (fixed)
+9457,3071,hq25649,25649,2994,False,gender+age+ethnicity
+9457,3071,hq03947,3947,2456,False,gender+age+ethnicity
+9457,3071,hq15791,15791,2880,False,gender+age+ethnicity
+9457,3071,hq18574,18574,9731,False,gender+age+ethnicity
+9457,3071,hq28726,28726,8508,False,gender+age+ethnicity
+9508,249,t_sh,-1,-1,True,shield target (fixed)
+9508,249,hq14167,14167,5356,False,gender+age+ethnicity
+9508,249,hq19508,19508,9610,False,gender+age+ethnicity
+9508,249,hq05797,5797,7312,False,gender+age+ethnicity
+9508,249,hq09805,9805,462,False,gender+age+ethnicity
+9508,249,hq13275,13275,7237,False,gender+age+ethnicity
+9529,2420,t_sh,-1,-1,True,shield target (fixed)
+9529,2420,hq15712,15712,1165,False,gender+age+ethnicity
+9529,2420,hq29107,29107,9584,False,gender+age+ethnicity
+9529,2420,hq23984,23984,9849,False,gender+age+ethnicity
+9529,2420,hq25542,25542,9608,False,gender+age+ethnicity
+9529,2420,hq14216,14216,7394,False,gender+age+ethnicity
+9586,57,t_sh,-1,-1,True,shield target (fixed)
+9586,57,hq29968,29968,1430,False,gender+age+ethnicity
+9586,57,hq12149,12149,6561,False,gender+age+ethnicity
+9586,57,hq21471,21471,9820,False,gender+age+ethnicity
+9586,57,hq17729,17729,2061,False,gender+age+ethnicity
+9586,57,hq23418,23418,7910,False,gender+age+ethnicity
+9664,4671,t_sh,-1,-1,True,shield target (fixed)
+9664,4671,hq28997,28997,1529,False,gender+age+ethnicity
+9664,4671,hq26696,26696,8368,False,gender+age+ethnicity
+9664,4671,hq16393,16393,9728,False,gender+age+ethnicity
+9664,4671,hq19603,19603,879,False,gender+age+ethnicity
+9664,4671,hq12775,12775,9432,False,gender+age+ethnicity
+9698,7993,t_sh,-1,-1,True,shield target (fixed)
+9698,7993,hq15535,15535,6228,False,gender+age+ethnicity
+9698,7993,hq26573,26573,23,False,gender+age+ethnicity
+9698,7993,hq18106,18106,5748,False,gender+age+ethnicity
+9698,7993,hq11682,11682,4637,False,gender+age+ethnicity
+9698,7993,hq20479,20479,7705,False,gender+age+ethnicity
+9727,306,t_sh,-1,-1,True,shield target (fixed)
+9727,306,hq04774,4774,9013,False,gender+age+ethnicity
+9727,306,hq26219,26219,4675,False,gender+age+ethnicity
+9727,306,hq16891,16891,1538,False,gender+age+ethnicity
+9727,306,hq26177,26177,5362,False,gender+age+ethnicity
+9727,306,hq21222,21222,4993,False,gender+age+ethnicity
+9783,7785,t_sh,-1,-1,True,shield target (fixed)
+9783,7785,hq21343,21343,7119,False,gender+age+ethnicity
+9783,7785,hq12784,12784,1749,False,gender+age+ethnicity
+9783,7785,hq09508,9508,249,False,gender+age+ethnicity
+9783,7785,hq04913,4913,787,False,gender+age+ethnicity
+9783,7785,hq28790,28790,4600,False,gender+age+ethnicity
+9805,462,t_sh,-1,-1,True,shield target (fixed)
+9805,462,hq20532,20532,2843,False,gender+age+ethnicity
+9805,462,hq23605,23605,9013,False,gender+age+ethnicity
+9805,462,hq11302,11302,2123,False,gender+age+ethnicity
+9805,462,hq00026,26,9728,False,gender+age+ethnicity
+9805,462,hq16489,16489,2239,False,gender+age+ethnicity
+9827,4702,t_sh,-1,-1,True,shield target (fixed)
+9827,4702,hq16983,16983,2393,False,gender+age+ethnicity
+9827,4702,hq18799,18799,5460,False,gender+age+ethnicity
+9827,4702,hq21993,21993,8307,False,gender+age+ethnicity
+9827,4702,hq24253,24253,7277,False,gender+age+ethnicity
+9827,4702,hq28362,28362,9820,False,gender+age+ethnicity
+9829,5566,t_sh,-1,-1,True,shield target (fixed)
+9829,5566,hq11159,11159,4702,False,gender+age+ethnicity
+9829,5566,hq19749,19749,4174,False,gender+age+ethnicity
+9829,5566,hq09507,9507,8748,False,gender+age+ethnicity
+9829,5566,hq25789,25789,5073,False,gender+age+ethnicity
+9829,5566,hq08401,8401,2061,False,gender+age+ethnicity
+9944,172,t_sh,-1,-1,True,shield target (fixed)
+9944,172,hq29144,29144,5681,False,gender+age+ethnicity
+9944,172,hq26618,26618,9129,False,gender+age+ethnicity
+9944,172,hq28453,28453,7155,False,gender+age+ethnicity
+9944,172,hq11639,11639,2880,False,gender+age+ethnicity
+9944,172,hq15567,15567,1599,False,gender+age+ethnicity
+9973,708,t_sh,-1,-1,True,shield target (fixed)
+9973,708,hq13220,13220,7759,False,gender+age+ethnicity
+9973,708,hq15762,15762,7780,False,gender+age+ethnicity
+9973,708,hq11680,11680,6789,False,gender+age+ethnicity
+9973,708,hq19604,19604,1628,False,gender+age+ethnicity
+9973,708,hq05793,5793,2453,False,gender+age+ethnicity
+10036,8124,t_sh,-1,-1,True,shield target (fixed)
+10036,8124,hq02045,2045,2398,False,gender+age+ethnicity
+10036,8124,hq29968,29968,1430,False,gender+age+ethnicity
+10036,8124,hq24213,24213,5394,False,gender+age+ethnicity
+10036,8124,hq12328,12328,7952,False,gender+age+ethnicity
+10036,8124,hq07940,7940,5073,False,gender+age+ethnicity
+10092,879,t_sh,-1,-1,True,shield target (fixed)
+10092,879,hq28116,28116,1599,False,gender+age+ethnicity
+10092,879,hq09962,9962,6677,False,gender+age+ethnicity
+10092,879,hq26603,26603,4594,False,gender+age+ethnicity
+10092,879,hq24632,24632,4394,False,gender+age+ethnicity
+10092,879,hq00376,376,5140,False,gender+age+ethnicity
+10174,992,t_sh,-1,-1,True,shield target (fixed)
+10174,992,hq07613,7613,9735,False,gender+age+ethnicity
+10174,992,hq20814,20814,4937,False,gender+age+ethnicity
+10174,992,hq09241,9241,7026,False,gender+age+ethnicity
+10174,992,hq07127,7127,9731,False,gender+age+ethnicity
+10174,992,hq05394,5394,2261,False,gender+age+ethnicity
+10211,8316,t_sh,-1,-1,True,shield target (fixed)
+10211,8316,hq17632,17632,9584,False,gender+age+ethnicity
+10211,8316,hq14547,14547,3506,False,gender+age+ethnicity
+10211,8316,hq18490,18490,9585,False,gender+age+ethnicity
+10211,8316,hq12654,12654,9351,False,gender+age+ethnicity
+10211,8316,hq19851,19851,9608,False,gender+age+ethnicity
+10278,1691,t_sh,-1,-1,True,shield target (fixed)
+10278,1691,hq22852,22852,9378,False,gender+age
+10278,1691,hq06224,6224,4134,False,gender+age
+10278,1691,hq29330,29330,5823,False,gender+age
+10278,1691,hq29890,29890,4820,False,gender+age
+10278,1691,hq15452,15452,9778,False,gender+age
+10307,3350,t_sh,-1,-1,True,shield target (fixed)
+10307,3350,hq11364,11364,9255,False,gender+age+ethnicity
+10307,3350,hq26854,26854,4990,False,gender+age+ethnicity
+10307,3350,hq27602,27602,2140,False,gender+age+ethnicity
+10307,3350,hq27852,27852,2261,False,gender+age+ethnicity
+10307,3350,hq08160,8160,6677,False,gender+age+ethnicity
+10322,9778,t_sh,-1,-1,True,shield target (fixed)
+10322,9778,hq16608,16608,5643,False,gender+age
+10322,9778,hq19062,19062,8229,False,gender+age
+10322,9778,hq27002,27002,6766,False,gender+age
+10322,9778,hq14840,14840,3376,False,gender+age
+10322,9778,hq17685,17685,8650,False,gender+age
+10398,621,t_sh,-1,-1,True,shield target (fixed)
+10398,621,hq25170,25170,5637,False,gender+age+ethnicity
+10398,621,hq06985,6985,3473,False,gender+age+ethnicity
+10398,621,hq17824,17824,1585,False,gender+age+ethnicity
+10398,621,hq10722,10722,5676,False,gender+age+ethnicity
+10398,621,hq04323,4323,7541,False,gender+age+ethnicity
+10452,1033,t_sh,-1,-1,True,shield target (fixed)
+10452,1033,hq06619,6619,8689,False,gender+age+ethnicity
+10452,1033,hq28518,28518,4972,False,gender+age+ethnicity
+10452,1033,hq07946,7946,5976,False,gender+age+ethnicity
+10452,1033,hq27632,27632,8270,False,gender+age+ethnicity
+10452,1033,hq03177,3177,8499,False,gender+age+ethnicity
+10711,6392,t_sh,-1,-1,True,shield target (fixed)
+10711,6392,hq10981,10981,872,False,gender+age+ethnicity
+10711,6392,hq13395,13395,2456,False,gender+age+ethnicity
+10711,6392,hq21577,21577,7175,False,gender+age+ethnicity
+10711,6392,hq29558,29558,992,False,gender+age+ethnicity
+10711,6392,hq18713,18713,5774,False,gender+age+ethnicity
+10722,5676,t_sh,-1,-1,True,shield target (fixed)
+10722,5676,hq08787,8787,2261,False,gender+age+ethnicity
+10722,5676,hq04963,4963,322,False,gender+age+ethnicity
+10722,5676,hq02656,2656,3633,False,gender+age+ethnicity
+10722,5676,hq14856,14856,2140,False,gender+age+ethnicity
+10722,5676,hq25255,25255,1169,False,gender+age+ethnicity
+10730,9488,t_sh,-1,-1,True,shield target (fixed)
+10730,9488,hq22106,22106,10024,False,gender+age+ethnicity
+10730,9488,hq14908,14908,2072,False,gender+age+ethnicity
+10730,9488,hq14909,14909,3396,False,gender+age+ethnicity
+10730,9488,hq16893,16893,7632,False,gender+age+ethnicity
+10730,9488,hq21880,21880,3586,False,gender+age+ethnicity
+10813,8748,t_sh,-1,-1,True,shield target (fixed)
+10813,8748,hq03883,3883,898,False,gender+age+ethnicity
+10813,8748,hq23484,23484,7862,False,gender+age+ethnicity
+10813,8748,hq20289,20289,5566,False,gender+age+ethnicity
+10813,8748,hq20197,20197,8281,False,gender+age+ethnicity
+10813,8748,hq27475,27475,1797,False,gender+age+ethnicity
+10877,2687,t_sh,-1,-1,True,shield target (fixed)
+10877,2687,hq25924,25924,7927,False,gender+age+ethnicity
+10877,2687,hq17824,17824,1585,False,gender+age+ethnicity
+10877,2687,hq29946,29946,6670,False,gender+age+ethnicity
+10877,2687,hq03312,3312,7260,False,gender+age+ethnicity
+10877,2687,hq09243,9243,3336,False,gender+age+ethnicity
+10915,7607,t_sh,-1,-1,True,shield target (fixed)
+10915,7607,hq27359,27359,2739,False,gender+age+ethnicity
+10915,7607,hq23772,23772,8414,False,gender+age+ethnicity
+10915,7607,hq24120,24120,4702,False,gender+age+ethnicity
+10915,7607,hq28506,28506,6007,False,gender+age+ethnicity
+10915,7607,hq19749,19749,4174,False,gender+age+ethnicity
+10981,872,t_sh,-1,-1,True,shield target (fixed)
+10981,872,hq19104,19104,1801,False,gender+age+ethnicity
+10981,872,hq07355,7355,9194,False,gender+age+ethnicity
+10981,872,hq15059,15059,202,False,gender+age+ethnicity
+10981,872,hq20867,20867,9191,False,gender+age+ethnicity
+10981,872,hq25661,25661,8845,False,gender+age+ethnicity
+10983,7237,t_sh,-1,-1,True,shield target (fixed)
+10983,7237,hq26177,26177,5362,False,gender+age+ethnicity
+10983,7237,hq29254,29254,6670,False,gender+age+ethnicity
+10983,7237,hq00236,236,2858,False,gender+age+ethnicity
+10983,7237,hq13599,13599,7361,False,gender+age+ethnicity
+10983,7237,hq24467,24467,4983,False,gender+age+ethnicity
+11037,6946,t_sh,-1,-1,True,shield target (fixed)
+11037,6946,hq11363,11363,7758,False,gender+age+ethnicity
+11037,6946,hq00038,38,4262,False,gender+age+ethnicity
+11037,6946,hq06910,6910,730,False,gender+age+ethnicity
+11037,6946,hq04153,4153,6367,False,gender+age+ethnicity
+11037,6946,hq22569,22569,1617,False,gender+age+ethnicity
+11223,8526,t_sh,-1,-1,True,shield target (fixed)
+11223,8526,hq26219,26219,4675,False,gender+age+ethnicity
+11223,8526,hq16723,16723,2878,False,gender+age+ethnicity
+11223,8526,hq21811,21811,6677,False,gender+age+ethnicity
+11223,8526,hq14355,14355,4455,False,gender+age+ethnicity
+11223,8526,hq09508,9508,249,False,gender+age+ethnicity
+11330,1392,t_sh,-1,-1,True,shield target (fixed)
+11330,1392,hq15212,15212,3100,False,gender+age+ethnicity
+11330,1392,hq25263,25263,3218,False,gender+age+ethnicity
+11330,1392,hq17173,17173,448,False,gender+age+ethnicity
+11330,1392,hq26545,26545,3466,False,gender+age+ethnicity
+11330,1392,hq08790,8790,301,False,gender+age+ethnicity
+11350,382,t_sh,-1,-1,True,shield target (fixed)
+11350,382,hq09571,9571,8428,False,gender+age+ethnicity
+11350,382,hq09217,9217,8833,False,gender+age+ethnicity
+11350,382,hq07212,7212,6392,False,gender+age+ethnicity
+11350,382,hq19668,19668,4993,False,gender+age+ethnicity
+11350,382,hq06289,6289,3497,False,gender+age+ethnicity
+11363,7758,t_sh,-1,-1,True,shield target (fixed)
+11363,7758,hq26349,26349,8762,False,gender+age+ethnicity
+11363,7758,hq24322,24322,1615,False,gender+age+ethnicity
+11363,7758,hq09059,9059,6367,False,gender+age+ethnicity
+11363,7758,hq22599,22599,4262,False,gender+age+ethnicity
+11363,7758,hq09659,9659,2055,False,gender+age+ethnicity
+11428,6674,t_sh,-1,-1,True,shield target (fixed)
+11428,6674,hq28862,28862,7987,False,gender+age+ethnicity
+11428,6674,hq20538,20538,5702,False,gender+age+ethnicity
+11428,6674,hq02123,2123,7611,False,gender+age+ethnicity
+11428,6674,hq02186,2186,138,False,gender+age+ethnicity
+11428,6674,hq28394,28394,5302,False,gender+age+ethnicity
+11609,5774,t_sh,-1,-1,True,shield target (fixed)
+11609,5774,hq20967,20967,9775,False,gender+age+ethnicity
+11609,5774,hq05241,5241,5482,False,gender+age+ethnicity
+11609,5774,hq03935,3935,8018,False,gender+age+ethnicity
+11609,5774,hq16257,16257,4450,False,gender+age+ethnicity
+11609,5774,hq11223,11223,8526,False,gender+age+ethnicity
+11653,3247,t_sh,-1,-1,True,shield target (fixed)
+11653,3247,hq29881,29881,9996,False,gender+age+ethnicity
+11653,3247,hq06955,6955,8115,False,gender+age+ethnicity
+11653,3247,hq23118,23118,2301,False,gender+age+ethnicity
+11653,3247,hq23484,23484,7862,False,gender+age+ethnicity
+11653,3247,hq10730,10730,9488,False,gender+age+ethnicity
+11682,4637,t_sh,-1,-1,True,shield target (fixed)
+11682,4637,hq23376,23376,6228,False,gender+age+ethnicity
+11682,4637,hq27891,27891,23,False,gender+age+ethnicity
+11682,4637,hq29064,29064,8186,False,gender+age+ethnicity
+11682,4637,hq20479,20479,7705,False,gender+age+ethnicity
+11682,4637,hq17529,17529,4143,False,gender+age+ethnicity
+11964,203,t_sh,-1,-1,True,shield target (fixed)
+11964,203,hq13670,13670,8494,False,gender+age+ethnicity
+11964,203,hq12136,12136,3304,False,gender+age+ethnicity
+11964,203,hq22912,22912,1538,False,gender+age+ethnicity
+11964,203,hq00349,349,5953,False,gender+age+ethnicity
+11964,203,hq21966,21966,9924,False,gender+age+ethnicity
+11973,815,t_sh,-1,-1,True,shield target (fixed)
+11973,815,hq04290,4290,2816,False,gender+age+ethnicity
+11973,815,hq13686,13686,1749,False,gender+age+ethnicity
+11973,815,hq21000,21000,2078,False,gender+age+ethnicity
+11973,815,hq04860,4860,4549,False,gender+age+ethnicity
+11973,815,hq09944,9944,172,False,gender+age+ethnicity
+12086,9035,t_sh,-1,-1,True,shield target (fixed)
+12086,9035,hq19671,19671,2815,False,gender+age+ethnicity
+12086,9035,hq28680,28680,3503,False,gender+age+ethnicity
+12086,9035,hq17159,17159,5650,False,gender+age+ethnicity
+12086,9035,hq29890,29890,4820,False,gender+age+ethnicity
+12086,9035,hq28581,28581,3424,False,gender+age+ethnicity
+12110,8115,t_sh,-1,-1,True,shield target (fixed)
+12110,8115,hq26625,26625,5461,False,gender+age+ethnicity
+12110,8115,hq28430,28430,4702,False,gender+age+ethnicity
+12110,8115,hq26449,26449,1069,False,gender+age+ethnicity
+12110,8115,hq19749,19749,4174,False,gender+age+ethnicity
+12110,8115,hq27326,27326,7257,False,gender+age+ethnicity
+12125,6523,t_sh,-1,-1,True,shield target (fixed)
+12125,6523,hq22178,22178,5310,False,gender+age+ethnicity
+12125,6523,hq20711,20711,697,False,gender+age+ethnicity
+12125,6523,hq26178,26178,2247,False,gender+age+ethnicity
+12125,6523,hq11363,11363,7758,False,gender+age+ethnicity
+12125,6523,hq10963,10963,6946,False,gender+age+ethnicity
+12133,9245,t_sh,-1,-1,True,shield target (fixed)
+12133,9245,hq21965,21965,7532,False,gender+age+ethnicity
+12133,9245,hq00137,137,6530,False,gender+age+ethnicity
+12133,9245,hq27378,27378,1749,False,gender+age+ethnicity
+12133,9245,hq25454,25454,1542,False,gender+age+ethnicity
+12133,9245,hq05679,5679,46,False,gender+age+ethnicity
+12136,3304,t_sh,-1,-1,True,shield target (fixed)
+12136,3304,hq18113,18113,8508,False,gender+age+ethnicity
+12136,3304,hq01586,1586,6677,False,gender+age+ethnicity
+12136,3304,hq00994,994,9432,False,gender+age+ethnicity
+12136,3304,hq17874,17874,7861,False,gender+age+ethnicity
+12136,3304,hq19769,19769,2473,False,gender+age+ethnicity
+12149,6561,t_sh,-1,-1,True,shield target (fixed)
+12149,6561,hq18344,18344,8222,False,gender+age+ethnicity
+12149,6561,hq20307,20307,4825,False,gender+age+ethnicity
+12149,6561,hq16653,16653,6764,False,gender+age+ethnicity
+12149,6561,hq21866,21866,6884,False,gender+age+ethnicity
+12149,6561,hq10036,10036,8124,False,gender+age+ethnicity
+12192,4864,t_sh,-1,-1,True,shield target (fixed)
+12192,4864,hq07123,7123,301,False,gender+age+ethnicity
+12192,4864,hq09792,9792,7142,False,gender+age+ethnicity
+12192,4864,hq29343,29343,6949,False,gender+age+ethnicity
+12192,4864,hq24008,24008,2491,False,gender+age+ethnicity
+12192,4864,hq29921,29921,9267,False,gender+age+ethnicity
+12280,7910,t_sh,-1,-1,True,shield target (fixed)
+12280,7910,hq21630,21630,8333,False,gender+age+ethnicity
+12280,7910,hq05373,5373,2737,False,gender+age+ethnicity
+12280,7910,hq09548,9548,6958,False,gender+age+ethnicity
+12280,7910,hq28506,28506,6007,False,gender+age+ethnicity
+12280,7910,hq02774,2774,7607,False,gender+age+ethnicity
+12461,180,t_sh,-1,-1,True,shield target (fixed)
+12461,180,hq00880,880,4808,False,gender+age+ethnicity
+12461,180,hq06677,6677,8345,False,gender+age+ethnicity
+12461,180,hq24189,24189,2583,False,gender+age+ethnicity
+12461,180,hq27223,27223,9529,False,gender+age+ethnicity
+12461,180,hq19753,19753,8126,False,gender+age+ethnicity
+12560,7221,t_sh,-1,-1,True,shield target (fixed)
+12560,7221,hq17672,17672,1224,False,gender+age+ethnicity
+12560,7221,hq07459,7459,8109,False,gender+age+ethnicity
+12560,7221,hq28064,28064,6803,False,gender+age+ethnicity
+12560,7221,hq28680,28680,3503,False,gender+age+ethnicity
+12560,7221,hq29962,29962,8178,False,gender+age+ethnicity
+12581,10160,t_sh,-1,-1,True,shield target (fixed)
+12581,10160,hq09217,9217,8833,False,gender+age+ethnicity
+12581,10160,hq03895,3895,4248,False,gender+age+ethnicity
+12581,10160,hq20945,20945,3158,False,gender+age+ethnicity
+12581,10160,hq11223,11223,8526,False,gender+age+ethnicity
+12581,10160,hq20822,20822,8221,False,gender+age+ethnicity
+12784,1749,t_sh,-1,-1,True,shield target (fixed)
+12784,1749,hq12586,12586,843,False,gender+age+ethnicity
+12784,1749,hq09995,9995,6845,False,gender+age+ethnicity
+12784,1749,hq02656,2656,3633,False,gender+age+ethnicity
+12784,1749,hq21928,21928,733,False,gender+age+ethnicity
+12784,1749,hq22978,22978,3079,False,gender+age+ethnicity
+12835,9412,t_sh,-1,-1,True,shield target (fixed)
+12835,9412,hq02409,2409,745,False,gender+age+ethnicity
+12835,9412,hq13427,13427,7454,False,gender+age+ethnicity
+12835,9412,hq18224,18224,4854,False,gender+age+ethnicity
+12835,9412,hq23740,23740,10071,False,gender+age+ethnicity
+12835,9412,hq14805,14805,7840,False,gender+age+ethnicity
+12866,8106,t_sh,-1,-1,True,shield target (fixed)
+12866,8106,hq01447,1447,8987,False,gender+age+ethnicity
+12866,8106,hq23638,23638,10082,False,gender+age+ethnicity
+12866,8106,hq23875,23875,8266,False,gender+age+ethnicity
+12866,8106,hq18916,18916,3921,False,gender+age+ethnicity
+12866,8106,hq26730,26730,6119,False,gender+age+ethnicity
+12947,3746,t_sh,-1,-1,True,shield target (fixed)
+12947,3746,hq29968,29968,1430,False,gender+age+ethnicity
+12947,3746,hq25609,25609,8343,False,gender+age+ethnicity
+12947,3746,hq26704,26704,9810,False,gender+age+ethnicity
+12947,3746,hq19844,19844,7632,False,gender+age+ethnicity
+12947,3746,hq02827,2827,7924,False,gender+age+ethnicity
+12988,3465,t_sh,-1,-1,True,shield target (fixed)
+12988,3465,hq25924,25924,7927,False,gender+age+ethnicity
+12988,3465,hq23766,23766,4601,False,gender+age+ethnicity
+12988,3465,hq06956,6956,7237,False,gender+age+ethnicity
+12988,3465,hq14208,14208,1474,False,gender+age+ethnicity
+12988,3465,hq11964,11964,203,False,gender+age+ethnicity
+13099,5630,t_sh,-1,-1,True,shield target (fixed)
+13099,5630,hq05884,5884,9764,False,gender+age+ethnicity
+13099,5630,hq15567,15567,1599,False,gender+age+ethnicity
+13099,5630,hq14355,14355,4455,False,gender+age+ethnicity
+13099,5630,hq27015,27015,5676,False,gender+age+ethnicity
+13099,5630,hq03312,3312,7260,False,gender+age+ethnicity
+13206,7939,t_sh,-1,-1,True,shield target (fixed)
+13206,7939,hq28824,28824,9564,False,gender+age+ethnicity
+13206,7939,hq07675,7675,1857,False,gender+age+ethnicity
+13206,7939,hq11460,11460,7421,False,gender+age+ethnicity
+13206,7939,hq20908,20908,2381,False,gender+age+ethnicity
+13206,7939,hq22185,22185,4715,False,gender+age+ethnicity
+13297,7097,t_sh,-1,-1,True,shield target (fixed)
+13297,7097,hq28567,28567,9728,False,gender+age+ethnicity
+13297,7097,hq07429,7429,6530,False,gender+age+ethnicity
+13297,7097,hq01613,1613,4248,False,gender+age+ethnicity
+13297,7097,hq28709,28709,615,False,gender+age+ethnicity
+13297,7097,hq23333,23333,5357,False,gender+age+ethnicity
+13323,2291,t_sh,-1,-1,True,shield target (fixed)
+13323,2291,hq14484,14484,10013,False,gender+age+ethnicity
+13323,2291,hq22471,22471,9608,False,gender+age+ethnicity
+13323,2291,hq07315,7315,4974,False,gender+age+ethnicity
+13323,2291,hq28294,28294,3626,False,gender+age+ethnicity
+13323,2291,hq27482,27482,7015,False,gender+age+ethnicity
+13344,849,t_sh,-1,-1,True,shield target (fixed)
+13344,849,hq22786,22786,3158,False,gender+age+ethnicity
+13344,849,hq28146,28146,5359,False,gender+age+ethnicity
+13344,849,hq07760,7760,1034,False,gender+age+ethnicity
+13344,849,hq09664,9664,4671,False,gender+age+ethnicity
+13344,849,hq03483,3483,2261,False,gender+age+ethnicity
+13395,2456,t_sh,-1,-1,True,shield target (fixed)
+13395,2456,hq21000,21000,2078,False,gender+age+ethnicity
+13395,2456,hq22978,22978,3079,False,gender+age+ethnicity
+13395,2456,hq17556,17556,733,False,gender+age+ethnicity
+13395,2456,hq24439,24439,2870,False,gender+age+ethnicity
+13395,2456,hq27506,27506,5773,False,gender+age+ethnicity
+13482,3211,t_sh,-1,-1,True,shield target (fixed)
+13482,3211,hq22736,22736,3849,False,gender+age+ethnicity
+13482,3211,hq13687,13687,9585,False,gender+age+ethnicity
+13482,3211,hq12426,12426,9351,False,gender+age+ethnicity
+13482,3211,hq28294,28294,3626,False,gender+age+ethnicity
+13482,3211,hq23984,23984,9849,False,gender+age+ethnicity
+13528,9044,t_sh,-1,-1,True,shield target (fixed)
+13528,9044,hq18307,18307,4715,False,gender+age+ethnicity
+13528,9044,hq15829,15829,188,False,gender+age+ethnicity
+13528,9044,hq21546,21546,9574,False,gender+age+ethnicity
+13528,9044,hq07459,7459,8109,False,gender+age+ethnicity
+13528,9044,hq19276,19276,4732,False,gender+age+ethnicity
+13662,7421,t_sh,-1,-1,True,shield target (fixed)
+13662,7421,hq11269,11269,4808,False,gender+age+ethnicity
+13662,7421,hq03323,3323,8126,False,gender+age+ethnicity
+13662,7421,hq28661,28661,4134,False,gender+age+ethnicity
+13662,7421,hq15457,15457,2381,False,gender+age+ethnicity
+13662,7421,hq08309,8309,4514,False,gender+age+ethnicity
+13832,1813,t_sh,-1,-1,True,shield target (fixed)
+13832,1813,hq21040,21040,1943,False,gender+age+ethnicity
+13832,1813,hq18344,18344,8222,False,gender+age+ethnicity
+13832,1813,hq03457,3457,842,False,gender+age+ethnicity
+13832,1813,hq18473,18473,6434,False,gender+age+ethnicity
+13832,1813,hq20847,20847,2622,False,gender+age+ethnicity
+13841,6846,t_sh,-1,-1,True,shield target (fixed)
+13841,6846,hq00830,830,5637,False,gender+age+ethnicity
+13841,6846,hq12541,12541,1538,False,gender+age+ethnicity
+13841,6846,hq24768,24768,2870,False,gender+age+ethnicity
+13841,6846,hq08838,8838,5438,False,gender+age+ethnicity
+13841,6846,hq11223,11223,8526,False,gender+age+ethnicity
+13971,6824,t_sh,-1,-1,True,shield target (fixed)
+13971,6824,hq03365,3365,8748,False,gender+age+ethnicity
+13971,6824,hq13910,13910,8611,False,gender+age+ethnicity
+13971,6824,hq17017,17017,3285,False,gender+age+ethnicity
+13971,6824,hq26863,26863,1699,False,gender+age+ethnicity
+13971,6824,hq27359,27359,2739,False,gender+age+ethnicity
+13999,10071,t_sh,-1,-1,True,shield target (fixed)
+13999,10071,hq18224,18224,4854,False,gender+age+ethnicity
+13999,10071,hq14805,14805,7840,False,gender+age+ethnicity
+13999,10071,hq15102,15102,7454,False,gender+age+ethnicity
+13999,10071,hq24543,24543,399,False,gender+age+ethnicity
+13999,10071,hq11305,11305,8079,False,gender+age+ethnicity
+14032,1617,t_sh,-1,-1,True,shield target (fixed)
+14032,1617,hq06924,6924,9837,False,gender+age+ethnicity
+14032,1617,hq24322,24322,1615,False,gender+age+ethnicity
+14032,1617,hq03465,3465,730,False,gender+age+ethnicity
+14032,1617,hq11363,11363,7758,False,gender+age+ethnicity
+14032,1617,hq22434,22434,2055,False,gender+age+ethnicity
+14040,5976,t_sh,-1,-1,True,shield target (fixed)
+14040,5976,hq22046,22046,8270,False,gender+age+ethnicity
+14040,5976,hq20205,20205,8405,False,gender+age+ethnicity
+14040,5976,hq16811,16811,8689,False,gender+age+ethnicity
+14040,5976,hq25395,25395,8499,False,gender+age+ethnicity
+14040,5976,hq12055,12055,1033,False,gender+age+ethnicity
+14071,3039,t_sh,-1,-1,True,shield target (fixed)
+14071,3039,hq20481,20481,2072,False,gender+age+ethnicity
+14071,3039,hq28836,28836,10119,False,gender+age+ethnicity
+14071,3039,hq21880,21880,3586,False,gender+age+ethnicity
+14071,3039,hq10073,10073,6884,False,gender+age+ethnicity
+14071,3039,hq15347,15347,8998,False,gender+age+ethnicity
+14105,6090,t_sh,-1,-1,True,shield target (fixed)
+14105,6090,hq11067,11067,5650,False,gender+age+ethnicity
+14105,6090,hq16683,16683,2372,False,gender+age+ethnicity
+14105,6090,hq01036,1036,4103,False,gender+age+ethnicity
+14105,6090,hq27944,27944,6803,False,gender+age+ethnicity
+14105,6090,hq29890,29890,4820,False,gender+age+ethnicity
+14110,2880,t_sh,-1,-1,True,shield target (fixed)
+14110,2880,hq26854,26854,4990,False,gender+age+ethnicity
+14110,2880,hq07286,7286,6530,False,gender+age+ethnicity
+14110,2880,hq19041,19041,992,False,gender+age+ethnicity
+14110,2880,hq23611,23611,6953,False,gender+age+ethnicity
+14110,2880,hq10444,10444,4549,False,gender+age+ethnicity
+14183,2994,t_sh,-1,-1,True,shield target (fixed)
+14183,2994,hq25924,25924,7927,False,gender+age+ethnicity
+14183,2994,hq22468,22468,10097,False,gender+age+ethnicity
+14183,2994,hq10983,10983,7237,False,gender+age+ethnicity
+14183,2994,hq22871,22871,322,False,gender+age+ethnicity
+14183,2994,hq00680,680,1308,False,gender+age+ethnicity
+14208,1474,t_sh,-1,-1,True,shield target (fixed)
+14208,1474,hq09457,9457,3071,False,gender+age+ethnicity
+14208,1474,hq05241,5241,5482,False,gender+age+ethnicity
+14208,1474,hq19167,19167,1529,False,gender+age+ethnicity
+14208,1474,hq17181,17181,1308,False,gender+age+ethnicity
+14208,1474,hq15292,15292,7142,False,gender+age+ethnicity
+14216,7394,t_sh,-1,-1,True,shield target (fixed)
+14216,7394,hq24982,24982,8316,False,gender+age+ethnicity
+14216,7394,hq20316,20316,9584,False,gender+age+ethnicity
+14216,7394,hq14484,14484,10013,False,gender+age+ethnicity
+14216,7394,hq29542,29542,3826,False,gender+age+ethnicity
+14216,7394,hq28902,28902,8228,False,gender+age+ethnicity
+14355,4455,t_sh,-1,-1,True,shield target (fixed)
+14355,4455,hq15864,15864,1474,False,gender+age+ethnicity
+14355,4455,hq22978,22978,3079,False,gender+age+ethnicity
+14355,4455,hq00830,830,5637,False,gender+age+ethnicity
+14355,4455,hq14764,14764,8845,False,gender+age+ethnicity
+14355,4455,hq04206,4206,1761,False,gender+age+ethnicity
+14432,3601,t_sh,-1,-1,True,shield target (fixed)
+14432,3601,hq19753,19753,8126,False,gender+age+ethnicity
+14432,3601,hq28195,28195,4727,False,gender+age+ethnicity
+14432,3601,hq19276,19276,4732,False,gender+age+ethnicity
+14432,3601,hq01036,1036,4103,False,gender+age+ethnicity
+14432,3601,hq09359,9359,7096,False,gender+age+ethnicity
+14458,2366,t_sh,-1,-1,True,shield target (fixed)
+14458,2366,hq28581,28581,3424,False,gender+age+ethnicity
+14458,2366,hq23970,23970,1735,False,gender+age+ethnicity
+14458,2366,hq10772,10772,3376,False,gender+age+ethnicity
+14458,2366,hq19671,19671,2815,False,gender+age+ethnicity
+14458,2366,hq21609,21609,1540,False,gender+age+ethnicity
+14484,10013,t_sh,-1,-1,True,shield target (fixed)
+14484,10013,hq26750,26750,9608,False,gender+age+ethnicity
+14484,10013,hq29107,29107,9584,False,gender+age+ethnicity
+14484,10013,hq28294,28294,3626,False,gender+age+ethnicity
+14484,10013,hq08188,8188,3826,False,gender+age+ethnicity
+14484,10013,hq22736,22736,3849,False,gender+age+ethnicity
+14504,8332,t_sh,-1,-1,True,shield target (fixed)
+14504,8332,hq18998,18998,8611,False,gender+age+ethnicity
+14504,8332,hq13937,13937,6958,False,gender+age+ethnicity
+14504,8332,hq27820,27820,8560,False,gender+age+ethnicity
+14504,8332,hq21364,21364,2528,False,gender+age+ethnicity
+14504,8332,hq08644,8644,7924,False,gender+age+ethnicity
+14547,3506,t_sh,-1,-1,True,shield target (fixed)
+14547,3506,hq22736,22736,3849,False,gender+age+ethnicity
+14547,3506,hq26750,26750,9608,False,gender+age+ethnicity
+14547,3506,hq19855,19855,2656,False,gender+age+ethnicity
+14547,3506,hq29542,29542,3826,False,gender+age+ethnicity
+14547,3506,hq14484,14484,10013,False,gender+age+ethnicity
+14561,1004,t_sh,-1,-1,True,shield target (fixed)
+14561,1004,hq08228,8228,2837,False,gender+age+ethnicity
+14561,1004,hq22468,22468,10097,False,gender+age+ethnicity
+14561,1004,hq11431,11431,7119,False,gender+age+ethnicity
+14561,1004,hq02521,2521,1529,False,gender+age+ethnicity
+14561,1004,hq19120,19120,1169,False,gender+age+ethnicity
+14764,8845,t_sh,-1,-1,True,shield target (fixed)
+14764,8845,hq24467,24467,4983,False,gender+age+ethnicity
+14764,8845,hq06274,6274,7541,False,gender+age+ethnicity
+14764,8845,hq05668,5668,448,False,gender+age+ethnicity
+14764,8845,hq17556,17556,733,False,gender+age+ethnicity
+14764,8845,hq24183,24183,9255,False,gender+age+ethnicity
+14805,7840,t_sh,-1,-1,True,shield target (fixed)
+14805,7840,hq03659,3659,8079,False,gender+age+ethnicity
+14805,7840,hq24640,24640,10071,False,gender+age+ethnicity
+14805,7840,hq12835,12835,9412,False,gender+age+ethnicity
+14805,7840,hq10118,10118,745,False,gender+age+ethnicity
+14805,7840,hq23056,23056,3274,False,gender+age+ethnicity
+14909,3396,t_sh,-1,-1,True,shield target (fixed)
+14909,3396,hq29561,29561,3165,False,gender+age+ethnicity
+14909,3396,hq20197,20197,8281,False,gender+age+ethnicity
+14909,3396,hq10036,10036,8124,False,gender+age+ethnicity
+14909,3396,hq27273,27273,9411,False,gender+age+ethnicity
+14909,3396,hq16983,16983,2393,False,gender+age+ethnicity
+14931,3795,t_sh,-1,-1,True,shield target (fixed)
+14931,3795,hq20711,20711,697,False,gender+age+ethnicity
+14931,3795,hq00744,744,6367,False,gender+age+ethnicity
+14931,3795,hq00295,295,8472,False,gender+age+ethnicity
+14931,3795,hq22299,22299,730,False,gender+age+ethnicity
+14931,3795,hq19957,19957,5036,False,gender+age+ethnicity
+15059,202,t_sh,-1,-1,True,shield target (fixed)
+15059,202,hq09849,9849,6392,False,gender+age+ethnicity
+15059,202,hq08592,8592,9731,False,gender+age+ethnicity
+15059,202,hq07496,7496,1984,False,gender+age+ethnicity
+15059,202,hq23766,23766,4601,False,gender+age+ethnicity
+15059,202,hq29910,29910,5444,False,gender+age+ethnicity
+15102,7454,t_sh,-1,-1,True,shield target (fixed)
+15102,7454,hq22852,22852,9378,False,gender+age+ethnicity
+15102,7454,hq12835,12835,9412,False,gender+age+ethnicity
+15102,7454,hq12335,12335,7840,False,gender+age+ethnicity
+15102,7454,hq23056,23056,3274,False,gender+age+ethnicity
+15102,7454,hq24543,24543,399,False,gender+age+ethnicity
+15189,485,t_sh,-1,-1,True,shield target (fixed)
+15189,485,hq05921,5921,7985,False,gender+age+ethnicity
+15189,485,hq28862,28862,7987,False,gender+age+ethnicity
+15189,485,hq22037,22037,138,False,gender+age+ethnicity
+15189,485,hq06239,6239,6998,False,gender+age+ethnicity
+15189,485,hq18009,18009,6674,False,gender+age+ethnicity
+15347,8998,t_sh,-1,-1,True,shield target (fixed)
+15347,8998,hq24623,24623,9996,False,gender+age+ethnicity
+15347,8998,hq23122,23122,7952,False,gender+age+ethnicity
+15347,8998,hq17017,17017,3285,False,gender+age+ethnicity
+15347,8998,hq29959,29959,4759,False,gender+age+ethnicity
+15347,8998,hq26863,26863,1699,False,gender+age+ethnicity
+15436,2877,t_sh,-1,-1,True,shield target (fixed)
+15436,2877,hq14208,14208,1474,False,gender+age+ethnicity
+15436,2877,hq13099,13099,5630,False,gender+age+ethnicity
+15436,2877,hq29558,29558,992,False,gender+age+ethnicity
+15436,2877,hq11973,11973,815,False,gender+age+ethnicity
+15436,2877,hq12417,12417,306,False,gender+age+ethnicity
+15451,3826,t_sh,-1,-1,True,shield target (fixed)
+15451,3826,hq19264,19264,2291,False,gender+age+ethnicity
+15451,3826,hq22889,22889,8228,False,gender+age+ethnicity
+15451,3826,hq14216,14216,7394,False,gender+age+ethnicity
+15451,3826,hq23373,23373,4121,False,gender+age+ethnicity
+15451,3826,hq14547,14547,3506,False,gender+age+ethnicity
+15521,6387,t_sh,-1,-1,True,shield target (fixed)
+15521,6387,hq10981,10981,872,False,gender+age+ethnicity
+15521,6387,hq22802,22802,1169,False,gender+age+ethnicity
+15521,6387,hq05679,5679,46,False,gender+age+ethnicity
+15521,6387,hq28077,28077,5176,False,gender+age+ethnicity
+15521,6387,hq07634,7634,5482,False,gender+age+ethnicity
+15532,281,t_sh,-1,-1,True,shield target (fixed)
+15532,281,hq24213,24213,5394,False,gender+age+ethnicity
+15532,281,hq20660,20660,898,False,gender+age+ethnicity
+15532,281,hq23378,23378,8115,False,gender+age+ethnicity
+15532,281,hq14379,14379,9651,False,gender+age+ethnicity
+15532,281,hq10036,10036,8124,False,gender+age+ethnicity
+15535,6228,t_sh,-1,-1,True,shield target (fixed)
+15535,6228,hq18435,18435,8186,False,gender+age+ethnicity
+15535,6228,hq19148,19148,4786,False,gender+age+ethnicity
+15535,6228,hq08109,8109,4143,False,gender+age+ethnicity
+15535,6228,hq10512,10512,5748,False,gender+age+ethnicity
+15535,6228,hq20479,20479,7705,False,gender+age+ethnicity
+15567,1599,t_sh,-1,-1,True,shield target (fixed)
+15567,1599,hq19036,19036,5602,False,gender+age+ethnicity
+15567,1599,hq09457,9457,3071,False,gender+age+ethnicity
+15567,1599,hq27141,27141,2133,False,gender+age+ethnicity
+15567,1599,hq15521,15521,6387,False,gender+age+ethnicity
+15567,1599,hq05228,5228,1660,False,gender+age+ethnicity
+15576,8560,t_sh,-1,-1,True,shield target (fixed)
+15576,8560,hq10073,10073,6884,False,gender+age+ethnicity
+15576,8560,hq23484,23484,7862,False,gender+age+ethnicity
+15576,8560,hq15760,15760,1069,False,gender+age+ethnicity
+15576,8560,hq27220,27220,7277,False,gender+age+ethnicity
+15576,8560,hq03120,3120,5394,False,gender+age+ethnicity
+15659,5482,t_sh,-1,-1,True,shield target (fixed)
+15659,5482,hq10919,10919,5676,False,gender+age+ethnicity
+15659,5482,hq25661,25661,8845,False,gender+age+ethnicity
+15659,5482,hq08611,8611,5866,False,gender+age+ethnicity
+15659,5482,hq26219,26219,4675,False,gender+age+ethnicity
+15659,5482,hq13395,13395,2456,False,gender+age+ethnicity
+15683,6089,t_sh,-1,-1,True,shield target (fixed)
+15683,6089,hq15906,15906,7924,False,gender+age+ethnicity
+15683,6089,hq25072,25072,6572,False,gender+age+ethnicity
+15683,6089,hq22106,22106,10024,False,gender+age+ethnicity
+15683,6089,hq10036,10036,8124,False,gender+age+ethnicity
+15683,6089,hq26449,26449,1069,False,gender+age+ethnicity
+15712,1165,t_sh,-1,-1,True,shield target (fixed)
+15712,1165,hq14216,14216,7394,False,gender+age+ethnicity
+15712,1165,hq25583,25583,9351,False,gender+age+ethnicity
+15712,1165,hq23373,23373,4121,False,gender+age+ethnicity
+15712,1165,hq27966,27966,3826,False,gender+age+ethnicity
+15712,1165,hq23071,23071,2291,False,gender+age+ethnicity
+15767,25,t_sh,-1,-1,True,shield target (fixed)
+15767,25,hq19431,19431,204,False,gender+age+ethnicity
+15767,25,hq24467,24467,4983,False,gender+age+ethnicity
+15767,25,hq23006,23006,5140,False,gender+age+ethnicity
+15767,25,hq22437,22437,4549,False,gender+age+ethnicity
+15767,25,hq23333,23333,5357,False,gender+age+ethnicity
+15774,7987,t_sh,-1,-1,True,shield target (fixed)
+15774,7987,hq17434,17434,6998,False,gender+age+ethnicity
+15774,7987,hq07579,7579,5702,False,gender+age+ethnicity
+15774,7987,hq27501,27501,7847,False,gender+age+ethnicity
+15774,7987,hq02163,2163,138,False,gender+age+ethnicity
+15774,7987,hq26736,26736,7985,False,gender+age+ethnicity
+15829,188,t_sh,-1,-1,True,shield target (fixed)
+15829,188,hq27714,27714,4727,False,gender+age+ethnicity
+15829,188,hq24760,24760,3933,False,gender+age+ethnicity
+15829,188,hq10011,10011,3043,False,gender+age+ethnicity
+15829,188,hq22860,22860,8178,False,gender+age+ethnicity
+15829,188,hq19160,19160,9502,False,gender+age+ethnicity
+16030,7861,t_sh,-1,-1,True,shield target (fixed)
+16030,7861,hq10641,10641,9245,False,gender+age+ethnicity
+16030,7861,hq20867,20867,9191,False,gender+age+ethnicity
+16030,7861,hq28073,28073,8368,False,gender+age+ethnicity
+16030,7861,hq13992,13992,8221,False,gender+age+ethnicity
+16030,7861,hq04641,4641,7119,False,gender+age+ethnicity
+16113,9996,t_sh,-1,-1,True,shield target (fixed)
+16113,9996,hq08539,8539,9810,False,gender+age+ethnicity
+16113,9996,hq03120,3120,5394,False,gender+age+ethnicity
+16113,9996,hq20197,20197,8281,False,gender+age+ethnicity
+16113,9996,hq20803,20803,8668,False,gender+age+ethnicity
+16113,9996,hq14071,14071,3039,False,gender+age+ethnicity
+16120,6958,t_sh,-1,-1,True,shield target (fixed)
+16120,6958,hq16113,16113,9996,False,gender+age+ethnicity
+16120,6958,hq21471,21471,9820,False,gender+age+ethnicity
+16120,6958,hq00696,696,1341,False,gender+age+ethnicity
+16120,6958,hq29523,29523,10119,False,gender+age+ethnicity
+16120,6958,hq27106,27106,8340,False,gender+age+ethnicity
+16210,2385,t_sh,-1,-1,True,shield target (fixed)
+16210,2385,hq23122,23122,7952,False,gender+age+ethnicity
+16210,2385,hq17787,17787,4825,False,gender+age+ethnicity
+16210,2385,hq21578,21578,2606,False,gender+age+ethnicity
+16210,2385,hq00422,422,2072,False,gender+age+ethnicity
+16210,2385,hq08156,8156,7460,False,gender+age+ethnicity
+16245,392,t_sh,-1,-1,True,shield target (fixed)
+16245,392,hq08228,8228,2837,False,gender+age+ethnicity
+16245,392,hq28453,28453,7155,False,gender+age+ethnicity
+16245,392,hq19120,19120,1169,False,gender+age+ethnicity
+16245,392,hq03333,3333,4601,False,gender+age+ethnicity
+16245,392,hq19760,19760,6839,False,gender+age+ethnicity
+16259,1889,t_sh,-1,-1,True,shield target (fixed)
+16259,1889,hq27359,27359,2739,False,gender+age+ethnicity
+16259,1889,hq16983,16983,2393,False,gender+age+ethnicity
+16259,1889,hq12947,12947,3746,False,gender+age+ethnicity
+16259,1889,hq24250,24250,9419,False,gender+age+ethnicity
+16259,1889,hq18818,18818,1797,False,gender+age+ethnicity
+16288,8118,t_sh,-1,-1,True,shield target (fixed)
+16288,8118,hq27482,27482,7015,False,gender+age+ethnicity
+16288,8118,hq09529,9529,2420,False,gender+age+ethnicity
+16288,8118,hq22553,22553,845,False,gender+age+ethnicity
+16288,8118,hq23071,23071,2291,False,gender+age+ethnicity
+16288,8118,hq15548,15548,3826,False,gender+age+ethnicity
+16340,9651,t_sh,-1,-1,True,shield target (fixed)
+16340,9651,hq27273,27273,9411,False,gender+age+ethnicity
+16340,9651,hq26807,26807,2301,False,gender+age+ethnicity
+16340,9651,hq14104,14104,1383,False,gender+age+ethnicity
+16340,9651,hq28989,28989,7584,False,gender+age+ethnicity
+16340,9651,hq10594,10594,7508,False,gender+age+ethnicity
+16373,6789,t_sh,-1,-1,True,shield target (fixed)
+16373,6789,hq01861,1861,3802,False,gender+age+ethnicity
+16373,6789,hq00295,295,8472,False,gender+age+ethnicity
+16373,6789,hq28200,28200,5310,False,gender+age+ethnicity
+16373,6789,hq11363,11363,7758,False,gender+age+ethnicity
+16373,6789,hq08695,8695,3795,False,gender+age+ethnicity
+16521,4745,t_sh,-1,-1,True,shield target (fixed)
+16521,4745,hq28581,28581,3424,False,gender+age+ethnicity
+16521,4745,hq01036,1036,4103,False,gender+age+ethnicity
+16521,4745,hq15388,15388,7939,False,gender+age+ethnicity
+16521,4745,hq13850,13850,3361,False,gender+age+ethnicity
+16521,4745,hq20714,20714,4808,False,gender+age+ethnicity
+16536,7142,t_sh,-1,-1,True,shield target (fixed)
+16536,7142,hq28035,28035,3801,False,gender+age+ethnicity
+16536,7142,hq25012,25012,7175,False,gender+age+ethnicity
+16536,7142,hq28709,28709,615,False,gender+age+ethnicity
+16536,7142,hq00531,531,3350,False,gender+age+ethnicity
+16536,7142,hq23827,23827,3497,False,gender+age+ethnicity
+16560,9631,t_sh,-1,-1,True,shield target (fixed)
+16560,9631,hq19120,19120,1169,False,gender+age+ethnicity
+16560,9631,hq19036,19036,5602,False,gender+age+ethnicity
+16560,9631,hq26219,26219,4675,False,gender+age+ethnicity
+16560,9631,hq23412,23412,1951,False,gender+age+ethnicity
+16560,9631,hq11316,11316,9432,False,gender+age+ethnicity
+16579,10055,t_sh,-1,-1,True,shield target (fixed)
+16579,10055,hq25093,25093,2855,False,gender+age+ethnicity
+16579,10055,hq23875,23875,8266,False,gender+age+ethnicity
+16579,10055,hq18916,18916,3921,False,gender+age+ethnicity
+16579,10055,hq21923,21923,10082,False,gender+age+ethnicity
+16579,10055,hq05170,5170,8987,False,gender+age+ethnicity
+16608,5643,t_sh,-1,-1,True,shield target (fixed)
+16608,5643,hq27172,27172,4212,False,gender+age
+16608,5643,hq12560,12560,7221,False,gender+age
+16608,5643,hq12086,12086,9035,False,gender+age
+16608,5643,hq23911,23911,6803,False,gender+age
+16608,5643,hq29991,29991,4046,False,gender+age
+16671,1163,t_sh,-1,-1,True,shield target (fixed)
+16671,1163,hq14805,14805,7840,False,gender+age+ethnicity
+16671,1163,hq10118,10118,745,False,gender+age+ethnicity
+16671,1163,hq13999,13999,10071,False,gender+age+ethnicity
+16671,1163,hq24543,24543,399,False,gender+age+ethnicity
+16671,1163,hq22852,22852,9378,False,gender+age+ethnicity
+16683,2372,t_sh,-1,-1,True,shield target (fixed)
+16683,2372,hq14432,14432,3601,False,gender+age+ethnicity
+16683,2372,hq09359,9359,7096,False,gender+age+ethnicity
+16683,2372,hq24760,24760,3933,False,gender+age+ethnicity
+16683,2372,hq10500,10500,4715,False,gender+age+ethnicity
+16683,2372,hq23475,23475,9688,False,gender+age+ethnicity
+16914,831,t_sh,-1,-1,True,shield target (fixed)
+16914,831,hq16983,16983,2393,False,gender+age+ethnicity
+16914,831,hq21880,21880,3586,False,gender+age+ethnicity
+16914,831,hq17017,17017,3285,False,gender+age+ethnicity
+16914,831,hq27106,27106,8340,False,gender+age+ethnicity
+16914,831,hq24995,24995,2713,False,gender+age+ethnicity
+16983,2393,t_sh,-1,-1,True,shield target (fixed)
+16983,2393,hq23940,23940,1069,False,gender+age+ethnicity
+16983,2393,hq02567,2567,5507,False,gender+age+ethnicity
+16983,2393,hq16340,16340,9651,False,gender+age+ethnicity
+16983,2393,hq22549,22549,1068,False,gender+age+ethnicity
+16983,2393,hq22115,22115,8098,False,gender+age+ethnicity
+17017,3285,t_sh,-1,-1,True,shield target (fixed)
+17017,3285,hq16252,16252,7910,False,gender+age+ethnicity
+17017,3285,hq20184,20184,7277,False,gender+age+ethnicity
+17017,3285,hq18787,18787,9224,False,gender+age+ethnicity
+17017,3285,hq16113,16113,9996,False,gender+age+ethnicity
+17017,3285,hq14909,14909,3396,False,gender+age+ethnicity
+17044,4262,t_sh,-1,-1,True,shield target (fixed)
+17044,4262,hq06910,6910,730,False,gender+age+ethnicity
+17044,4262,hq16575,16575,708,False,gender+age+ethnicity
+17044,4262,hq12125,12125,6523,False,gender+age+ethnicity
+17044,4262,hq09133,9133,3795,False,gender+age+ethnicity
+17044,4262,hq00335,335,1628,False,gender+age+ethnicity
+17057,7460,t_sh,-1,-1,True,shield target (fixed)
+17057,7460,hq21880,21880,3586,False,gender+age+ethnicity
+17057,7460,hq23484,23484,7862,False,gender+age+ethnicity
+17057,7460,hq24565,24565,1889,False,gender+age+ethnicity
+17057,7460,hq28989,28989,7584,False,gender+age+ethnicity
+17057,7460,hq18471,18471,8183,False,gender+age+ethnicity
+17105,783,t_sh,-1,-1,True,shield target (fixed)
+17105,783,hq14040,14040,5976,False,gender+age+ethnicity
+17105,783,hq03177,3177,8499,False,gender+age+ethnicity
+17105,783,hq05303,5303,1033,False,gender+age+ethnicity
+17105,783,hq27923,27923,8270,False,gender+age+ethnicity
+17105,783,hq24531,24531,7358,False,gender+age+ethnicity
+17122,7952,t_sh,-1,-1,True,shield target (fixed)
+17122,7952,hq03828,3828,2398,False,gender+age+ethnicity
+17122,7952,hq05976,5976,4397,False,gender+age+ethnicity
+17122,7952,hq07907,7907,1341,False,gender+age+ethnicity
+17122,7952,hq14169,14169,7910,False,gender+age+ethnicity
+17122,7952,hq24253,24253,7277,False,gender+age+ethnicity
+17242,8650,t_sh,-1,-1,True,shield target (fixed)
+17242,8650,hq11460,11460,7421,False,gender+age
+17242,8650,hq12835,12835,9412,False,gender+age
+17242,8650,hq03323,3323,8126,False,gender+age
+17242,8650,hq21546,21546,9574,False,gender+age
+17242,8650,hq22185,22185,4715,False,gender+age
+17506,7043,t_sh,-1,-1,True,shield target (fixed)
+17506,7043,hq13761,13761,1540,False,gender+age
+17506,7043,hq27172,27172,4212,False,gender+age
+17506,7043,hq10278,10278,1691,False,gender+age
+17506,7043,hq24543,24543,399,False,gender+age
+17506,7043,hq10011,10011,3043,False,gender+age
+17632,9584,t_sh,-1,-1,True,shield target (fixed)
+17632,9584,hq18490,18490,9585,False,gender+age+ethnicity
+17632,9584,hq14547,14547,3506,False,gender+age+ethnicity
+17632,9584,hq20042,20042,9351,False,gender+age+ethnicity
+17632,9584,hq08188,8188,3826,False,gender+age+ethnicity
+17632,9584,hq10211,10211,8316,False,gender+age+ethnicity
+17666,4993,t_sh,-1,-1,True,shield target (fixed)
+17666,4993,hq09457,9457,3071,False,gender+age+ethnicity
+17666,4993,hq20512,20512,879,False,gender+age+ethnicity
+17666,4993,hq18419,18419,4594,False,gender+age+ethnicity
+17666,4993,hq22485,22485,1392,False,gender+age+ethnicity
+17666,4993,hq15968,15968,5359,False,gender+age+ethnicity
+17688,842,t_sh,-1,-1,True,shield target (fixed)
+17688,842,hq20486,20486,3526,False,gender+age+ethnicity
+17688,842,hq21364,21364,2528,False,gender+age+ethnicity
+17688,842,hq03532,3532,8098,False,gender+age+ethnicity
+17688,842,hq20675,20675,7632,False,gender+age+ethnicity
+17688,842,hq21247,21247,7869,False,gender+age+ethnicity
+17711,9628,t_sh,-1,-1,True,shield target (fixed)
+17711,9628,hq13297,13297,7097,False,gender+age+ethnicity
+17711,9628,hq19036,19036,5602,False,gender+age+ethnicity
+17711,9628,hq18477,18477,2877,False,gender+age+ethnicity
+17711,9628,hq12626,12626,8989,False,gender+age+ethnicity
+17711,9628,hq05708,5708,8428,False,gender+age+ethnicity
+17806,2275,t_sh,-1,-1,True,shield target (fixed)
+17806,2275,hq16663,16663,1943,False,gender+age
+17806,2275,hq20462,20462,6089,False,gender+age
+17806,2275,hq05976,5976,4397,False,gender+age
+17806,2275,hq27220,27220,7277,False,gender+age
+17806,2275,hq05308,5308,2755,False,gender+age
+17824,1585,t_sh,-1,-1,True,shield target (fixed)
+17824,1585,hq19262,19262,3304,False,gender+age+ethnicity
+17824,1585,hq18623,18623,6387,False,gender+age+ethnicity
+17824,1585,hq06636,6636,7541,False,gender+age+ethnicity
+17824,1585,hq00394,394,5444,False,gender+age+ethnicity
+17824,1585,hq21088,21088,6729,False,gender+age+ethnicity
+17890,1351,t_sh,-1,-1,True,shield target (fixed)
+17890,1351,hq15059,15059,202,False,gender+age+ethnicity
+17890,1351,hq20178,20178,1801,False,gender+age+ethnicity
+17890,1351,hq18113,18113,8508,False,gender+age+ethnicity
+17890,1351,hq07496,7496,1984,False,gender+age+ethnicity
+17890,1351,hq16245,16245,392,False,gender+age+ethnicity
+17918,1034,t_sh,-1,-1,True,shield target (fixed)
+17918,1034,hq17824,17824,1585,False,gender+age+ethnicity
+17918,1034,hq13429,13429,8989,False,gender+age+ethnicity
+17918,1034,hq28709,28709,615,False,gender+age+ethnicity
+17918,1034,hq09217,9217,8833,False,gender+age+ethnicity
+17918,1034,hq19164,19164,327,False,gender+age+ethnicity
+18076,7927,t_sh,-1,-1,True,shield target (fixed)
+18076,7927,hq28997,28997,1529,False,gender+age+ethnicity
+18076,7927,hq05679,5679,46,False,gender+age+ethnicity
+18076,7927,hq15312,15312,9245,False,gender+age+ethnicity
+18076,7927,hq10877,10877,2687,False,gender+age+ethnicity
+18076,7927,hq13395,13395,2456,False,gender+age+ethnicity
+18307,4715,t_sh,-1,-1,True,shield target (fixed)
+18307,4715,hq16047,16047,21,False,gender+age+ethnicity
+18307,4715,hq19858,19858,4514,False,gender+age+ethnicity
+18307,4715,hq09359,9359,7096,False,gender+age+ethnicity
+18307,4715,hq20908,20908,2381,False,gender+age+ethnicity
+18307,4715,hq16439,16439,2815,False,gender+age+ethnicity
+18419,4594,t_sh,-1,-1,True,shield target (fixed)
+18419,4594,hq19769,19769,2473,False,gender+age+ethnicity
+18419,4594,hq00489,489,7026,False,gender+age+ethnicity
+18419,4594,hq29139,29139,6839,False,gender+age+ethnicity
+18419,4594,hq00531,531,3350,False,gender+age+ethnicity
+18419,4594,hq03806,3806,322,False,gender+age+ethnicity
+18435,8186,t_sh,-1,-1,True,shield target (fixed)
+18435,8186,hq15811,15811,23,False,gender+age+ethnicity
+18435,8186,hq27571,27571,2403,False,gender+age+ethnicity
+18435,8186,hq20479,20479,7705,False,gender+age+ethnicity
+18435,8186,hq14415,14415,8078,False,gender+age+ethnicity
+18435,8186,hq08109,8109,4143,False,gender+age+ethnicity
+18465,8221,t_sh,-1,-1,True,shield target (fixed)
+18465,8221,hq29513,29513,9194,False,gender+age+ethnicity
+18465,8221,hq26545,26545,3466,False,gender+age+ethnicity
+18465,8221,hq08936,8936,4154,False,gender+age+ethnicity
+18465,8221,hq02574,2574,2816,False,gender+age+ethnicity
+18465,8221,hq14355,14355,4455,False,gender+age+ethnicity
+18471,8183,t_sh,-1,-1,True,shield target (fixed)
+18471,8183,hq06955,6955,8115,False,gender+age+ethnicity
+18471,8183,hq22216,22216,5073,False,gender+age+ethnicity
+18471,8183,hq15532,15532,281,False,gender+age+ethnicity
+18471,8183,hq06531,6531,1871,False,gender+age+ethnicity
+18471,8183,hq24250,24250,9419,False,gender+age+ethnicity
+18490,9585,t_sh,-1,-1,True,shield target (fixed)
+18490,9585,hq24587,24587,2420,False,gender+age+ethnicity
+18490,9585,hq27482,27482,7015,False,gender+age+ethnicity
+18490,9585,hq15503,15503,8228,False,gender+age+ethnicity
+18490,9585,hq15712,15712,1165,False,gender+age+ethnicity
+18490,9585,hq07315,7315,4974,False,gender+age+ethnicity
+18586,4164,t_sh,-1,-1,True,shield target (fixed)
+18586,4164,hq25624,25624,2606,False,gender+age+ethnicity
+18586,4164,hq20486,20486,3526,False,gender+age+ethnicity
+18586,4164,hq09580,9580,9810,False,gender+age+ethnicity
+18586,4164,hq05523,5523,1430,False,gender+age+ethnicity
+18586,4164,hq13910,13910,8611,False,gender+age+ethnicity
+18787,9224,t_sh,-1,-1,True,shield target (fixed)
+18787,9224,hq20593,20593,7508,False,gender+age+ethnicity
+18787,9224,hq11159,11159,4702,False,gender+age+ethnicity
+18787,9224,hq14457,14457,1383,False,gender+age+ethnicity
+18787,9224,hq24704,24704,2061,False,gender+age+ethnicity
+18787,9224,hq24250,24250,9419,False,gender+age+ethnicity
+18799,5460,t_sh,-1,-1,True,shield target (fixed)
+18799,5460,hq17017,17017,3285,False,gender+age+ethnicity
+18799,5460,hq21880,21880,3586,False,gender+age+ethnicity
+18799,5460,hq16893,16893,7632,False,gender+age+ethnicity
+18799,5460,hq02567,2567,5507,False,gender+age+ethnicity
+18799,5460,hq23772,23772,8414,False,gender+age+ethnicity
+18818,1797,t_sh,-1,-1,True,shield target (fixed)
+18818,1797,hq20503,20503,10024,False,gender+age+ethnicity
+18818,1797,hq15347,15347,8998,False,gender+age+ethnicity
+18818,1797,hq18787,18787,9224,False,gender+age+ethnicity
+18818,1797,hq02827,2827,7924,False,gender+age+ethnicity
+18818,1797,hq10730,10730,9488,False,gender+age+ethnicity
+18822,1871,t_sh,-1,-1,True,shield target (fixed)
+18822,1871,hq16210,16210,2385,False,gender+age+ethnicity
+18822,1871,hq18799,18799,5460,False,gender+age+ethnicity
+18822,1871,hq28535,28535,9453,False,gender+age+ethnicity
+18822,1871,hq20416,20416,10024,False,gender+age+ethnicity
+18822,1871,hq28836,28836,10119,False,gender+age+ethnicity
+18916,3921,t_sh,-1,-1,True,shield target (fixed)
+18916,3921,hq25844,25844,8987,False,gender+age+ethnicity
+18916,3921,hq28898,28898,6119,False,gender+age+ethnicity
+18916,3921,hq23875,23875,8266,False,gender+age+ethnicity
+18916,3921,hq06731,6731,8106,False,gender+age+ethnicity
+18916,3921,hq16706,16706,10082,False,gender+age+ethnicity
+18981,2061,t_sh,-1,-1,True,shield target (fixed)
+18981,2061,hq24298,24298,1318,False,gender+age+ethnicity
+18981,2061,hq17688,17688,842,False,gender+age+ethnicity
+18981,2061,hq16210,16210,2385,False,gender+age+ethnicity
+18981,2061,hq15532,15532,281,False,gender+age+ethnicity
+18981,2061,hq01669,1669,2398,False,gender+age+ethnicity
+18996,1068,t_sh,-1,-1,True,shield target (fixed)
+18996,1068,hq03365,3365,8748,False,gender+age+ethnicity
+18996,1068,hq17688,17688,842,False,gender+age+ethnicity
+18996,1068,hq20486,20486,3526,False,gender+age+ethnicity
+18996,1068,hq29625,29625,8336,False,gender+age+ethnicity
+18996,1068,hq17729,17729,2061,False,gender+age+ethnicity
+19036,5602,t_sh,-1,-1,True,shield target (fixed)
+19036,5602,hq15436,15436,2877,False,gender+age+ethnicity
+19036,5602,hq13670,13670,8494,False,gender+age+ethnicity
+19036,5602,hq20967,20967,9775,False,gender+age+ethnicity
+19036,5602,hq19205,19205,2243,False,gender+age+ethnicity
+19036,5602,hq13164,13164,849,False,gender+age+ethnicity
+19062,8229,t_sh,-1,-1,True,shield target (fixed)
+19062,8229,hq28344,28344,7421,False,gender+age+ethnicity
+19062,8229,hq09676,9676,5650,False,gender+age+ethnicity
+19062,8229,hq24189,24189,2583,False,gender+age+ethnicity
+19062,8229,hq13528,13528,9044,False,gender+age+ethnicity
+19062,8229,hq14432,14432,3601,False,gender+age+ethnicity
+19148,4786,t_sh,-1,-1,True,shield target (fixed)
+19148,4786,hq11406,11406,7993,False,gender+age+ethnicity
+19148,4786,hq15043,15043,6228,False,gender+age+ethnicity
+19148,4786,hq27571,27571,2403,False,gender+age+ethnicity
+19148,4786,hq20589,20589,5748,False,gender+age+ethnicity
+19148,4786,hq20479,20479,7705,False,gender+age+ethnicity
+19160,9502,t_sh,-1,-1,True,shield target (fixed)
+19160,9502,hq01036,1036,4103,False,gender+age+ethnicity
+19160,9502,hq15606,15606,9044,False,gender+age+ethnicity
+19160,9502,hq16683,16683,2372,False,gender+age+ethnicity
+19160,9502,hq18159,18159,4225,False,gender+age+ethnicity
+19160,9502,hq23475,23475,9688,False,gender+age+ethnicity
+19205,2243,t_sh,-1,-1,True,shield target (fixed)
+19205,2243,hq16761,16761,4600,False,gender+age+ethnicity
+19205,2243,hq11598,11598,3304,False,gender+age+ethnicity
+19205,2243,hq24467,24467,4983,False,gender+age+ethnicity
+19205,2243,hq17047,17047,7532,False,gender+age+ethnicity
+19205,2243,hq15971,15971,1786,False,gender+age+ethnicity
+19231,2453,t_sh,-1,-1,True,shield target (fixed)
+19231,2453,hq00295,295,8472,False,gender+age+ethnicity
+19231,2453,hq12837,12837,9837,False,gender+age+ethnicity
+19231,2453,hq04153,4153,6367,False,gender+age+ethnicity
+19231,2453,hq01301,1301,6615,False,gender+age+ethnicity
+19231,2453,hq13220,13220,7759,False,gender+age+ethnicity
+19249,346,t_sh,-1,-1,True,shield target (fixed)
+19249,346,hq09417,9417,9138,False,gender+age
+19249,346,hq29991,29991,4046,False,gender+age
+19249,346,hq15457,15457,2381,False,gender+age
+19249,346,hq23883,23883,8109,False,gender+age
+19249,346,hq24760,24760,3933,False,gender+age
+19266,439,t_sh,-1,-1,True,shield target (fixed)
+19266,439,hq29139,29139,6839,False,gender+age+ethnicity
+19266,439,hq22931,22931,7389,False,gender+age+ethnicity
+19266,439,hq19108,19108,6392,False,gender+age+ethnicity
+19266,439,hq11223,11223,8526,False,gender+age+ethnicity
+19266,439,hq26177,26177,5362,False,gender+age+ethnicity
+19335,6134,t_sh,-1,-1,True,shield target (fixed)
+19335,6134,hq23517,23517,6946,False,gender+age+ethnicity
+19335,6134,hq06948,6948,4119,False,gender+age+ethnicity
+19335,6134,hq26178,26178,2247,False,gender+age+ethnicity
+19335,6134,hq12837,12837,9837,False,gender+age+ethnicity
+19335,6134,hq12377,12377,3532,False,gender+age+ethnicity
+19376,2301,t_sh,-1,-1,True,shield target (fixed)
+19376,2301,hq22049,22049,1943,False,gender+age+ethnicity
+19376,2301,hq12110,12110,8115,False,gender+age+ethnicity
+19376,2301,hq12947,12947,3746,False,gender+age+ethnicity
+19376,2301,hq27988,27988,6958,False,gender+age+ethnicity
+19376,2301,hq14909,14909,3396,False,gender+age+ethnicity
+19444,5665,t_sh,-1,-1,True,shield target (fixed)
+19444,5665,hq20967,20967,9775,False,gender+age+ethnicity
+19444,5665,hq23020,23020,4562,False,gender+age+ethnicity
+19444,5665,hq29039,29039,799,False,gender+age+ethnicity
+19444,5665,hq13992,13992,8221,False,gender+age+ethnicity
+19444,5665,hq11736,11736,3100,False,gender+age+ethnicity
+19466,5843,t_sh,-1,-1,True,shield target (fixed)
+19466,5843,hq26863,26863,1699,False,gender+age+ethnicity
+19466,5843,hq16663,16663,1943,False,gender+age+ethnicity
+19466,5843,hq12149,12149,6561,False,gender+age+ethnicity
+19466,5843,hq12050,12050,6958,False,gender+age+ethnicity
+19466,5843,hq17423,17423,1871,False,gender+age+ethnicity
+19661,1571,t_sh,-1,-1,True,shield target (fixed)
+19661,1571,hq29754,29754,4596,False,gender+age+ethnicity
+19661,1571,hq27501,27501,7847,False,gender+age+ethnicity
+19661,1571,hq28394,28394,5302,False,gender+age+ethnicity
+19661,1571,hq05197,5197,485,False,gender+age+ethnicity
+19661,1571,hq15774,15774,7987,False,gender+age+ethnicity
+19666,9843,t_sh,-1,-1,True,shield target (fixed)
+19666,9843,hq09043,9043,4276,False,gender+age+ethnicity
+19666,9843,hq19783,19783,1442,False,gender+age+ethnicity
+19666,9843,hq16151,16151,9194,False,gender+age+ethnicity
+19666,9843,hq18477,18477,2877,False,gender+age+ethnicity
+19666,9843,hq17047,17047,7532,False,gender+age+ethnicity
+19671,2815,t_sh,-1,-1,True,shield target (fixed)
+19671,2815,hq13850,13850,3361,False,gender+age+ethnicity
+19671,2815,hq07675,7675,1857,False,gender+age+ethnicity
+19671,2815,hq11039,11039,6090,False,gender+age+ethnicity
+19671,2815,hq01036,1036,4103,False,gender+age+ethnicity
+19671,2815,hq28344,28344,7421,False,gender+age+ethnicity
+19683,6151,t_sh,-1,-1,True,shield target (fixed)
+19683,6151,hq22978,22978,3079,False,gender+age
+19683,6151,hq03312,3312,7260,False,gender+age
+19683,6151,hq02869,2869,46,False,gender+age
+19683,6151,hq29921,29921,9267,False,gender+age
+19683,6151,hq23611,23611,6953,False,gender+age
+19749,4174,t_sh,-1,-1,True,shield target (fixed)
+19749,4174,hq12149,12149,6561,False,gender+age+ethnicity
+19749,4174,hq18961,18961,8150,False,gender+age+ethnicity
+19749,4174,hq17567,17567,8332,False,gender+age+ethnicity
+19749,4174,hq09586,9586,57,False,gender+age+ethnicity
+19749,4174,hq11159,11159,4702,False,gender+age+ethnicity
+19769,2473,t_sh,-1,-1,True,shield target (fixed)
+19769,2473,hq12294,12294,992,False,gender+age+ethnicity
+19769,2473,hq09783,9783,7785,False,gender+age+ethnicity
+19769,2473,hq14355,14355,4455,False,gender+age+ethnicity
+19769,2473,hq28444,28444,1351,False,gender+age+ethnicity
+19769,2473,hq27349,27349,3801,False,gender+age+ethnicity
+19783,1442,t_sh,-1,-1,True,shield target (fixed)
+19783,1442,hq23766,23766,4601,False,gender+age+ethnicity
+19783,1442,hq15767,15767,25,False,gender+age+ethnicity
+19783,1442,hq19769,19769,2473,False,gender+age+ethnicity
+19783,1442,hq14183,14183,2994,False,gender+age+ethnicity
+19783,1442,hq10911,10911,6387,False,gender+age+ethnicity
+19833,8896,t_sh,-1,-1,True,shield target (fixed)
+19833,8896,hq22899,22899,2450,False,gender+age
+19833,8896,hq01301,1301,6615,False,gender+age
+19833,8896,hq10374,10374,9837,False,gender+age
+19833,8896,hq05793,5793,2453,False,gender+age
+19833,8896,hq20711,20711,697,False,gender+age
+19844,7632,t_sh,-1,-1,True,shield target (fixed)
+19844,7632,hq27273,27273,9411,False,gender+age+ethnicity
+19844,7632,hq26823,26823,6410,False,gender+age+ethnicity
+19844,7632,hq26704,26704,9810,False,gender+age+ethnicity
+19844,7632,hq20660,20660,898,False,gender+age+ethnicity
+19844,7632,hq21040,21040,1943,False,gender+age+ethnicity
+19855,2656,t_sh,-1,-1,True,shield target (fixed)
+19855,2656,hq14484,14484,10013,False,gender+age+ethnicity
+19855,2656,hq15712,15712,1165,False,gender+age+ethnicity
+19855,2656,hq22736,22736,3849,False,gender+age+ethnicity
+19855,2656,hq02491,2491,3211,False,gender+age+ethnicity
+19855,2656,hq22553,22553,845,False,gender+age+ethnicity
+20092,799,t_sh,-1,-1,True,shield target (fixed)
+20092,799,hq00116,116,5272,False,gender+age+ethnicity
+20092,799,hq18076,18076,7927,False,gender+age+ethnicity
+20092,799,hq26775,26775,7541,False,gender+age+ethnicity
+20092,799,hq19769,19769,2473,False,gender+age+ethnicity
+20092,799,hq17711,17711,9628,False,gender+age+ethnicity
+20178,1801,t_sh,-1,-1,True,shield target (fixed)
+20178,1801,hq19333,19333,7984,False,gender+age+ethnicity
+20178,1801,hq23412,23412,1951,False,gender+age+ethnicity
+20178,1801,hq11964,11964,203,False,gender+age+ethnicity
+20178,1801,hq15377,15377,7175,False,gender+age+ethnicity
+20178,1801,hq08576,8576,2123,False,gender+age+ethnicity
+20185,3733,t_sh,-1,-1,True,shield target (fixed)
+20185,3733,hq22553,22553,845,False,gender+age
+20185,3733,hq14547,14547,3506,False,gender+age
+20185,3733,hq02290,2290,6958,False,gender+age
+20185,3733,hq17341,17341,7924,False,gender+age
+20185,3733,hq26608,26608,9810,False,gender+age
+20197,8281,t_sh,-1,-1,True,shield target (fixed)
+20197,8281,hq14909,14909,3396,False,gender+age+ethnicity
+20197,8281,hq24562,24562,1276,False,gender+age+ethnicity
+20197,8281,hq23080,23080,2737,False,gender+age+ethnicity
+20197,8281,hq15532,15532,281,False,gender+age+ethnicity
+20197,8281,hq25921,25921,1341,False,gender+age+ethnicity
+20203,9924,t_sh,-1,-1,True,shield target (fixed)
+20203,9924,hq14355,14355,4455,False,gender+age+ethnicity
+20203,9924,hq19205,19205,2243,False,gender+age+ethnicity
+20203,9924,hq26320,26320,4394,False,gender+age+ethnicity
+20203,9924,hq02321,2321,4154,False,gender+age+ethnicity
+20203,9924,hq19783,19783,1442,False,gender+age+ethnicity
+20205,8405,t_sh,-1,-1,True,shield target (fixed)
+20205,8405,hq17400,17400,5976,False,gender+age+ethnicity
+20205,8405,hq17105,17105,783,False,gender+age+ethnicity
+20205,8405,hq27632,27632,8270,False,gender+age+ethnicity
+20205,8405,hq08151,8151,7358,False,gender+age+ethnicity
+20205,8405,hq06619,6619,8689,False,gender+age+ethnicity
+20206,6647,t_sh,-1,-1,True,shield target (fixed)
+20206,6647,hq08987,8987,6846,False,gender+age+ethnicity
+20206,6647,hq00349,349,5953,False,gender+age+ethnicity
+20206,6647,hq29539,29539,4276,False,gender+age+ethnicity
+20206,6647,hq25263,25263,3218,False,gender+age+ethnicity
+20206,6647,hq27141,27141,2133,False,gender+age+ethnicity
+20273,9728,t_sh,-1,-1,True,shield target (fixed)
+20273,9728,hq15378,15378,1984,False,gender+age+ethnicity
+20273,9728,hq13936,13936,8845,False,gender+age+ethnicity
+20273,9728,hq11964,11964,203,False,gender+age+ethnicity
+20273,9728,hq02656,2656,3633,False,gender+age+ethnicity
+20273,9728,hq15221,15221,448,False,gender+age+ethnicity
+20280,7623,t_sh,-1,-1,True,shield target (fixed)
+20280,7623,hq25857,25857,3466,False,gender+age+ethnicity
+20280,7623,hq24439,24439,2870,False,gender+age+ethnicity
+20280,7623,hq02337,2337,5774,False,gender+age+ethnicity
+20280,7623,hq13099,13099,5630,False,gender+age+ethnicity
+20280,7623,hq18419,18419,4594,False,gender+age+ethnicity
+20307,4825,t_sh,-1,-1,True,shield target (fixed)
+20307,4825,hq09586,9586,57,False,gender+age+ethnicity
+20307,4825,hq20709,20709,2301,False,gender+age+ethnicity
+20307,4825,hq21364,21364,2528,False,gender+age+ethnicity
+20307,4825,hq20847,20847,2622,False,gender+age+ethnicity
+20307,4825,hq15347,15347,8998,False,gender+age+ethnicity
+20416,10024,t_sh,-1,-1,True,shield target (fixed)
+20416,10024,hq28362,28362,9820,False,gender+age+ethnicity
+20416,10024,hq10730,10730,9488,False,gender+age+ethnicity
+20416,10024,hq15360,15360,4164,False,gender+age+ethnicity
+20416,10024,hq17017,17017,3285,False,gender+age+ethnicity
+20416,10024,hq21780,21780,5843,False,gender+age+ethnicity
+20468,2611,t_sh,-1,-1,True,shield target (fixed)
+20468,2611,hq19668,19668,4993,False,gender+age
+20468,2611,hq27923,27923,8270,False,gender+age
+20468,2611,hq29513,29513,9194,False,gender+age
+20468,2611,hq07033,7033,7361,False,gender+age
+20468,2611,hq13728,13728,2261,False,gender+age
+20469,9529,t_sh,-1,-1,True,shield target (fixed)
+20469,9529,hq21546,21546,9574,False,gender+age+ethnicity
+20469,9529,hq27172,27172,4212,False,gender+age+ethnicity
+20469,9529,hq22860,22860,8178,False,gender+age+ethnicity
+20469,9529,hq16632,16632,180,False,gender+age+ethnicity
+20469,9529,hq02878,2878,4745,False,gender+age+ethnicity
+20479,7705,t_sh,-1,-1,True,shield target (fixed)
+20479,7705,hq11913,11913,4637,False,gender+age+ethnicity
+20479,7705,hq29064,29064,8186,False,gender+age+ethnicity
+20479,7705,hq25750,25750,23,False,gender+age+ethnicity
+20479,7705,hq29737,29737,7543,False,gender+age+ethnicity
+20479,7705,hq08109,8109,4143,False,gender+age+ethnicity
+20486,3526,t_sh,-1,-1,True,shield target (fixed)
+20486,3526,hq18799,18799,5460,False,gender+age+ethnicity
+20486,3526,hq09586,9586,57,False,gender+age+ethnicity
+20486,3526,hq19749,19749,4174,False,gender+age+ethnicity
+20486,3526,hq14510,14510,4164,False,gender+age+ethnicity
+20486,3526,hq13371,13371,898,False,gender+age+ethnicity
+20532,2843,t_sh,-1,-1,True,shield target (fixed)
+20532,2843,hq08223,8223,7984,False,gender+age+ethnicity
+20532,2843,hq10992,10992,439,False,gender+age+ethnicity
+20532,2843,hq07634,7634,5482,False,gender+age+ethnicity
+20532,2843,hq01074,1074,1351,False,gender+age+ethnicity
+20532,2843,hq09600,9600,25,False,gender+age+ethnicity
+20576,448,t_sh,-1,-1,True,shield target (fixed)
+20576,448,hq14337,14337,6846,False,gender+age+ethnicity
+20576,448,hq12581,12581,10160,False,gender+age+ethnicity
+20576,448,hq10649,10649,462,False,gender+age+ethnicity
+20576,448,hq29254,29254,6670,False,gender+age+ethnicity
+20576,448,hq26285,26285,9245,False,gender+age+ethnicity
+20593,7508,t_sh,-1,-1,True,shield target (fixed)
+20593,7508,hq27488,27488,7910,False,gender+age+ethnicity
+20593,7508,hq03120,3120,5394,False,gender+age+ethnicity
+20593,7508,hq18473,18473,6434,False,gender+age+ethnicity
+20593,7508,hq10915,10915,7607,False,gender+age+ethnicity
+20593,7508,hq16983,16983,2393,False,gender+age+ethnicity
+20692,6509,t_sh,-1,-1,True,shield target (fixed)
+20692,6509,hq16401,16401,7119,False,gender+age+ethnicity
+20692,6509,hq17858,17858,2857,False,gender+age+ethnicity
+20692,6509,hq26219,26219,4675,False,gender+age+ethnicity
+20692,6509,hq19205,19205,2243,False,gender+age+ethnicity
+20692,6509,hq23910,23910,1749,False,gender+age+ethnicity
+20711,697,t_sh,-1,-1,True,shield target (fixed)
+20711,697,hq25132,25132,3802,False,gender+age+ethnicity
+20711,697,hq26122,26122,8834,False,gender+age+ethnicity
+20711,697,hq22178,22178,5310,False,gender+age+ethnicity
+20711,697,hq11363,11363,7758,False,gender+age+ethnicity
+20711,697,hq11037,11037,6946,False,gender+age+ethnicity
+20780,7119,t_sh,-1,-1,True,shield target (fixed)
+20780,7119,hq29144,29144,5681,False,gender+age+ethnicity
+20780,7119,hq14337,14337,6846,False,gender+age+ethnicity
+20780,7119,hq22912,22912,1538,False,gender+age+ethnicity
+20780,7119,hq17175,17175,9764,False,gender+age+ethnicity
+20780,7119,hq11364,11364,9255,False,gender+age+ethnicity
+20803,8668,t_sh,-1,-1,True,shield target (fixed)
+20803,8668,hq11440,11440,4825,False,gender+age+ethnicity
+20803,8668,hq20486,20486,3526,False,gender+age+ethnicity
+20803,8668,hq05976,5976,4397,False,gender+age+ethnicity
+20803,8668,hq20946,20946,1634,False,gender+age+ethnicity
+20803,8668,hq26823,26823,6410,False,gender+age+ethnicity
+20814,4937,t_sh,-1,-1,True,shield target (fixed)
+20814,4937,hq22767,22767,5482,False,gender+age+ethnicity
+20814,4937,hq29139,29139,6839,False,gender+age+ethnicity
+20814,4937,hq23605,23605,9013,False,gender+age+ethnicity
+20814,4937,hq00680,680,1308,False,gender+age+ethnicity
+20814,4937,hq27141,27141,2133,False,gender+age+ethnicity
+20847,2622,t_sh,-1,-1,True,shield target (fixed)
+20847,2622,hq03120,3120,5394,False,gender+age+ethnicity
+20847,2622,hq02567,2567,5507,False,gender+age+ethnicity
+20847,2622,hq29377,29377,1276,False,gender+age+ethnicity
+20847,2622,hq14908,14908,2072,False,gender+age+ethnicity
+20847,2622,hq02827,2827,7924,False,gender+age+ethnicity
+20867,9191,t_sh,-1,-1,True,shield target (fixed)
+20867,9191,hq23218,23218,5774,False,gender+age+ethnicity
+20867,9191,hq00531,531,3350,False,gender+age+ethnicity
+20867,9191,hq25649,25649,2994,False,gender+age+ethnicity
+20867,9191,hq28453,28453,7155,False,gender+age+ethnicity
+20867,9191,hq15059,15059,202,False,gender+age+ethnicity
+20967,9775,t_sh,-1,-1,True,shield target (fixed)
+20967,9775,hq03709,3709,3473,False,gender+age+ethnicity
+20967,9775,hq12210,12210,5321,False,gender+age+ethnicity
+20967,9775,hq21800,21800,306,False,gender+age+ethnicity
+20967,9775,hq07688,7688,5356,False,gender+age+ethnicity
+20967,9775,hq14355,14355,4455,False,gender+age+ethnicity
+21000,2078,t_sh,-1,-1,True,shield target (fixed)
+21000,2078,hq10975,10975,5272,False,gender+age+ethnicity
+21000,2078,hq17503,17503,879,False,gender+age+ethnicity
+21000,2078,hq10877,10877,2687,False,gender+age+ethnicity
+21000,2078,hq05130,5130,204,False,gender+age+ethnicity
+21000,2078,hq28146,28146,5359,False,gender+age+ethnicity
+21039,2858,t_sh,-1,-1,True,shield target (fixed)
+21039,2858,hq26285,26285,9245,False,gender+age+ethnicity
+21039,2858,hq11894,11894,4864,False,gender+age+ethnicity
+21039,2858,hq10181,10181,9924,False,gender+age+ethnicity
+21039,2858,hq23333,23333,5357,False,gender+age+ethnicity
+21039,2858,hq15030,15030,7119,False,gender+age+ethnicity
+21054,8343,t_sh,-1,-1,True,shield target (fixed)
+21054,8343,hq10036,10036,8124,False,gender+age+ethnicity
+21054,8343,hq13971,13971,6824,False,gender+age+ethnicity
+21054,8343,hq28989,28989,7584,False,gender+age+ethnicity
+21054,8343,hq20593,20593,7508,False,gender+age+ethnicity
+21054,8343,hq08227,8227,1318,False,gender+age+ethnicity
+21062,4394,t_sh,-1,-1,True,shield target (fixed)
+21062,4394,hq15521,15521,6387,False,gender+age+ethnicity
+21062,4394,hq20867,20867,9191,False,gender+age+ethnicity
+21062,4394,hq29730,29730,5279,False,gender+age+ethnicity
+21062,4394,hq18802,18802,5140,False,gender+age+ethnicity
+21062,4394,hq24467,24467,4983,False,gender+age+ethnicity
+21120,9591,t_sh,-1,-1,True,shield target (fixed)
+21120,9591,hq15829,15829,188,False,gender+age+ethnicity
+21120,9591,hq07459,7459,8109,False,gender+age+ethnicity
+21120,9591,hq29962,29962,8178,False,gender+age+ethnicity
+21120,9591,hq08435,8435,7221,False,gender+age+ethnicity
+21120,9591,hq13528,13528,9044,False,gender+age+ethnicity
+21152,6953,t_sh,-1,-1,True,shield target (fixed)
+21152,6953,hq13395,13395,2456,False,gender+age+ethnicity
+21152,6953,hq25376,25376,5676,False,gender+age+ethnicity
+21152,6953,hq14764,14764,8845,False,gender+age+ethnicity
+21152,6953,hq23034,23034,6844,False,gender+age+ethnicity
+21152,6953,hq09217,9217,8833,False,gender+age+ethnicity
+21247,7869,t_sh,-1,-1,True,shield target (fixed)
+21247,7869,hq14071,14071,3039,False,gender+age+ethnicity
+21247,7869,hq28535,28535,9453,False,gender+age+ethnicity
+21247,7869,hq17944,17944,8222,False,gender+age+ethnicity
+21247,7869,hq26625,26625,5461,False,gender+age+ethnicity
+21247,7869,hq10730,10730,9488,False,gender+age+ethnicity
+21249,4663,t_sh,-1,-1,True,shield target (fixed)
+21249,4663,hq28790,28790,4600,False,gender+age+ethnicity
+21249,4663,hq10181,10181,9924,False,gender+age+ethnicity
+21249,4663,hq15673,15673,1351,False,gender+age+ethnicity
+21249,4663,hq23333,23333,5357,False,gender+age+ethnicity
+21249,4663,hq28799,28799,7142,False,gender+age+ethnicity
+21364,2528,t_sh,-1,-1,True,shield target (fixed)
+21364,2528,hq05523,5523,1430,False,gender+age+ethnicity
+21364,2528,hq20803,20803,8668,False,gender+age+ethnicity
+21364,2528,hq12149,12149,6561,False,gender+age+ethnicity
+21364,2528,hq28362,28362,9820,False,gender+age+ethnicity
+21364,2528,hq09829,9829,5566,False,gender+age+ethnicity
+21370,986,t_sh,-1,-1,True,shield target (fixed)
+21370,986,hq24672,24672,2261,False,gender+age+ethnicity
+21370,986,hq29513,29513,9194,False,gender+age+ethnicity
+21370,986,hq19205,19205,2243,False,gender+age+ethnicity
+21370,986,hq10641,10641,9245,False,gender+age+ethnicity
+21370,986,hq29139,29139,6839,False,gender+age+ethnicity
+21471,9820,t_sh,-1,-1,True,shield target (fixed)
+21471,9820,hq28585,28585,281,False,gender+age+ethnicity
+21471,9820,hq17017,17017,3285,False,gender+age+ethnicity
+21471,9820,hq21993,21993,8307,False,gender+age+ethnicity
+21471,9820,hq09586,9586,57,False,gender+age+ethnicity
+21471,9820,hq16113,16113,9996,False,gender+age+ethnicity
+21546,9574,t_sh,-1,-1,True,shield target (fixed)
+21546,9574,hq19276,19276,4732,False,gender+age+ethnicity
+21546,9574,hq12086,12086,9035,False,gender+age+ethnicity
+21546,9574,hq19753,19753,8126,False,gender+age+ethnicity
+21546,9574,hq01036,1036,4103,False,gender+age+ethnicity
+21546,9574,hq26764,26764,9591,False,gender+age+ethnicity
+21577,7175,t_sh,-1,-1,True,shield target (fixed)
+21577,7175,hq25454,25454,1542,False,gender+age+ethnicity
+21577,7175,hq10252,10252,6677,False,gender+age+ethnicity
+21577,7175,hq27724,27724,6620,False,gender+age+ethnicity
+21577,7175,hq17824,17824,1585,False,gender+age+ethnicity
+21577,7175,hq09783,9783,7785,False,gender+age+ethnicity
+21591,8611,t_sh,-1,-1,True,shield target (fixed)
+21591,8611,hq28989,28989,7584,False,gender+age+ethnicity
+21591,8611,hq21578,21578,2606,False,gender+age+ethnicity
+21591,8611,hq26823,26823,6410,False,gender+age+ethnicity
+21591,8611,hq03120,3120,5394,False,gender+age+ethnicity
+21591,8611,hq24120,24120,4702,False,gender+age+ethnicity
+21609,1540,t_sh,-1,-1,True,shield target (fixed)
+21609,1540,hq24827,24827,4846,False,gender+age+ethnicity
+21609,1540,hq09359,9359,7096,False,gender+age+ethnicity
+21609,1540,hq28581,28581,3424,False,gender+age+ethnicity
+21609,1540,hq28824,28824,9564,False,gender+age+ethnicity
+21609,1540,hq21120,21120,9591,False,gender+age+ethnicity
+21630,8333,t_sh,-1,-1,True,shield target (fixed)
+21630,8333,hq26625,26625,5461,False,gender+age+ethnicity
+21630,8333,hq28836,28836,10119,False,gender+age+ethnicity
+21630,8333,hq12280,12280,7910,False,gender+age+ethnicity
+21630,8333,hq14071,14071,3039,False,gender+age+ethnicity
+21630,8333,hq28539,28539,8150,False,gender+age+ethnicity
+21880,3586,t_sh,-1,-1,True,shield target (fixed)
+21880,3586,hq18799,18799,5460,False,gender+age+ethnicity
+21880,3586,hq12947,12947,3746,False,gender+age+ethnicity
+21880,3586,hq05976,5976,4397,False,gender+age+ethnicity
+21880,3586,hq16210,16210,2385,False,gender+age+ethnicity
+21880,3586,hq11171,11171,6824,False,gender+age+ethnicity
+21881,6764,t_sh,-1,-1,True,shield target (fixed)
+21881,6764,hq20675,20675,7632,False,gender+age+ethnicity
+21881,6764,hq24213,24213,5394,False,gender+age+ethnicity
+21881,6764,hq20486,20486,3526,False,gender+age+ethnicity
+21881,6764,hq07907,7907,1341,False,gender+age+ethnicity
+21881,6764,hq00897,897,8222,False,gender+age+ethnicity
+21928,733,t_sh,-1,-1,True,shield target (fixed)
+21928,733,hq00680,680,1308,False,gender+age+ethnicity
+21928,733,hq11223,11223,8526,False,gender+age+ethnicity
+21928,733,hq20654,20654,2154,False,gender+age+ethnicity
+21928,733,hq07613,7613,9735,False,gender+age+ethnicity
+21928,733,hq24980,24980,1599,False,gender+age+ethnicity
+21993,8307,t_sh,-1,-1,True,shield target (fixed)
+21993,8307,hq21364,21364,2528,False,gender+age+ethnicity
+21993,8307,hq20486,20486,3526,False,gender+age+ethnicity
+21993,8307,hq24129,24129,4759,False,gender+age+ethnicity
+21993,8307,hq14287,14287,7460,False,gender+age+ethnicity
+21993,8307,hq16983,16983,2393,False,gender+age+ethnicity
+22001,9610,t_sh,-1,-1,True,shield target (fixed)
+22001,9610,hq21966,21966,9924,False,gender+age+ethnicity
+22001,9610,hq19666,19666,9843,False,gender+age+ethnicity
+22001,9610,hq16761,16761,4600,False,gender+age+ethnicity
+22001,9610,hq08498,8498,5359,False,gender+age+ethnicity
+22001,9610,hq14355,14355,4455,False,gender+age+ethnicity
+22046,8270,t_sh,-1,-1,True,shield target (fixed)
+22046,8270,hq23306,23306,1033,False,gender+age+ethnicity
+22046,8270,hq06659,6659,6025,False,gender+age+ethnicity
+22046,8270,hq20205,20205,8405,False,gender+age+ethnicity
+22046,8270,hq09103,9103,4972,False,gender+age+ethnicity
+22046,8270,hq14040,14040,5976,False,gender+age+ethnicity
+22049,1943,t_sh,-1,-1,True,shield target (fixed)
+22049,1943,hq23418,23418,7910,False,gender+age+ethnicity
+22049,1943,hq21780,21780,5843,False,gender+age+ethnicity
+22049,1943,hq16914,16914,831,False,gender+age+ethnicity
+22049,1943,hq24253,24253,7277,False,gender+age+ethnicity
+22049,1943,hq18156,18156,3746,False,gender+age+ethnicity
+22153,5650,t_sh,-1,-1,True,shield target (fixed)
+22153,5650,hq13761,13761,1540,False,gender+age+ethnicity
+22153,5650,hq10500,10500,4715,False,gender+age+ethnicity
+22153,5650,hq22272,22272,4808,False,gender+age+ethnicity
+22153,5650,hq12086,12086,9035,False,gender+age+ethnicity
+22153,5650,hq14048,14048,6090,False,gender+age+ethnicity
+22313,60,t_sh,-1,-1,True,shield target (fixed)
+22313,60,hq24760,24760,3933,False,gender+age
+22313,60,hq19160,19160,9502,False,gender+age
+22313,60,hq26304,26304,3138,False,gender+age
+22313,60,hq27830,27830,4820,False,gender+age
+22313,60,hq13017,13017,4134,False,gender+age
+22374,6803,t_sh,-1,-1,True,shield target (fixed)
+22374,6803,hq07459,7459,8109,False,gender+age+ethnicity
+22374,6803,hq23272,23272,4757,False,gender+age+ethnicity
+22374,6803,hq15829,15829,188,False,gender+age+ethnicity
+22374,6803,hq29995,29995,9591,False,gender+age+ethnicity
+22374,6803,hq20908,20908,2381,False,gender+age+ethnicity
+22427,6884,t_sh,-1,-1,True,shield target (fixed)
+22427,6884,hq21364,21364,2528,False,gender+age+ethnicity
+22427,6884,hq24120,24120,4702,False,gender+age+ethnicity
+22427,6884,hq28745,28745,8302,False,gender+age+ethnicity
+22427,6884,hq22371,22371,8998,False,gender+age+ethnicity
+22427,6884,hq01504,1504,7910,False,gender+age+ethnicity
+22447,4450,t_sh,-1,-1,True,shield target (fixed)
+22447,4450,hq24748,24748,2948,False,gender+age+ethnicity
+22447,4450,hq10981,10981,872,False,gender+age+ethnicity
+22447,4450,hq15436,15436,2877,False,gender+age+ethnicity
+22447,4450,hq20719,20719,4394,False,gender+age+ethnicity
+22447,4450,hq05002,5002,322,False,gender+age+ethnicity
+22468,10097,t_sh,-1,-1,True,shield target (fixed)
+22468,10097,hq24439,24439,2870,False,gender+age+ethnicity
+22468,10097,hq27341,27341,5279,False,gender+age+ethnicity
+22468,10097,hq06105,6105,4248,False,gender+age+ethnicity
+22468,10097,hq20967,20967,9775,False,gender+age+ethnicity
+22468,10097,hq14735,14735,621,False,gender+age+ethnicity
+22480,1634,t_sh,-1,-1,True,shield target (fixed)
+22480,1634,hq18787,18787,9224,False,gender+age+ethnicity
+22480,1634,hq17029,17029,4164,False,gender+age+ethnicity
+22480,1634,hq29625,29625,8336,False,gender+age+ethnicity
+22480,1634,hq23080,23080,2737,False,gender+age+ethnicity
+22480,1634,hq07907,7907,1341,False,gender+age+ethnicity
+22553,845,t_sh,-1,-1,True,shield target (fixed)
+22553,845,hq14547,14547,3506,False,gender+age+ethnicity
+22553,845,hq08188,8188,3826,False,gender+age+ethnicity
+22553,845,hq27482,27482,7015,False,gender+age+ethnicity
+22553,845,hq18791,18791,2291,False,gender+age+ethnicity
+22553,845,hq28294,28294,3626,False,gender+age+ethnicity
+22609,5444,t_sh,-1,-1,True,shield target (fixed)
+22609,5444,hq00494,494,5125,False,gender+age+ethnicity
+22609,5444,hq21199,21199,3497,False,gender+age+ethnicity
+22609,5444,hq15059,15059,202,False,gender+age+ethnicity
+22609,5444,hq18419,18419,4594,False,gender+age+ethnicity
+22609,5444,hq02656,2656,3633,False,gender+age+ethnicity
+22736,3849,t_sh,-1,-1,True,shield target (fixed)
+22736,3849,hq19855,19855,2656,False,gender+age+ethnicity
+22736,3849,hq15320,15320,739,False,gender+age+ethnicity
+22736,3849,hq29542,29542,3826,False,gender+age+ethnicity
+22736,3849,hq15712,15712,1165,False,gender+age+ethnicity
+22736,3849,hq10211,10211,8316,False,gender+age+ethnicity
+22745,2247,t_sh,-1,-1,True,shield target (fixed)
+22745,2247,hq00295,295,8472,False,gender+age+ethnicity
+22745,2247,hq26122,26122,8834,False,gender+age+ethnicity
+22745,2247,hq14931,14931,3795,False,gender+age+ethnicity
+22745,2247,hq26340,26340,5036,False,gender+age+ethnicity
+22745,2247,hq02903,2903,4262,False,gender+age+ethnicity
+22786,3158,t_sh,-1,-1,True,shield target (fixed)
+22786,3158,hq04329,4329,2078,False,gender+age+ethnicity
+22786,3158,hq24094,24094,5637,False,gender+age+ethnicity
+22786,3158,hq20967,20967,9775,False,gender+age+ethnicity
+22786,3158,hq29144,29144,5681,False,gender+age+ethnicity
+22786,3158,hq07886,7886,2261,False,gender+age+ethnicity
+22802,1169,t_sh,-1,-1,True,shield target (fixed)
+22802,1169,hq17918,17918,1034,False,gender+age+ethnicity
+22802,1169,hq06604,6604,8494,False,gender+age+ethnicity
+22802,1169,hq15312,15312,9245,False,gender+age+ethnicity
+22802,1169,hq27093,27093,204,False,gender+age+ethnicity
+22802,1169,hq10109,10109,7119,False,gender+age+ethnicity
+22852,9378,t_sh,-1,-1,True,shield target (fixed)
+22852,9378,hq23740,23740,10071,False,gender+age+ethnicity
+22852,9378,hq23056,23056,3274,False,gender+age+ethnicity
+22852,9378,hq28708,28708,745,False,gender+age+ethnicity
+22852,9378,hq24543,24543,399,False,gender+age+ethnicity
+22852,9378,hq13427,13427,7454,False,gender+age+ethnicity
+22883,3801,t_sh,-1,-1,True,shield target (fixed)
+22883,3801,hq16440,16440,3465,False,gender+age+ethnicity
+22883,3801,hq21000,21000,2078,False,gender+age+ethnicity
+22883,3801,hq07613,7613,9735,False,gender+age+ethnicity
+22883,3801,hq07561,7561,5125,False,gender+age+ethnicity
+22883,3801,hq09508,9508,249,False,gender+age+ethnicity
+22899,2450,t_sh,-1,-1,True,shield target (fixed)
+22899,2450,hq09526,9526,6946,False,gender+age+ethnicity
+22899,2450,hq19604,19604,1628,False,gender+age+ethnicity
+22899,2450,hq21314,21314,3532,False,gender+age+ethnicity
+22899,2450,hq00295,295,8472,False,gender+age+ethnicity
+22899,2450,hq16373,16373,6789,False,gender+age+ethnicity
+22904,6729,t_sh,-1,-1,True,shield target (fixed)
+22904,6729,hq11529,11529,7984,False,gender+age+ethnicity
+22904,6729,hq04439,4439,2878,False,gender+age+ethnicity
+22904,6729,hq07613,7613,9735,False,gender+age+ethnicity
+22904,6729,hq15436,15436,2877,False,gender+age+ethnicity
+22904,6729,hq14208,14208,1474,False,gender+age+ethnicity
+22931,7389,t_sh,-1,-1,True,shield target (fixed)
+22931,7389,hq03806,3806,322,False,gender+age+ethnicity
+22931,7389,hq04696,4696,7237,False,gender+age+ethnicity
+22931,7389,hq26969,26969,462,False,gender+age+ethnicity
+22931,7389,hq24944,24944,7532,False,gender+age+ethnicity
+22931,7389,hq28864,28864,1665,False,gender+age+ethnicity
+22942,8224,t_sh,-1,-1,True,shield target (fixed)
+22942,8224,hq26496,26496,799,False,gender+age+ethnicity
+22942,8224,hq29144,29144,5681,False,gender+age+ethnicity
+22942,8224,hq12028,12028,7237,False,gender+age+ethnicity
+22942,8224,hq10877,10877,2687,False,gender+age+ethnicity
+22942,8224,hq08092,8092,4671,False,gender+age+ethnicity
+22978,3079,t_sh,-1,-1,True,shield target (fixed)
+22978,3079,hq10992,10992,439,False,gender+age+ethnicity
+22978,3079,hq29254,29254,6670,False,gender+age+ethnicity
+22978,3079,hq07886,7886,2261,False,gender+age+ethnicity
+22978,3079,hq06916,6916,2837,False,gender+age+ethnicity
+22978,3079,hq28336,28336,8018,False,gender+age+ethnicity
+23056,3274,t_sh,-1,-1,True,shield target (fixed)
+23056,3274,hq13427,13427,7454,False,gender+age+ethnicity
+23056,3274,hq29801,29801,4854,False,gender+age+ethnicity
+23056,3274,hq24543,24543,399,False,gender+age+ethnicity
+23056,3274,hq03659,3659,8079,False,gender+age+ethnicity
+23056,3274,hq22852,22852,9378,False,gender+age+ethnicity
+23080,2737,t_sh,-1,-1,True,shield target (fixed)
+23080,2737,hq10073,10073,6884,False,gender+age+ethnicity
+23080,2737,hq16340,16340,9651,False,gender+age+ethnicity
+23080,2737,hq20486,20486,3526,False,gender+age+ethnicity
+23080,2737,hq29561,29561,3165,False,gender+age+ethnicity
+23080,2737,hq26863,26863,1699,False,gender+age+ethnicity
+23081,7456,t_sh,-1,-1,True,shield target (fixed)
+23081,7456,hq03344,3344,6677,False,gender+age+ethnicity
+23081,7456,hq27506,27506,5773,False,gender+age+ethnicity
+23081,7456,hq10877,10877,2687,False,gender+age+ethnicity
+23081,7456,hq29730,29730,5279,False,gender+age+ethnicity
+23081,7456,hq00349,349,5953,False,gender+age+ethnicity
+23123,46,t_sh,-1,-1,True,shield target (fixed)
+23123,46,hq29894,29894,2078,False,gender+age+ethnicity
+23123,46,hq07763,7763,849,False,gender+age+ethnicity
+23123,46,hq02229,2229,1538,False,gender+age+ethnicity
+23123,46,hq20945,20945,3158,False,gender+age+ethnicity
+23123,46,hq16401,16401,7119,False,gender+age+ethnicity
+23137,5310,t_sh,-1,-1,True,shield target (fixed)
+23137,5310,hq00568,568,1628,False,gender+age+ethnicity
+23137,5310,hq14679,14679,3532,False,gender+age+ethnicity
+23137,5310,hq17044,17044,4262,False,gender+age+ethnicity
+23137,5310,hq13944,13944,2247,False,gender+age+ethnicity
+23137,5310,hq07853,7853,2055,False,gender+age+ethnicity
+23223,3336,t_sh,-1,-1,True,shield target (fixed)
+23223,3336,hq26545,26545,3466,False,gender+age+ethnicity
+23223,3336,hq22978,22978,3079,False,gender+age+ethnicity
+23223,3336,hq09783,9783,7785,False,gender+age+ethnicity
+23223,3336,hq00489,489,7026,False,gender+age+ethnicity
+23223,3336,hq09217,9217,8833,False,gender+age+ethnicity
+23333,5357,t_sh,-1,-1,True,shield target (fixed)
+23333,5357,hq18330,18330,7142,False,gender+age+ethnicity
+23333,5357,hq07876,7876,1169,False,gender+age+ethnicity
+23333,5357,hq09217,9217,8833,False,gender+age+ethnicity
+23333,5357,hq23034,23034,6844,False,gender+age+ethnicity
+23333,5357,hq28790,28790,4600,False,gender+age+ethnicity
+23373,4121,t_sh,-1,-1,True,shield target (fixed)
+23373,4121,hq07315,7315,4974,False,gender+age+ethnicity
+23373,4121,hq15712,15712,1165,False,gender+age+ethnicity
+23373,4121,hq16288,16288,8118,False,gender+age+ethnicity
+23373,4121,hq19855,19855,2656,False,gender+age+ethnicity
+23373,4121,hq29542,29542,3826,False,gender+age+ethnicity
+23390,830,t_sh,-1,-1,True,shield target (fixed)
+23390,830,hq20532,20532,2843,False,gender+age
+23390,830,hq20206,20206,6647,False,gender+age
+23390,830,hq20867,20867,9191,False,gender+age
+23390,830,hq07257,7257,2261,False,gender+age
+23390,830,hq20967,20967,9775,False,gender+age
+23394,5176,t_sh,-1,-1,True,shield target (fixed)
+23394,5176,hq20989,20989,8989,False,gender+age+ethnicity
+23394,5176,hq00349,349,5953,False,gender+age+ethnicity
+23394,5176,hq23303,23303,992,False,gender+age+ethnicity
+23394,5176,hq23766,23766,4601,False,gender+age+ethnicity
+23394,5176,hq23081,23081,7456,False,gender+age+ethnicity
+23412,1951,t_sh,-1,-1,True,shield target (fixed)
+23412,1951,hq07254,7254,2154,False,gender+age+ethnicity
+23412,1951,hq26696,26696,8368,False,gender+age+ethnicity
+23412,1951,hq19769,19769,2473,False,gender+age+ethnicity
+23412,1951,hq09217,9217,8833,False,gender+age+ethnicity
+23412,1951,hq17181,17181,1308,False,gender+age+ethnicity
+23475,9688,t_sh,-1,-1,True,shield target (fixed)
+23475,9688,hq22459,22459,1224,False,gender+age+ethnicity
+23475,9688,hq24827,24827,4846,False,gender+age+ethnicity
+23475,9688,hq27767,27767,3066,False,gender+age+ethnicity
+23475,9688,hq06677,6677,8345,False,gender+age+ethnicity
+23475,9688,hq27223,27223,9529,False,gender+age+ethnicity
+23484,7862,t_sh,-1,-1,True,shield target (fixed)
+23484,7862,hq27813,27813,5843,False,gender+age+ethnicity
+23484,7862,hq28221,28221,8115,False,gender+age+ethnicity
+23484,7862,hq16983,16983,2393,False,gender+age+ethnicity
+23484,7862,hq20709,20709,2301,False,gender+age+ethnicity
+23484,7862,hq12328,12328,7952,False,gender+age+ethnicity
+23605,9013,t_sh,-1,-1,True,shield target (fixed)
+23605,9013,hq29910,29910,5444,False,gender+age+ethnicity
+23605,9013,hq10307,10307,3350,False,gender+age+ethnicity
+23605,9013,hq28378,28378,1629,False,gender+age+ethnicity
+23605,9013,hq29363,29363,4248,False,gender+age+ethnicity
+23605,9013,hq14355,14355,4455,False,gender+age+ethnicity
+23639,8673,t_sh,-1,-1,True,shield target (fixed)
+23639,8673,hq07940,7940,5073,False,gender+age
+23639,8673,hq26625,26625,5461,False,gender+age
+23639,8673,hq08728,8728,57,False,gender+age
+23639,8673,hq27820,27820,8560,False,gender+age
+23639,8673,hq17529,17529,4143,False,gender+age
+23709,4759,t_sh,-1,-1,True,shield target (fixed)
+23709,4759,hq17122,17122,7952,False,gender+age+ethnicity
+23709,4759,hq29201,29201,8611,False,gender+age+ethnicity
+23709,4759,hq02567,2567,5507,False,gender+age+ethnicity
+23709,4759,hq13971,13971,6824,False,gender+age+ethnicity
+23709,4759,hq22431,22431,8333,False,gender+age+ethnicity
+23750,477,t_sh,-1,-1,True,shield target (fixed)
+23750,477,hq15059,15059,202,False,gender+age+ethnicity
+23750,477,hq26219,26219,4675,False,gender+age+ethnicity
+23750,477,hq02656,2656,3633,False,gender+age+ethnicity
+23750,477,hq04055,4055,1749,False,gender+age+ethnicity
+23750,477,hq20967,20967,9775,False,gender+age+ethnicity
+23772,8414,t_sh,-1,-1,True,shield target (fixed)
+23772,8414,hq22106,22106,10024,False,gender+age+ethnicity
+23772,8414,hq21630,21630,8333,False,gender+age+ethnicity
+23772,8414,hq19263,19263,3247,False,gender+age+ethnicity
+23772,8414,hq28163,28163,8302,False,gender+age+ethnicity
+23772,8414,hq20289,20289,5566,False,gender+age+ethnicity
+23855,6434,t_sh,-1,-1,True,shield target (fixed)
+23855,6434,hq10730,10730,9488,False,gender+age+ethnicity
+23855,6434,hq16914,16914,831,False,gender+age+ethnicity
+23855,6434,hq24505,24505,1797,False,gender+age+ethnicity
+23855,6434,hq28506,28506,6007,False,gender+age+ethnicity
+23855,6434,hq13346,13346,4702,False,gender+age+ethnicity
+23875,8266,t_sh,-1,-1,True,shield target (fixed)
+23875,8266,hq25093,25093,2855,False,gender+age+ethnicity
+23875,8266,hq17674,17674,6119,False,gender+age+ethnicity
+23875,8266,hq06731,6731,8106,False,gender+age+ethnicity
+23875,8266,hq18916,18916,3921,False,gender+age+ethnicity
+23875,8266,hq27373,27373,10055,False,gender+age+ethnicity
+23883,8109,t_sh,-1,-1,True,shield target (fixed)
+23883,8109,hq27223,27223,9529,False,gender+age+ethnicity
+23883,8109,hq01036,1036,4103,False,gender+age+ethnicity
+23883,8109,hq26885,26885,3503,False,gender+age+ethnicity
+23883,8109,hq08435,8435,7221,False,gender+age+ethnicity
+23883,8109,hq13528,13528,9044,False,gender+age+ethnicity
+23886,5125,t_sh,-1,-1,True,shield target (fixed)
+23886,5125,hq25454,25454,1542,False,gender+age+ethnicity
+23886,5125,hq10307,10307,3350,False,gender+age+ethnicity
+23886,5125,hq23399,23399,9245,False,gender+age+ethnicity
+23886,5125,hq07760,7760,1034,False,gender+age+ethnicity
+23886,5125,hq26496,26496,799,False,gender+age+ethnicity
+23902,2381,t_sh,-1,-1,True,shield target (fixed)
+23902,2381,hq23475,23475,9688,False,gender+age+ethnicity
+23902,2381,hq24827,24827,4846,False,gender+age+ethnicity
+23902,2381,hq00720,720,6774,False,gender+age+ethnicity
+23902,2381,hq10500,10500,4715,False,gender+age+ethnicity
+23902,2381,hq29962,29962,8178,False,gender+age+ethnicity
+23912,4732,t_sh,-1,-1,True,shield target (fixed)
+23912,4732,hq19671,19671,2815,False,gender+age+ethnicity
+23912,4732,hq27477,27477,4626,False,gender+age+ethnicity
+23912,4732,hq29890,29890,4820,False,gender+age+ethnicity
+23912,4732,hq28661,28661,4134,False,gender+age+ethnicity
+23912,4732,hq11460,11460,7421,False,gender+age+ethnicity
+23970,1735,t_sh,-1,-1,True,shield target (fixed)
+23970,1735,hq12517,12517,180,False,gender+age+ethnicity
+23970,1735,hq24851,24851,6766,False,gender+age+ethnicity
+23970,1735,hq11269,11269,4808,False,gender+age+ethnicity
+23970,1735,hq06677,6677,8345,False,gender+age+ethnicity
+23970,1735,hq21546,21546,9574,False,gender+age+ethnicity
+23984,9849,t_sh,-1,-1,True,shield target (fixed)
+23984,9849,hq19264,19264,2291,False,gender+age+ethnicity
+23984,9849,hq23373,23373,4121,False,gender+age+ethnicity
+23984,9849,hq27482,27482,7015,False,gender+age+ethnicity
+23984,9849,hq07774,7774,2755,False,gender+age+ethnicity
+23984,9849,hq15712,15712,1165,False,gender+age+ethnicity
+24183,9255,t_sh,-1,-1,True,shield target (fixed)
+24183,9255,hq24748,24748,2948,False,gender+age+ethnicity
+24183,9255,hq21928,21928,733,False,gender+age+ethnicity
+24183,9255,hq14167,14167,5356,False,gender+age+ethnicity
+24183,9255,hq18954,18954,5866,False,gender+age+ethnicity
+24183,9255,hq27506,27506,5773,False,gender+age+ethnicity
+24189,2583,t_sh,-1,-1,True,shield target (fixed)
+24189,2583,hq00096,96,6730,False,gender+age+ethnicity
+24189,2583,hq05778,5778,21,False,gender+age+ethnicity
+24189,2583,hq12560,12560,7221,False,gender+age+ethnicity
+24189,2583,hq22433,22433,7939,False,gender+age+ethnicity
+24189,2583,hq20469,20469,9529,False,gender+age+ethnicity
+24210,21,t_sh,-1,-1,True,shield target (fixed)
+24210,21,hq29962,29962,8178,False,gender+age+ethnicity
+24210,21,hq08729,8729,8126,False,gender+age+ethnicity
+24210,21,hq05006,5006,3043,False,gender+age+ethnicity
+24210,21,hq01036,1036,4103,False,gender+age+ethnicity
+24210,21,hq23911,23911,6803,False,gender+age+ethnicity
+24216,739,t_sh,-1,-1,True,shield target (fixed)
+24216,739,hq23373,23373,4121,False,gender+age+ethnicity
+24216,739,hq22553,22553,845,False,gender+age+ethnicity
+24216,739,hq07315,7315,4974,False,gender+age+ethnicity
+24216,739,hq10211,10211,8316,False,gender+age+ethnicity
+24216,739,hq16288,16288,8118,False,gender+age+ethnicity
+24220,3361,t_sh,-1,-1,True,shield target (fixed)
+24220,3361,hq21178,21178,2583,False,gender+age+ethnicity
+24220,3361,hq27477,27477,4626,False,gender+age+ethnicity
+24220,3361,hq07675,7675,1857,False,gender+age+ethnicity
+24220,3361,hq14576,14576,6090,False,gender+age+ethnicity
+24220,3361,hq02542,2542,5650,False,gender+age+ethnicity
+24250,9419,t_sh,-1,-1,True,shield target (fixed)
+24250,9419,hq29111,29111,7924,False,gender+age+ethnicity
+24250,9419,hq26697,26697,6764,False,gender+age+ethnicity
+24250,9419,hq20481,20481,2072,False,gender+age+ethnicity
+24250,9419,hq14766,14766,7508,False,gender+age+ethnicity
+24250,9419,hq21054,21054,8343,False,gender+age+ethnicity
+24322,1615,t_sh,-1,-1,True,shield target (fixed)
+24322,1615,hq20711,20711,697,False,gender+age+ethnicity
+24322,1615,hq11680,11680,6789,False,gender+age+ethnicity
+24322,1615,hq09133,9133,3795,False,gender+age+ethnicity
+24322,1615,hq07092,7092,4973,False,gender+age+ethnicity
+24322,1615,hq12354,12354,3802,False,gender+age+ethnicity
+24413,7780,t_sh,-1,-1,True,shield target (fixed)
+24413,7780,hq20711,20711,697,False,gender+age+ethnicity
+24413,7780,hq24322,24322,1615,False,gender+age+ethnicity
+24413,7780,hq28200,28200,5310,False,gender+age+ethnicity
+24413,7780,hq06845,6845,3802,False,gender+age+ethnicity
+24413,7780,hq16373,16373,6789,False,gender+age+ethnicity
+24439,2870,t_sh,-1,-1,True,shield target (fixed)
+24439,2870,hq15767,15767,25,False,gender+age+ethnicity
+24439,2870,hq15191,15191,8428,False,gender+age+ethnicity
+24439,2870,hq02529,2529,6846,False,gender+age+ethnicity
+24439,2870,hq10649,10649,462,False,gender+age+ethnicity
+24439,2870,hq07501,7501,8989,False,gender+age+ethnicity
+24467,4983,t_sh,-1,-1,True,shield target (fixed)
+24467,4983,hq03947,3947,2456,False,gender+age+ethnicity
+24467,4983,hq05163,5163,7312,False,gender+age+ethnicity
+24467,4983,hq24008,24008,2491,False,gender+age+ethnicity
+24467,4983,hq04349,4349,1629,False,gender+age+ethnicity
+24467,4983,hq20776,20776,2154,False,gender+age+ethnicity
+24543,399,t_sh,-1,-1,True,shield target (fixed)
+24543,399,hq05576,5576,10071,False,gender+age+ethnicity
+24543,399,hq18224,18224,4854,False,gender+age+ethnicity
+24543,399,hq29096,29096,745,False,gender+age+ethnicity
+24543,399,hq12835,12835,9412,False,gender+age+ethnicity
+24543,399,hq22852,22852,9378,False,gender+age+ethnicity
+24549,4119,t_sh,-1,-1,True,shield target (fixed)
+24549,4119,hq06779,6779,4973,False,gender+age+ethnicity
+24549,4119,hq12354,12354,3802,False,gender+age+ethnicity
+24549,4119,hq22899,22899,2450,False,gender+age+ethnicity
+24549,4119,hq03465,3465,730,False,gender+age+ethnicity
+24549,4119,hq11363,11363,7758,False,gender+age+ethnicity
+24575,8078,t_sh,-1,-1,True,shield target (fixed)
+24575,8078,hq24431,24431,23,False,gender+age+ethnicity
+24575,8078,hq27571,27571,2403,False,gender+age+ethnicity
+24575,8078,hq11406,11406,7993,False,gender+age+ethnicity
+24575,8078,hq29737,29737,7543,False,gender+age+ethnicity
+24575,8078,hq17529,17529,4143,False,gender+age+ethnicity
+24666,7586,t_sh,-1,-1,True,shield target (fixed)
+24666,7586,hq23272,23272,4757,False,gender+age+ethnicity
+24666,7586,hq22433,22433,7939,False,gender+age+ethnicity
+24666,7586,hq15674,15674,180,False,gender+age+ethnicity
+24666,7586,hq29991,29991,4046,False,gender+age+ethnicity
+24666,7586,hq13761,13761,1540,False,gender+age+ethnicity
+24670,4596,t_sh,-1,-1,True,shield target (fixed)
+24670,4596,hq22289,22289,7847,False,gender+age+ethnicity
+24670,4596,hq28862,28862,7987,False,gender+age+ethnicity
+24670,4596,hq02123,2123,7611,False,gender+age+ethnicity
+24670,4596,hq28394,28394,5302,False,gender+age+ethnicity
+24670,4596,hq12499,12499,6998,False,gender+age+ethnicity
+24748,2948,t_sh,-1,-1,True,shield target (fixed)
+24748,2948,hq16726,16726,1351,False,gender+age+ethnicity
+24748,2948,hq05884,5884,9764,False,gender+age+ethnicity
+24748,2948,hq26696,26696,8368,False,gender+age+ethnicity
+24748,2948,hq06604,6604,8494,False,gender+age+ethnicity
+24748,2948,hq20553,20553,5774,False,gender+age+ethnicity
+24760,3933,t_sh,-1,-1,True,shield target (fixed)
+24760,3933,hq23911,23911,6803,False,gender+age+ethnicity
+24760,3933,hq27714,27714,4727,False,gender+age+ethnicity
+24760,3933,hq27391,27391,21,False,gender+age+ethnicity
+24760,3933,hq23912,23912,4732,False,gender+age+ethnicity
+24760,3933,hq13662,13662,7421,False,gender+age+ethnicity
+24827,4846,t_sh,-1,-1,True,shield target (fixed)
+24827,4846,hq01036,1036,4103,False,gender+age+ethnicity
+24827,4846,hq13528,13528,9044,False,gender+age+ethnicity
+24827,4846,hq22467,22467,4727,False,gender+age+ethnicity
+24827,4846,hq29890,29890,4820,False,gender+age+ethnicity
+24827,4846,hq07459,7459,8109,False,gender+age+ethnicity
+24851,6766,t_sh,-1,-1,True,shield target (fixed)
+24851,6766,hq05778,5778,21,False,gender+age+ethnicity
+24851,6766,hq26885,26885,3503,False,gender+age+ethnicity
+24851,6766,hq28824,28824,9564,False,gender+age+ethnicity
+24851,6766,hq22185,22185,4715,False,gender+age+ethnicity
+24851,6766,hq13850,13850,3361,False,gender+age+ethnicity
+24944,7532,t_sh,-1,-1,True,shield target (fixed)
+24944,7532,hq21966,21966,9924,False,gender+age+ethnicity
+24944,7532,hq04963,4963,322,False,gender+age+ethnicity
+24944,7532,hq18219,18219,7456,False,gender+age+ethnicity
+24944,7532,hq24052,24052,7237,False,gender+age+ethnicity
+24944,7532,hq22400,22400,986,False,gender+age+ethnicity
+24995,2713,t_sh,-1,-1,True,shield target (fixed)
+24995,2713,hq14071,14071,3039,False,gender+age+ethnicity
+24995,2713,hq12149,12149,6561,False,gender+age+ethnicity
+24995,2713,hq13346,13346,4702,False,gender+age+ethnicity
+24995,2713,hq16966,16966,5073,False,gender+age+ethnicity
+24995,2713,hq22427,22427,6884,False,gender+age+ethnicity
+25006,1786,t_sh,-1,-1,True,shield target (fixed)
+25006,1786,hq13164,13164,849,False,gender+age+ethnicity
+25006,1786,hq18955,18955,5774,False,gender+age+ethnicity
+25006,1786,hq14069,14069,10160,False,gender+age+ethnicity
+25006,1786,hq17918,17918,1034,False,gender+age+ethnicity
+25006,1786,hq20719,20719,4394,False,gender+age+ethnicity
+25072,6572,t_sh,-1,-1,True,shield target (fixed)
+25072,6572,hq00422,422,2072,False,gender+age+ethnicity
+25072,6572,hq28322,28322,8333,False,gender+age+ethnicity
+25072,6572,hq07858,7858,1341,False,gender+age+ethnicity
+25072,6572,hq23772,23772,8414,False,gender+age+ethnicity
+25072,6572,hq05523,5523,1430,False,gender+age+ethnicity
+25093,2855,t_sh,-1,-1,True,shield target (fixed)
+25093,2855,hq25844,25844,8987,False,gender+age+ethnicity
+25093,2855,hq18916,18916,3921,False,gender+age+ethnicity
+25093,2855,hq23875,23875,8266,False,gender+age+ethnicity
+25093,2855,hq12866,12866,8106,False,gender+age+ethnicity
+25093,2855,hq21923,21923,10082,False,gender+age+ethnicity
+25170,5637,t_sh,-1,-1,True,shield target (fixed)
+25170,5637,hq22883,22883,3801,False,gender+age+ethnicity
+25170,5637,hq14121,14121,10160,False,gender+age+ethnicity
+25170,5637,hq27219,27219,6670,False,gender+age+ethnicity
+25170,5637,hq01914,1914,5132,False,gender+age+ethnicity
+25170,5637,hq00265,265,6677,False,gender+age+ethnicity
+25205,7787,t_sh,-1,-1,True,shield target (fixed)
+25205,7787,hq03120,3120,5394,False,gender+age
+25205,7787,hq20289,20289,5566,False,gender+age
+25205,7787,hq00604,604,1220,False,gender+age
+25205,7787,hq19280,19280,5748,False,gender+age
+25205,7787,hq29493,29493,1889,False,gender+age
+25263,3218,t_sh,-1,-1,True,shield target (fixed)
+25263,3218,hq22960,22960,986,False,gender+age+ethnicity
+25263,3218,hq16560,16560,9631,False,gender+age+ethnicity
+25263,3218,hq02371,2371,2489,False,gender+age+ethnicity
+25263,3218,hq28035,28035,3801,False,gender+age+ethnicity
+25263,3218,hq29343,29343,6949,False,gender+age+ethnicity
+25454,1542,t_sh,-1,-1,True,shield target (fixed)
+25454,1542,hq00489,489,7026,False,gender+age+ethnicity
+25454,1542,hq00316,316,6845,False,gender+age+ethnicity
+25454,1542,hq09511,9511,1660,False,gender+age+ethnicity
+25454,1542,hq00830,830,5637,False,gender+age+ethnicity
+25454,1542,hq20206,20206,6647,False,gender+age+ethnicity
+25463,2073,t_sh,-1,-1,True,shield target (fixed)
+25463,2073,hq19160,19160,9502,False,gender+age+ethnicity
+25463,2073,hq02878,2878,4745,False,gender+age+ethnicity
+25463,2073,hq11460,11460,7421,False,gender+age+ethnicity
+25463,2073,hq07675,7675,1857,False,gender+age+ethnicity
+25463,2073,hq23883,23883,8109,False,gender+age+ethnicity
+25502,3100,t_sh,-1,-1,True,shield target (fixed)
+25502,3100,hq08570,8570,5321,False,gender+age+ethnicity
+25502,3100,hq23750,23750,477,False,gender+age+ethnicity
+25502,3100,hq27862,27862,5866,False,gender+age+ethnicity
+25502,3100,hq22666,22666,6509,False,gender+age+ethnicity
+25502,3100,hq24748,24748,2948,False,gender+age+ethnicity
+25542,9608,t_sh,-1,-1,True,shield target (fixed)
+25542,9608,hq23984,23984,9849,False,gender+age+ethnicity
+25542,9608,hq15712,15712,1165,False,gender+age+ethnicity
+25542,9608,hq06085,6085,2755,False,gender+age+ethnicity
+25542,9608,hq14216,14216,7394,False,gender+age+ethnicity
+25542,9608,hq18791,18791,2291,False,gender+age+ethnicity
+25544,9096,t_sh,-1,-1,True,shield target (fixed)
+25544,9096,hq27172,27172,4212,False,gender+age+ethnicity
+25544,9096,hq27110,27110,1224,False,gender+age+ethnicity
+25544,9096,hq09359,9359,7096,False,gender+age+ethnicity
+25544,9096,hq24666,24666,7586,False,gender+age+ethnicity
+25544,9096,hq07459,7459,8109,False,gender+age+ethnicity
+25583,9351,t_sh,-1,-1,True,shield target (fixed)
+25583,9351,hq08416,8416,3211,False,gender+age+ethnicity
+25583,9351,hq20316,20316,9584,False,gender+age+ethnicity
+25583,9351,hq23373,23373,4121,False,gender+age+ethnicity
+25583,9351,hq19855,19855,2656,False,gender+age+ethnicity
+25583,9351,hq23984,23984,9849,False,gender+age+ethnicity
+25624,2606,t_sh,-1,-1,True,shield target (fixed)
+25624,2606,hq18996,18996,1068,False,gender+age+ethnicity
+25624,2606,hq17122,17122,7952,False,gender+age+ethnicity
+25624,2606,hq24995,24995,2713,False,gender+age+ethnicity
+25624,2606,hq20847,20847,2622,False,gender+age+ethnicity
+25624,2606,hq00696,696,1341,False,gender+age+ethnicity
+25673,5302,t_sh,-1,-1,True,shield target (fixed)
+25673,5302,hq07857,7857,485,False,gender+age+ethnicity
+25673,5302,hq20538,20538,5702,False,gender+age+ethnicity
+25673,5302,hq22289,22289,7847,False,gender+age+ethnicity
+25673,5302,hq18009,18009,6674,False,gender+age+ethnicity
+25673,5302,hq29754,29754,4596,False,gender+age+ethnicity
+25789,5073,t_sh,-1,-1,True,shield target (fixed)
+25789,5073,hq28836,28836,10119,False,gender+age+ethnicity
+25789,5073,hq15576,15576,8560,False,gender+age+ethnicity
+25789,5073,hq29968,29968,1430,False,gender+age+ethnicity
+25789,5073,hq02131,2131,8150,False,gender+age+ethnicity
+25789,5073,hq08728,8728,57,False,gender+age+ethnicity
+25857,3466,t_sh,-1,-1,True,shield target (fixed)
+25857,3466,hq17824,17824,1585,False,gender+age+ethnicity
+25857,3466,hq02521,2521,1529,False,gender+age+ethnicity
+25857,3466,hq24467,24467,4983,False,gender+age+ethnicity
+25857,3466,hq24907,24907,5444,False,gender+age+ethnicity
+25857,3466,hq18477,18477,2877,False,gender+age+ethnicity
+26122,8834,t_sh,-1,-1,True,shield target (fixed)
+26122,8834,hq15454,15454,6367,False,gender+age+ethnicity
+26122,8834,hq28473,28473,4973,False,gender+age+ethnicity
+26122,8834,hq20711,20711,697,False,gender+age+ethnicity
+26122,8834,hq02737,2737,3802,False,gender+age+ethnicity
+26122,8834,hq02091,2091,2450,False,gender+age+ethnicity
+26132,1383,t_sh,-1,-1,True,shield target (fixed)
+26132,1383,hq18961,18961,8150,False,gender+age+ethnicity
+26132,1383,hq08227,8227,1318,False,gender+age+ethnicity
+26132,1383,hq18787,18787,9224,False,gender+age+ethnicity
+26132,1383,hq23772,23772,8414,False,gender+age+ethnicity
+26132,1383,hq05976,5976,4397,False,gender+age+ethnicity
+26177,5362,t_sh,-1,-1,True,shield target (fixed)
+26177,5362,hq20206,20206,6647,False,gender+age+ethnicity
+26177,5362,hq14355,14355,4455,False,gender+age+ethnicity
+26177,5362,hq04845,4845,5272,False,gender+age+ethnicity
+26177,5362,hq26820,26820,9764,False,gender+age+ethnicity
+26177,5362,hq11776,11776,5176,False,gender+age+ethnicity
+26219,4675,t_sh,-1,-1,True,shield target (fixed)
+26219,4675,hq13099,13099,5630,False,gender+age+ethnicity
+26219,4675,hq24894,24894,986,False,gender+age+ethnicity
+26219,4675,hq07374,7374,787,False,gender+age+ethnicity
+26219,4675,hq13706,13706,1169,False,gender+age+ethnicity
+26219,4675,hq20814,20814,4937,False,gender+age+ethnicity
+26304,3138,t_sh,-1,-1,True,shield target (fixed)
+26304,3138,hq10091,10091,3043,False,gender+age
+26304,3138,hq13850,13850,3361,False,gender+age
+26304,3138,hq19039,19039,2073,False,gender+age
+26304,3138,hq15102,15102,7454,False,gender+age
+26304,3138,hq22153,22153,5650,False,gender+age
+26340,5036,t_sh,-1,-1,True,shield target (fixed)
+26340,5036,hq01861,1861,3802,False,gender+age+ethnicity
+26340,5036,hq08956,8956,6523,False,gender+age+ethnicity
+26340,5036,hq19335,19335,6134,False,gender+age+ethnicity
+26340,5036,hq16297,16297,6789,False,gender+age+ethnicity
+26340,5036,hq26349,26349,8762,False,gender+age+ethnicity
+26349,8762,t_sh,-1,-1,True,shield target (fixed)
+26349,8762,hq14679,14679,3532,False,gender+age+ethnicity
+26349,8762,hq22599,22599,4262,False,gender+age+ethnicity
+26349,8762,hq15762,15762,7780,False,gender+age+ethnicity
+26349,8762,hq16373,16373,6789,False,gender+age+ethnicity
+26349,8762,hq26122,26122,8834,False,gender+age+ethnicity
+26449,1069,t_sh,-1,-1,True,shield target (fixed)
+26449,1069,hq20289,20289,5566,False,gender+age+ethnicity
+26449,1069,hq17017,17017,3285,False,gender+age+ethnicity
+26449,1069,hq16983,16983,2393,False,gender+age+ethnicity
+26449,1069,hq03120,3120,5394,False,gender+age+ethnicity
+26449,1069,hq27273,27273,9411,False,gender+age+ethnicity
+26462,1629,t_sh,-1,-1,True,shield target (fixed)
+26462,1629,hq06806,6806,4562,False,gender+age+ethnicity
+26462,1629,hq02569,2569,439,False,gender+age+ethnicity
+26462,1629,hq09944,9944,172,False,gender+age+ethnicity
+26462,1629,hq21928,21928,733,False,gender+age+ethnicity
+26462,1629,hq14856,14856,2140,False,gender+age+ethnicity
+26618,9129,t_sh,-1,-1,True,shield target (fixed)
+26618,9129,hq09995,9995,6845,False,gender+age+ethnicity
+26618,9129,hq04215,4215,8494,False,gender+age+ethnicity
+26618,9129,hq22609,22609,5444,False,gender+age+ethnicity
+26618,9129,hq10444,10444,4549,False,gender+age+ethnicity
+26618,9129,hq16290,16290,5482,False,gender+age+ethnicity
+26625,5461,t_sh,-1,-1,True,shield target (fixed)
+26625,5461,hq27820,27820,8560,False,gender+age+ethnicity
+26625,5461,hq23484,23484,7862,False,gender+age+ethnicity
+26625,5461,hq18998,18998,8611,False,gender+age+ethnicity
+26625,5461,hq15347,15347,8998,False,gender+age+ethnicity
+26625,5461,hq24995,24995,2713,False,gender+age+ethnicity
+26647,4750,t_sh,-1,-1,True,shield target (fixed)
+26647,4750,hq27926,27926,3247,False,gender+age
+26647,4750,hq17529,17529,4143,False,gender+age
+26647,4750,hq14175,14175,8078,False,gender+age
+26647,4750,hq18961,18961,8150,False,gender+age
+26647,4750,hq19855,19855,2656,False,gender+age
+26782,7590,t_sh,-1,-1,True,shield target (fixed)
+26782,7590,hq06235,6235,2072,False,gender+age
+26782,7590,hq16288,16288,8118,False,gender+age
+26782,7590,hq25205,25205,7787,False,gender+age
+26782,7590,hq20197,20197,8281,False,gender+age
+26782,7590,hq28836,28836,10119,False,gender+age
+26823,6410,t_sh,-1,-1,True,shield target (fixed)
+26823,6410,hq10073,10073,6884,False,gender+age+ethnicity
+26823,6410,hq10730,10730,9488,False,gender+age+ethnicity
+26823,6410,hq02217,2217,6089,False,gender+age+ethnicity
+26823,6410,hq14909,14909,3396,False,gender+age+ethnicity
+26823,6410,hq29523,29523,10119,False,gender+age+ethnicity
+26854,4990,t_sh,-1,-1,True,shield target (fixed)
+26854,4990,hq11302,11302,2123,False,gender+age+ethnicity
+26854,4990,hq08890,8890,6846,False,gender+age+ethnicity
+26854,4990,hq17665,17665,2870,False,gender+age+ethnicity
+26854,4990,hq12167,12167,9728,False,gender+age+ethnicity
+26854,4990,hq18355,18355,8508,False,gender+age+ethnicity
+26863,1699,t_sh,-1,-1,True,shield target (fixed)
+26863,1699,hq24250,24250,9419,False,gender+age+ethnicity
+26863,1699,hq21471,21471,9820,False,gender+age+ethnicity
+26863,1699,hq24970,24970,8340,False,gender+age+ethnicity
+26863,1699,hq15576,15576,8560,False,gender+age+ethnicity
+26863,1699,hq19263,19263,3247,False,gender+age+ethnicity
+26885,3503,t_sh,-1,-1,True,shield target (fixed)
+26885,3503,hq08309,8309,4514,False,gender+age+ethnicity
+26885,3503,hq12461,12461,180,False,gender+age+ethnicity
+26885,3503,hq29890,29890,4820,False,gender+age+ethnicity
+26885,3503,hq28195,28195,4727,False,gender+age+ethnicity
+26885,3503,hq10091,10091,3043,False,gender+age+ethnicity
+26949,5866,t_sh,-1,-1,True,shield target (fixed)
+26949,5866,hq10877,10877,2687,False,gender+age+ethnicity
+26949,5866,hq29363,29363,4248,False,gender+age+ethnicity
+26949,5866,hq27940,27940,9843,False,gender+age+ethnicity
+26949,5866,hq28073,28073,8368,False,gender+age+ethnicity
+26949,5866,hq24535,24535,1599,False,gender+age+ethnicity
+27106,8340,t_sh,-1,-1,True,shield target (fixed)
+27106,8340,hq20486,20486,3526,False,gender+age+ethnicity
+27106,8340,hq03457,3457,842,False,gender+age+ethnicity
+27106,8340,hq02567,2567,5507,False,gender+age+ethnicity
+27106,8340,hq20197,20197,8281,False,gender+age+ethnicity
+27106,8340,hq29625,29625,8336,False,gender+age+ethnicity
+27110,1224,t_sh,-1,-1,True,shield target (fixed)
+27110,1224,hq19062,19062,8229,False,gender+age+ethnicity
+27110,1224,hq11460,11460,7421,False,gender+age+ethnicity
+27110,1224,hq24760,24760,3933,False,gender+age+ethnicity
+27110,1224,hq12086,12086,9035,False,gender+age+ethnicity
+27110,1224,hq24666,24666,7586,False,gender+age+ethnicity
+27141,2133,t_sh,-1,-1,True,shield target (fixed)
+27141,2133,hq15221,15221,448,False,gender+age+ethnicity
+27141,2133,hq23885,23885,382,False,gender+age+ethnicity
+27141,2133,hq09508,9508,249,False,gender+age+ethnicity
+27141,2133,hq10181,10181,9924,False,gender+age+ethnicity
+27141,2133,hq17824,17824,1585,False,gender+age+ethnicity
+27172,4212,t_sh,-1,-1,True,shield target (fixed)
+27172,4212,hq09359,9359,7096,False,gender+age+ethnicity
+27172,4212,hq28824,28824,9564,False,gender+age+ethnicity
+27172,4212,hq14658,14658,4745,False,gender+age+ethnicity
+27172,4212,hq19062,19062,8229,False,gender+age+ethnicity
+27172,4212,hq19160,19160,9502,False,gender+age+ethnicity
+27204,10082,t_sh,-1,-1,True,shield target (fixed)
+27204,10082,hq19281,19281,10055,False,gender+age+ethnicity
+27204,10082,hq18916,18916,3921,False,gender+age+ethnicity
+27204,10082,hq25093,25093,2855,False,gender+age+ethnicity
+27204,10082,hq05170,5170,8987,False,gender+age+ethnicity
+27204,10082,hq12937,12937,8106,False,gender+age+ethnicity
+27219,6670,t_sh,-1,-1,True,shield target (fixed)
+27219,6670,hq00425,425,9728,False,gender+age+ethnicity
+27219,6670,hq27147,27147,1660,False,gender+age+ethnicity
+27219,6670,hq14562,14562,1629,False,gender+age+ethnicity
+27219,6670,hq02011,2011,3350,False,gender+age+ethnicity
+27219,6670,hq03895,3895,4248,False,gender+age+ethnicity
+27220,7277,t_sh,-1,-1,True,shield target (fixed)
+27220,7277,hq10036,10036,8124,False,gender+age+ethnicity
+27220,7277,hq28535,28535,9453,False,gender+age+ethnicity
+27220,7277,hq21471,21471,9820,False,gender+age+ethnicity
+27220,7277,hq11383,11383,898,False,gender+age+ethnicity
+27220,7277,hq21993,21993,8307,False,gender+age+ethnicity
+27273,9411,t_sh,-1,-1,True,shield target (fixed)
+27273,9411,hq00696,696,1341,False,gender+age+ethnicity
+27273,9411,hq10926,10926,1634,False,gender+age+ethnicity
+27273,9411,hq18799,18799,5460,False,gender+age+ethnicity
+27273,9411,hq21993,21993,8307,False,gender+age+ethnicity
+27273,9411,hq17729,17729,2061,False,gender+age+ethnicity
+27326,7257,t_sh,-1,-1,True,shield target (fixed)
+27326,7257,hq21881,21881,6764,False,gender+age+ethnicity
+27326,7257,hq11159,11159,4702,False,gender+age+ethnicity
+27326,7257,hq21364,21364,2528,False,gender+age+ethnicity
+27326,7257,hq23772,23772,8414,False,gender+age+ethnicity
+27326,7257,hq27220,27220,7277,False,gender+age+ethnicity
+27341,5279,t_sh,-1,-1,True,shield target (fixed)
+27341,5279,hq05823,5823,5455,False,gender+age+ethnicity
+27341,5279,hq00847,847,2443,False,gender+age+ethnicity
+27341,5279,hq06843,6843,439,False,gender+age+ethnicity
+27341,5279,hq11316,11316,9432,False,gender+age+ethnicity
+27341,5279,hq19205,19205,2243,False,gender+age+ethnicity
+27359,2739,t_sh,-1,-1,True,shield target (fixed)
+27359,2739,hq12110,12110,8115,False,gender+age+ethnicity
+27359,2739,hq16237,16237,831,False,gender+age+ethnicity
+27359,2739,hq28106,28106,8748,False,gender+age+ethnicity
+27359,2739,hq11653,11653,3247,False,gender+age+ethnicity
+27359,2739,hq12947,12947,3746,False,gender+age+ethnicity
+27477,4626,t_sh,-1,-1,True,shield target (fixed)
+27477,4626,hq28675,28675,4757,False,gender+age+ethnicity
+27477,4626,hq09676,9676,5650,False,gender+age+ethnicity
+27477,4626,hq07459,7459,8109,False,gender+age+ethnicity
+27477,4626,hq17020,17020,4727,False,gender+age+ethnicity
+27477,4626,hq27830,27830,4820,False,gender+age+ethnicity
+27482,7015,t_sh,-1,-1,True,shield target (fixed)
+27482,7015,hq22889,22889,8228,False,gender+age+ethnicity
+27482,7015,hq28294,28294,3626,False,gender+age+ethnicity
+27482,7015,hq19264,19264,2291,False,gender+age+ethnicity
+27482,7015,hq10211,10211,8316,False,gender+age+ethnicity
+27482,7015,hq24587,24587,2420,False,gender+age+ethnicity
+27501,7847,t_sh,-1,-1,True,shield target (fixed)
+27501,7847,hq02123,2123,7611,False,gender+age+ethnicity
+27501,7847,hq00692,692,7985,False,gender+age+ethnicity
+27501,7847,hq19661,19661,1571,False,gender+age+ethnicity
+27501,7847,hq29754,29754,4596,False,gender+age+ethnicity
+27501,7847,hq25673,25673,5302,False,gender+age+ethnicity
+27506,5773,t_sh,-1,-1,True,shield target (fixed)
+27506,5773,hq28864,28864,1665,False,gender+age+ethnicity
+27506,5773,hq16245,16245,392,False,gender+age+ethnicity
+27506,5773,hq19668,19668,4993,False,gender+age+ethnicity
+27506,5773,hq24467,24467,4983,False,gender+age+ethnicity
+27506,5773,hq09217,9217,8833,False,gender+age+ethnicity
+27555,4079,t_sh,-1,-1,True,shield target (fixed)
+27555,4079,hq23272,23272,4757,False,gender+age
+27555,4079,hq23475,23475,9688,False,gender+age
+27555,4079,hq15902,15902,7586,False,gender+age
+27555,4079,hq17740,17740,4626,False,gender+age
+27555,4079,hq29991,29991,4046,False,gender+age
+27571,2403,t_sh,-1,-1,True,shield target (fixed)
+27571,2403,hq15043,15043,6228,False,gender+age+ethnicity
+27571,2403,hq19148,19148,4786,False,gender+age+ethnicity
+27571,2403,hq17529,17529,4143,False,gender+age+ethnicity
+27571,2403,hq27891,27891,23,False,gender+age+ethnicity
+27571,2403,hq20479,20479,7705,False,gender+age+ethnicity
+27602,2140,t_sh,-1,-1,True,shield target (fixed)
+27602,2140,hq29910,29910,5444,False,gender+age+ethnicity
+27602,2140,hq11138,11138,5321,False,gender+age+ethnicity
+27602,2140,hq10307,10307,3350,False,gender+age+ethnicity
+27602,2140,hq18760,18760,6387,False,gender+age+ethnicity
+27602,2140,hq11529,11529,7984,False,gender+age+ethnicity
+27702,4562,t_sh,-1,-1,True,shield target (fixed)
+27702,4562,hq10094,10094,1529,False,gender+age+ethnicity
+27702,4562,hq23417,23417,4663,False,gender+age+ethnicity
+27702,4562,hq04055,4055,1749,False,gender+age+ethnicity
+27702,4562,hq01335,1335,7389,False,gender+age+ethnicity
+27702,4562,hq16489,16489,2239,False,gender+age+ethnicity
+27714,4727,t_sh,-1,-1,True,shield target (fixed)
+27714,4727,hq02878,2878,4745,False,gender+age+ethnicity
+27714,4727,hq06677,6677,8345,False,gender+age+ethnicity
+27714,4727,hq27172,27172,4212,False,gender+age+ethnicity
+27714,4727,hq15829,15829,188,False,gender+age+ethnicity
+27714,4727,hq28581,28581,3424,False,gender+age+ethnicity
+27724,6620,t_sh,-1,-1,True,shield target (fixed)
+27724,6620,hq13297,13297,7097,False,gender+age+ethnicity
+27724,6620,hq28501,28501,849,False,gender+age+ethnicity
+27724,6620,hq10167,10167,204,False,gender+age+ethnicity
+27724,6620,hq25236,25236,5321,False,gender+age+ethnicity
+27724,6620,hq03947,3947,2456,False,gender+age+ethnicity
+27767,3066,t_sh,-1,-1,True,shield target (fixed)
+27767,3066,hq21546,21546,9574,False,gender+age+ethnicity
+27767,3066,hq27223,27223,9529,False,gender+age+ethnicity
+27767,3066,hq12086,12086,9035,False,gender+age+ethnicity
+27767,3066,hq20908,20908,2381,False,gender+age+ethnicity
+27767,3066,hq29991,29991,4046,False,gender+age+ethnicity
+27830,4820,t_sh,-1,-1,True,shield target (fixed)
+27830,4820,hq17740,17740,4626,False,gender+age+ethnicity
+27830,4820,hq03865,3865,3043,False,gender+age+ethnicity
+27830,4820,hq16320,16320,180,False,gender+age+ethnicity
+27830,4820,hq21546,21546,9574,False,gender+age+ethnicity
+27830,4820,hq06677,6677,8345,False,gender+age+ethnicity
+27947,9764,t_sh,-1,-1,True,shield target (fixed)
+27947,9764,hq18216,18216,4663,False,gender+age+ethnicity
+27947,9764,hq12693,12693,5455,False,gender+age+ethnicity
+27947,9764,hq13106,13106,9432,False,gender+age+ethnicity
+27947,9764,hq28153,28153,1761,False,gender+age+ethnicity
+27947,9764,hq23766,23766,4601,False,gender+age+ethnicity
+27967,5132,t_sh,-1,-1,True,shield target (fixed)
+27967,5132,hq27597,27597,8989,False,gender+age+ethnicity
+27967,5132,hq26219,26219,4675,False,gender+age+ethnicity
+27967,5132,hq29539,29539,4276,False,gender+age+ethnicity
+27967,5132,hq29076,29076,9267,False,gender+age+ethnicity
+27967,5132,hq26177,26177,5362,False,gender+age+ethnicity
+27983,8098,t_sh,-1,-1,True,shield target (fixed)
+27983,8098,hq20847,20847,2622,False,gender+age+ethnicity
+27983,8098,hq08933,8933,6958,False,gender+age+ethnicity
+27983,8098,hq05976,5976,4397,False,gender+age+ethnicity
+27983,8098,hq02760,2760,7607,False,gender+age+ethnicity
+27983,8098,hq20675,20675,7632,False,gender+age+ethnicity
+28009,2816,t_sh,-1,-1,True,shield target (fixed)
+28009,2816,hq22910,22910,1951,False,gender+age+ethnicity
+28009,2816,hq28864,28864,1665,False,gender+age+ethnicity
+28009,2816,hq09508,9508,249,False,gender+age+ethnicity
+28009,2816,hq28453,28453,7155,False,gender+age+ethnicity
+28009,2816,hq24728,24728,25,False,gender+age+ethnicity
+28051,2239,t_sh,-1,-1,True,shield target (fixed)
+28051,2239,hq06274,6274,7541,False,gender+age+ethnicity
+28051,2239,hq14171,14171,1951,False,gender+age+ethnicity
+28051,2239,hq13269,13269,5125,False,gender+age+ethnicity
+28051,2239,hq14355,14355,4455,False,gender+age+ethnicity
+28051,2239,hq16462,16462,306,False,gender+age+ethnicity
+28073,8368,t_sh,-1,-1,True,shield target (fixed)
+28073,8368,hq22507,22507,9013,False,gender+age+ethnicity
+28073,8368,hq28260,28260,2857,False,gender+age+ethnicity
+28073,8368,hq28116,28116,1599,False,gender+age+ethnicity
+28073,8368,hq20814,20814,4937,False,gender+age+ethnicity
+28073,8368,hq03333,3333,4601,False,gender+age+ethnicity
+28294,3626,t_sh,-1,-1,True,shield target (fixed)
+28294,3626,hq15503,15503,8228,False,gender+age+ethnicity
+28294,3626,hq04239,4239,3211,False,gender+age+ethnicity
+28294,3626,hq17873,17873,739,False,gender+age+ethnicity
+28294,3626,hq16288,16288,8118,False,gender+age+ethnicity
+28294,3626,hq15712,15712,1165,False,gender+age+ethnicity
+28453,7155,t_sh,-1,-1,True,shield target (fixed)
+28453,7155,hq17181,17181,1308,False,gender+age+ethnicity
+28453,7155,hq08541,8541,1629,False,gender+age+ethnicity
+28453,7155,hq14856,14856,2140,False,gender+age+ethnicity
+28453,7155,hq14136,14136,5438,False,gender+age+ethnicity
+28453,7155,hq26969,26969,462,False,gender+age+ethnicity
+28506,6007,t_sh,-1,-1,True,shield target (fixed)
+28506,6007,hq28535,28535,9453,False,gender+age+ethnicity
+28506,6007,hq27359,27359,2739,False,gender+age+ethnicity
+28506,6007,hq20847,20847,2622,False,gender+age+ethnicity
+28506,6007,hq23855,23855,6434,False,gender+age+ethnicity
+28506,6007,hq27820,27820,8560,False,gender+age+ethnicity
+28535,9453,t_sh,-1,-1,True,shield target (fixed)
+28535,9453,hq22078,22078,7607,False,gender+age+ethnicity
+28535,9453,hq00604,604,1220,False,gender+age+ethnicity
+28535,9453,hq20949,20949,4164,False,gender+age+ethnicity
+28535,9453,hq14379,14379,9651,False,gender+age+ethnicity
+28535,9453,hq16983,16983,2393,False,gender+age+ethnicity
+28581,3424,t_sh,-1,-1,True,shield target (fixed)
+28581,3424,hq18159,18159,4225,False,gender+age+ethnicity
+28581,3424,hq28675,28675,4757,False,gender+age+ethnicity
+28581,3424,hq22459,22459,1224,False,gender+age+ethnicity
+28581,3424,hq24189,24189,2583,False,gender+age+ethnicity
+28581,3424,hq29995,29995,9591,False,gender+age+ethnicity
+28675,4757,t_sh,-1,-1,True,shield target (fixed)
+28675,4757,hq08729,8729,8126,False,gender+age+ethnicity
+28675,4757,hq08435,8435,7221,False,gender+age+ethnicity
+28675,4757,hq12086,12086,9035,False,gender+age+ethnicity
+28675,4757,hq25544,25544,9096,False,gender+age+ethnicity
+28675,4757,hq23475,23475,9688,False,gender+age+ethnicity
+28707,8428,t_sh,-1,-1,True,shield target (fixed)
+28707,8428,hq14171,14171,1951,False,gender+age+ethnicity
+28707,8428,hq07760,7760,1034,False,gender+age+ethnicity
+28707,8428,hq01335,1335,7389,False,gender+age+ethnicity
+28707,8428,hq25924,25924,7927,False,gender+age+ethnicity
+28707,8428,hq14856,14856,2140,False,gender+age+ethnicity
+28709,615,t_sh,-1,-1,True,shield target (fixed)
+28709,615,hq07613,7613,9735,False,gender+age+ethnicity
+28709,615,hq19205,19205,2243,False,gender+age+ethnicity
+28709,615,hq17711,17711,9628,False,gender+age+ethnicity
+28709,615,hq25170,25170,5637,False,gender+age+ethnicity
+28709,615,hq23525,23525,3304,False,gender+age+ethnicity
+28717,3802,t_sh,-1,-1,True,shield target (fixed)
+28717,3802,hq22599,22599,4262,False,gender+age+ethnicity
+28717,3802,hq15762,15762,7780,False,gender+age+ethnicity
+28717,3802,hq26122,26122,8834,False,gender+age+ethnicity
+28717,3802,hq21314,21314,3532,False,gender+age+ethnicity
+28717,3802,hq13220,13220,7759,False,gender+age+ethnicity
+28722,2072,t_sh,-1,-1,True,shield target (fixed)
+28722,2072,hq28585,28585,281,False,gender+age+ethnicity
+28722,2072,hq10813,10813,8748,False,gender+age+ethnicity
+28722,2072,hq21572,21572,8332,False,gender+age+ethnicity
+28722,2072,hq11817,11817,2061,False,gender+age+ethnicity
+28722,2072,hq20197,20197,8281,False,gender+age+ethnicity
+28726,8508,t_sh,-1,-1,True,shield target (fixed)
+28726,8508,hq28864,28864,1665,False,gender+age+ethnicity
+28726,8508,hq09449,9449,5356,False,gender+age+ethnicity
+28726,8508,hq07780,7780,2443,False,gender+age+ethnicity
+28726,8508,hq04780,4780,1392,False,gender+age+ethnicity
+28726,8508,hq10444,10444,4549,False,gender+age+ethnicity
+28745,8302,t_sh,-1,-1,True,shield target (fixed)
+28745,8302,hq23484,23484,7862,False,gender+age+ethnicity
+28745,8302,hq29881,29881,9996,False,gender+age+ethnicity
+28745,8302,hq01802,1802,8611,False,gender+age+ethnicity
+28745,8302,hq18586,18586,4164,False,gender+age+ethnicity
+28745,8302,hq10468,10468,57,False,gender+age+ethnicity
+28790,4600,t_sh,-1,-1,True,shield target (fixed)
+28790,4600,hq10354,10354,621,False,gender+age+ethnicity
+28790,4600,hq11223,11223,8526,False,gender+age+ethnicity
+28790,4600,hq14171,14171,1951,False,gender+age+ethnicity
+28790,4600,hq23123,23123,46,False,gender+age+ethnicity
+28790,4600,hq25661,25661,8845,False,gender+age+ethnicity
+28797,6845,t_sh,-1,-1,True,shield target (fixed)
+28797,6845,hq09508,9508,249,False,gender+age+ethnicity
+28797,6845,hq27947,27947,9764,False,gender+age+ethnicity
+28797,6845,hq06636,6636,7541,False,gender+age+ethnicity
+28797,6845,hq01613,1613,4248,False,gender+age+ethnicity
+28797,6845,hq18419,18419,4594,False,gender+age+ethnicity
+28824,9564,t_sh,-1,-1,True,shield target (fixed)
+28824,9564,hq07675,7675,1857,False,gender+age+ethnicity
+28824,9564,hq16504,16504,6090,False,gender+age+ethnicity
+28824,9564,hq17740,17740,4626,False,gender+age+ethnicity
+28824,9564,hq13850,13850,3361,False,gender+age+ethnicity
+28824,9564,hq03874,3874,3043,False,gender+age+ethnicity
+28864,1665,t_sh,-1,-1,True,shield target (fixed)
+28864,1665,hq14982,14982,5132,False,gender+age+ethnicity
+28864,1665,hq24182,24182,6845,False,gender+age+ethnicity
+28864,1665,hq09783,9783,7785,False,gender+age+ethnicity
+28864,1665,hq23333,23333,5357,False,gender+age+ethnicity
+28864,1665,hq17824,17824,1585,False,gender+age+ethnicity
+28902,8228,t_sh,-1,-1,True,shield target (fixed)
+28902,8228,hq27482,27482,7015,False,gender+age+ethnicity
+28902,8228,hq23373,23373,4121,False,gender+age+ethnicity
+28902,8228,hq24587,24587,2420,False,gender+age+ethnicity
+28902,8228,hq22553,22553,845,False,gender+age+ethnicity
+28902,8228,hq14216,14216,7394,False,gender+age+ethnicity
+28989,7584,t_sh,-1,-1,True,shield target (fixed)
+28989,7584,hq14287,14287,7460,False,gender+age+ethnicity
+28989,7584,hq29523,29523,10119,False,gender+age+ethnicity
+28989,7584,hq21780,21780,5843,False,gender+age+ethnicity
+28989,7584,hq25624,25624,2606,False,gender+age+ethnicity
+28989,7584,hq10594,10594,7508,False,gender+age+ethnicity
+29139,6839,t_sh,-1,-1,True,shield target (fixed)
+29139,6839,hq25502,25502,3100,False,gender+age+ethnicity
+29139,6839,hq13092,13092,9843,False,gender+age+ethnicity
+29139,6839,hq11221,11221,7361,False,gender+age+ethnicity
+29139,6839,hq12192,12192,4864,False,gender+age+ethnicity
+29139,6839,hq27717,27717,3336,False,gender+age+ethnicity
+29144,5681,t_sh,-1,-1,True,shield target (fixed)
+29144,5681,hq24748,24748,2948,False,gender+age+ethnicity
+29144,5681,hq20867,20867,9191,False,gender+age+ethnicity
+29144,5681,hq28453,28453,7155,False,gender+age+ethnicity
+29144,5681,hq26177,26177,5362,False,gender+age+ethnicity
+29144,5681,hq14208,14208,1474,False,gender+age+ethnicity
+29280,204,t_sh,-1,-1,True,shield target (fixed)
+29280,204,hq19104,19104,1801,False,gender+age+ethnicity
+29280,204,hq02656,2656,3633,False,gender+age+ethnicity
+29280,204,hq20203,20203,9924,False,gender+age+ethnicity
+29280,204,hq18330,18330,7142,False,gender+age+ethnicity
+29280,204,hq11995,11995,3497,False,gender+age+ethnicity
+29330,5823,t_sh,-1,-1,True,shield target (fixed)
+29330,5823,hq18159,18159,4225,False,gender+age+ethnicity
+29330,5823,hq23475,23475,9688,False,gender+age+ethnicity
+29330,5823,hq19276,19276,4732,False,gender+age+ethnicity
+29330,5823,hq10500,10500,4715,False,gender+age+ethnicity
+29330,5823,hq28824,28824,9564,False,gender+age+ethnicity
+29343,6949,t_sh,-1,-1,True,shield target (fixed)
+29343,6949,hq12581,12581,10160,False,gender+age+ethnicity
+29343,6949,hq03312,3312,7260,False,gender+age+ethnicity
+29343,6949,hq28336,28336,8018,False,gender+age+ethnicity
+29343,6949,hq03053,3053,301,False,gender+age+ethnicity
+29343,6949,hq06806,6806,4562,False,gender+age+ethnicity
+29377,1276,t_sh,-1,-1,True,shield target (fixed)
+29377,1276,hq18429,18429,6572,False,gender+age+ethnicity
+29377,1276,hq06955,6955,8115,False,gender+age+ethnicity
+29377,1276,hq14909,14909,3396,False,gender+age+ethnicity
+29377,1276,hq15194,15194,1383,False,gender+age+ethnicity
+29377,1276,hq21456,21456,8332,False,gender+age+ethnicity
+29452,8922,t_sh,-1,-1,True,shield target (fixed)
+29452,8922,hq05303,5303,1033,False,gender+age+ethnicity
+29452,8922,hq07946,7946,5976,False,gender+age+ethnicity
+29452,8922,hq22046,22046,8270,False,gender+age+ethnicity
+29452,8922,hq16811,16811,8689,False,gender+age+ethnicity
+29452,8922,hq17388,17388,7358,False,gender+age+ethnicity
+29456,5321,t_sh,-1,-1,True,shield target (fixed)
+29456,5321,hq11841,11841,7541,False,gender+age+ethnicity
+29456,5321,hq05228,5228,1660,False,gender+age+ethnicity
+29456,5321,hq12028,12028,7237,False,gender+age+ethnicity
+29456,5321,hq21965,21965,7532,False,gender+age+ethnicity
+29456,5321,hq29139,29139,6839,False,gender+age+ethnicity
+29523,10119,t_sh,-1,-1,True,shield target (fixed)
+29523,10119,hq07940,7940,5073,False,gender+age+ethnicity
+29523,10119,hq20416,20416,10024,False,gender+age+ethnicity
+29523,10119,hq19655,19655,1797,False,gender+age+ethnicity
+29523,10119,hq21866,21866,6884,False,gender+age+ethnicity
+29523,10119,hq16914,16914,831,False,gender+age+ethnicity
+29561,3165,t_sh,-1,-1,True,shield target (fixed)
+29561,3165,hq00897,897,8222,False,gender+age+ethnicity
+29561,3165,hq20803,20803,8668,False,gender+age+ethnicity
+29561,3165,hq29881,29881,9996,False,gender+age+ethnicity
+29561,3165,hq16210,16210,2385,False,gender+age+ethnicity
+29561,3165,hq09971,9971,6824,False,gender+age+ethnicity
+29625,8336,t_sh,-1,-1,True,shield target (fixed)
+29625,8336,hq21364,21364,2528,False,gender+age+ethnicity
+29625,8336,hq19974,19974,8332,False,gender+age+ethnicity
+29625,8336,hq21247,21247,7869,False,gender+age+ethnicity
+29625,8336,hq23118,23118,2301,False,gender+age+ethnicity
+29625,8336,hq21630,21630,8333,False,gender+age+ethnicity
+29699,2489,t_sh,-1,-1,True,shield target (fixed)
+29699,2489,hq27506,27506,5773,False,gender+age+ethnicity
+29699,2489,hq26603,26603,4594,False,gender+age+ethnicity
+29699,2489,hq04356,4356,4562,False,gender+age+ethnicity
+29699,2489,hq13297,13297,7097,False,gender+age+ethnicity
+29699,2489,hq25695,25695,2239,False,gender+age+ethnicity
+29737,7543,t_sh,-1,-1,True,shield target (fixed)
+29737,7543,hq05172,5172,7993,False,gender+age+ethnicity
+29737,7543,hq18025,18025,4637,False,gender+age+ethnicity
+29737,7543,hq20479,20479,7705,False,gender+age+ethnicity
+29737,7543,hq23376,23376,6228,False,gender+age+ethnicity
+29737,7543,hq18435,18435,8186,False,gender+age+ethnicity
+29785,1318,t_sh,-1,-1,True,shield target (fixed)
+29785,1318,hq26807,26807,2301,False,gender+age+ethnicity
+29785,1318,hq17944,17944,8222,False,gender+age+ethnicity
+29785,1318,hq28506,28506,6007,False,gender+age+ethnicity
+29785,1318,hq09580,9580,9810,False,gender+age+ethnicity
+29785,1318,hq27740,27740,2737,False,gender+age+ethnicity
+29801,4854,t_sh,-1,-1,True,shield target (fixed)
+29801,4854,hq15102,15102,7454,False,gender+age+ethnicity
+29801,4854,hq02409,2409,745,False,gender+age+ethnicity
+29801,4854,hq12835,12835,9412,False,gender+age+ethnicity
+29801,4854,hq16671,16671,1163,False,gender+age+ethnicity
+29801,4854,hq24640,24640,10071,False,gender+age+ethnicity
+29821,6137,t_sh,-1,-1,True,shield target (fixed)
+29821,6137,hq26769,26769,6789,False,gender+age
+29821,6137,hq06845,6845,3802,False,gender+age
+29821,6137,hq12047,12047,9812,False,gender+age
+29821,6137,hq22299,22299,730,False,gender+age
+29821,6137,hq26122,26122,8834,False,gender+age
+29883,730,t_sh,-1,-1,True,shield target (fixed)
+29883,730,hq10963,10963,6946,False,gender+age+ethnicity
+29883,730,hq28200,28200,5310,False,gender+age+ethnicity
+29883,730,hq00335,335,1628,False,gender+age+ethnicity
+29883,730,hq26122,26122,8834,False,gender+age+ethnicity
+29883,730,hq18935,18935,6367,False,gender+age+ethnicity
+29921,9267,t_sh,-1,-1,True,shield target (fixed)
+29921,9267,hq19205,19205,2243,False,gender+age+ethnicity
+29921,9267,hq27341,27341,5279,False,gender+age+ethnicity
+29921,9267,hq02466,2466,2837,False,gender+age+ethnicity
+29921,9267,hq12902,12902,8018,False,gender+age+ethnicity
+29921,9267,hq23766,23766,4601,False,gender+age+ethnicity
+29962,8178,t_sh,-1,-1,True,shield target (fixed)
+29962,8178,hq29991,29991,4046,False,gender+age+ethnicity
+29962,8178,hq19671,19671,2815,False,gender+age+ethnicity
+29962,8178,hq23912,23912,4732,False,gender+age+ethnicity
+29962,8178,hq07675,7675,1857,False,gender+age+ethnicity
+29962,8178,hq19062,19062,8229,False,gender+age+ethnicity
+29991,4046,t_sh,-1,-1,True,shield target (fixed)
+29991,4046,hq21546,21546,9574,False,gender+age+ethnicity
+29991,4046,hq13017,13017,4134,False,gender+age+ethnicity
+29991,4046,hq23475,23475,9688,False,gender+age+ethnicity
+29991,4046,hq14048,14048,6090,False,gender+age+ethnicity
+29991,4046,hq29225,29225,7586,False,gender+age+ethnicity

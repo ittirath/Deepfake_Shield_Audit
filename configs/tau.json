@@ -1,0 +1,49 @@
+{
+  "far": 0.001,
+  "notes": "clean CelebA-HQ 256 photos of training identities; matched = same gender/age/ethnicity group (per-identity labels), pooled over groups",
+  "FN": {
+    "genuine_mean": 0.693039,
+    "tau_matched": 0.587741,
+    "s_imp_matched": 0.097951,
+    "TAR_matched": 0.802238,
+    "tau_random": 0.542923,
+    "s_imp_random": 0.037831,
+    "TAR_random": 0.858517,
+    "d_prime": 3.642479,
+    "n_genuine": 107483,
+    "n_matched_impostor": 1000000,
+    "n_random_impostor": 1000000,
+    "n_images": 26415,
+    "n_identities": 5383
+  },
+  "ADA": {
+    "genuine_mean": 0.599436,
+    "tau_matched": 0.254923,
+    "s_imp_matched": 0.016557,
+    "TAR_matched": 0.969177,
+    "tau_random": 0.224249,
+    "s_imp_random": 0.008977,
+    "TAR_random": 0.972117,
+    "d_prime": 4.903944,
+    "n_genuine": 107483,
+    "n_matched_impostor": 1000000,
+    "n_random_impostor": 1000000,
+    "n_images": 26415,
+    "n_identities": 5383
+  },
+  "AF": {
+    "genuine_mean": 0.473301,
+    "tau_matched": 0.409898,
+    "s_imp_matched": 0.067417,
+    "TAR_matched": 0.664235,
+    "tau_random": 0.371248,
+    "s_imp_random": 0.043412,
+    "TAR_random": 0.735502,
+    "d_prime": 2.855858,
+    "n_genuine": 107483,
+    "n_matched_impostor": 1000000,
+    "n_random_impostor": 1000000,
+    "n_images": 26415,
+    "n_identities": 5383
+  }
+}
