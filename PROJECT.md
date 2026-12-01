@@ -550,7 +550,7 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 | Demographic labels (`annotate_demographics.py`, `src/demographics.py`) | Done 2026-11-22: raw FairFace output `data/celebahq_256/_demographics.csv` (committed); final `ethnicity` = `demographics.load_demographics()`, all non-agreeing (race4, race7) cells reviewed and resolved by manual rules (6,183 / 6,217 ids; White 80.3 %, Black 7.9 %, Asian 6.3 %, Hispanic 3.4 %, Indian 2.1 %); §4.2 |
 | AdaFace judge | Done: `metrics.adaface_embedder` (IR-101 WebFace12M, `external/AdaFace`), gate passed (§8.5b) |
 | PGD-EOT shield | Done: `src/shields.py`, checks of §3.5 passed |
-| Phase 1 + 2 (RQ1, full scale) | Code done 2026-11-22: `notebooks/03_RQ1.ipynb` + `src/{configs,pairs,calibration,rq1}.py`, PI′ / success / bootstrap in `metrics.py`; dry run on 3 sources passed. **Next:** run it (writes `configs/`, shields ≈3 h, then swaps), then commit `configs/` + `results/rq1/` |
+| Phase 1 + 2 (RQ1, full scale) | **Run done 2026-11-23** (`notebooks/03_RQ1.ipynb`, 500 sources, 96k rows in `results/rq1/swap_scores.csv`; configs written). τ matched FN 0.588 / ADA 0.255 / AF 0.410, s_imp 0.098 / 0.017 / 0.067, TAR 0.80 / 0.97 / 0.66. Phase 1 exit check passed. DF-RAP never broken in the sweep: PI′ on unseen targets FN 0.45 (q none) → 0.52–0.53 (q 95–85) → 0.38 (q 70) → 0.24 (q 50); ADA/AF similar or higher. Plain PGD broken at q ≈ 80 (FN). PGD-EOT ≈ DF-RAP (+0.03–0.06 at q ≥ 80). Seen − unseen PI′ only +0.02–0.04; flat vs target–t_sh similarity. Clean-swap pass rate FN 0.68–0.75, ADA 0.96–0.98, AF ≈ 1. Not committed yet |
 | EOLT code | Action: email the authors |
 
 ## 12. Decision log
