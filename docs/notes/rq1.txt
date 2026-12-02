@@ -1,0 +1,5 @@
+Notes: 
+
+1. it would be interesting to look at the particular failure cases where despite the shield a certain swap produces a similarity score above the threshold -> maybe find pattern
+2. maybe just to test on real social media we can upload then download 20 images to OSN 
+3. understand everything in detail and setup for RQ2. 

@@ -11,6 +11,9 @@
 
     embeddings = calibration.embed_images(judges, hq_list, device, cache=path)   # judge → N×512, L2-normalised
     table, scores = calibration.calibrate(embeddings, identities, groups, far=1e-3)
+
+Motivation (notebook 03 §0): a few scored example pairs showing that each judge has its own scale.
+    examples = calibration.score_pairs(judges, calibration.motivation_pairs(images, splits), device)
 """
 from pathlib import Path
 
@@ -120,3 +123,50 @@ def tau_config(table, far, notes=""):
         content[judge] = {key: (int(value) if key.startswith("n_") else round(float(value), 6))
                           for key, value in row.items()}
     return content
+
+
+MOTIVATION_KINDS = ["same person", "similar stranger", "random stranger"]
+
+
+def motivation_pairs(images, splits, n_identities=100, seed=0):
+    """Example pairs from **training** identities only (the test set stays untouched). For each of `n_identities`
+    random people with ≥ 2 photos, one anchor photo is paired with:
+      * "same person"      : another photo of the same person (genuine pair)
+      * "similar stranger" : a photo of another person from the same (gender, age, ethnicity) group (matched impostor)
+      * "random stranger"  : a photo of any other person (random impostor)
+    Returns one row per pair: identity, group, kind, anchor_hq, other_hq, other_identity."""
+    train = pairs.with_split(images, splits).query("split == 'train'")
+    identities_per_group = train.groupby("group").identity.nunique()
+    photo_counts = train.groupby("identity").size()
+    eligible = train[train.identity.isin(photo_counts[photo_counts >= 2].index)
+                     & train.group.map(identities_per_group).ge(2)]           # someone else in the group exists
+    rng = np.random.RandomState(seed)
+    chosen = rng.choice(sorted(eligible.identity.unique()), size=n_identities, replace=False)
+    rows = []
+    for identity in chosen:
+        own_photos = train[train.identity == identity]
+        group = own_photos.group.iloc[0]
+        anchor_hq, same_person_hq = rng.choice(sorted(own_photos.hq_idx), size=2, replace=False)
+        others = train[train.identity != identity]
+        same_group = others[others.group == group]
+        similar = same_group.iloc[rng.randint(len(same_group))]
+        stranger = others.iloc[rng.randint(len(others))]
+        for kind, other_hq, other_identity in [("same person", same_person_hq, identity),
+                                               ("similar stranger", similar.hq_idx, similar.identity),
+                                               ("random stranger", stranger.hq_idx, stranger.identity)]:
+            rows.append(dict(identity=int(identity), group=group, kind=kind, anchor_hq=int(anchor_hq),
+                             other_hq=int(other_hq), other_identity=int(other_identity)))
+    return pd.DataFrame(rows)
+
+
+def score_pairs(judges, pair_rows, device):
+    """Cosine similarity of every (anchor_hq, other_hq) row under every judge → pair_rows + one column per judge."""
+    unique_hqs = np.unique(np.concatenate([pair_rows.anchor_hq.values, pair_rows.other_hq.values]))
+    position = {hq: index for index, hq in enumerate(unique_hqs)}
+    embeddings = embed_images(judges, unique_hqs, device)
+    first = pair_rows.anchor_hq.map(position).values
+    second = pair_rows.other_hq.map(position).values
+    scored = pair_rows.copy()
+    for judge, embedding in embeddings.items():
+        scored[judge] = pair_scores(embedding, first, second)
+    return scored

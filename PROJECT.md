@@ -413,7 +413,7 @@ repo/
 ├── notebooks/
 │   ├── 01_baseline_visual.ipynb  # C0–C3, 3 shields × 3 judges, 3 sources × 4 targets × 8 q: swap grids, PI′, success, M2 (sanity, not stats)
 │   ├── 02_demographic_labels.ipynb  # FairFace conflicts (race4_ok = 0): inspect per person, rules applied, final ethnicity / group sizes
-│   └── 03_RQ1.ipynb          # RQ1 full run: splits + matched pairs, τ calibration, shields, JPEG sweep, PI′ / success / M2 with CIs, RQ1b
+│   └── 03_RQ1.ipynb          # RQ1 full run: §0 why calibrate (same pairs, 3 judges), splits + matched pairs, τ calibration, shields, JPEG sweep, PI′ / success / M2 with CIs, RQ1b
 ├── src/
 │   ├── dfrap_api.py          # ONLY file importing DF-RAP code (absolute paths, CPU/GPU SimSwap loader)
 │   ├── compression.py        # JPEG (Pillow, 4:2:0), png8 round-trip — done
