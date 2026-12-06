@@ -1,0 +1,39 @@
+{
+  "shield": "DF-RAP",
+  "n_train": 5383,
+  "seed": 0,
+  "qualities": [
+    "none",
+    95,
+    92,
+    90,
+    85,
+    80,
+    70,
+    50
+  ],
+  "p_clean": 0.2,
+  "n_val_sources": 100,
+  "val_targets": 1,
+  "val_qualities": [
+    92,
+    85,
+    70
+  ],
+  "train": {
+    "base": 64,
+    "levels": 4,
+    "batch_size": 16,
+    "lr": 0.0002,
+    "epochs": 30,
+    "num_workers": 8,
+    "amp": false,
+    "log_every": 50,
+    "weights": {
+      "l1": 1.0,
+      "lpips": 0.5,
+      "identity": 0.25
+    }
+  },
+  "notes": "N chosen in notebook 04 \u00a72 at 2.3 s per DF-RAP shield on cuda"
+}
