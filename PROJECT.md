@@ -17,7 +17,7 @@
 - **Main metric = PI′** (protection index with the matched-impostor floor), plus success rate, M2 and prior-work metrics.
 - **Dataset = CelebA-HQ at 256×256**, all 30k images. They are also ComGAN's training images (OSN-transmission dataset); this overlap is checked and accepted (§4.2).
 - **Pairs:** δ is computed with one fixed shield target $t_{sh}$ (`target.png`); each source is evaluated on $t_{sh}$ (seen) + 5 **demographically matched** unseen targets (gender, age, ethnicity; different identity).
-- **Shields:** DF-RAP (audited), plain PGD (reference), PGD-EOT (optional, stretch).
+- **Shields:** DF-RAP (audited), plain PGD (reference), PGD-EOT (DF-RAP ablation: DiffJPEG instead of ComGAN; best-case defender).
 - **Pixel ranges (DF-RAP's code):** source images, shields and swaps in **[-1, 1]**; SimSwap's **target** input in **[0, 1]**. Images are stored as 8-bit PNG between stages. All DF-RAP calls go through `src/dfrap_api.py`.
 
 ---
@@ -82,7 +82,7 @@ RQ1 is a controlled measurement; RQ2 is the novel contribution. Both outcomes ar
 ### 3.4 JPEG
 RGB → YCbCr → chroma subsampling (usually 4:2:0) → 8×8 block DCT → quantisation $\hat F = \mathrm{round}(F / Q_q)$ (table grows as quality $q$ drops; largest at high frequencies) → entropy coding. Small high-frequency perturbations are rounded away first.
 
-### 3.5 PGD-EOT (optional third shield)
+### 3.5 PGD-EOT (third shield, DF-RAP ablation)
 - **EOT** (Expectation over Transformation, Athalye et al. 2018): maximise the loss *in expectation* over random transformations, $\max_\delta \mathbb{E}_{T}\big[\mathcal{L}(S(T(x+\delta),t))\big]$, estimated by sampling one (or a few) $T$ per PGD step.
 - **Here:** $T$ = differentiable JPEG (`DiffJPEG`, already in DF_RAP) at a QF drawn from **the same distribution as ComGAN's PDJB**: `external/DF_RAP/data/qf.txt` (QF 71–100 with the measured platform frequencies; 100 = no JPEG). Same loss, ε = 0.05, step 0.01, **10 steps**, random start as DF-RAP → equal compute (`n_samples=1`).
 - Interpretation: plain PGD ($T$ = identity) → DF-RAP ($T$ = ComGAN: learned U-Net + DiffJPEG) → PGD-EOT ($T$ = DiffJPEG only). With the **same QF distribution**, the DF-RAP vs PGD-EOT difference isolates what ComGAN's *learning* adds over plain JPEG maths. (A wider QF range, e.g. down to 50, would change two things at once: optional variant only, clearly labelled.)
@@ -118,7 +118,7 @@ Source x → shield x+δ → JPEG J_q → [Purifier P_φ (RQ2)] → SimSwap S(·
 | SimSwap | 224 "people" checkpoint + `arcface_checkpoint.tar` |
 | DF-RAP shield | released code + ComGAN checkpoint, defaults above, `faketype="simswap"`, `comgan=True` |
 | Plain PGD reference | same attack, `comgan=False` — isolates what compression-awareness adds |
-| PGD-EOT (optional) | PGD through DiffJPEG at a QF drawn from ComGAN's `qf.txt` distribution (§3.5); best-case defender |
+| PGD-EOT | PGD through DiffJPEG at a QF drawn from ComGAN's `qf.txt` distribution (§3.5); best-case defender |
 | Shield target | δ computed **once per source** with fixed $t_{sh}$ = DF-RAP's `data/simswap_target/target.png`; evaluated on $t_{sh}$ (seen) **and 5 demographically matched targets** (unseen) — a real user doesn't know the attacker's target |
 
 **Role of the target throughout the pipeline** (the target is never modified):
@@ -245,7 +245,7 @@ tar   = (gen >= tau).mean()                           # report: TAR @ FAR=1e-3
 ### 4.4b Target generalisation (sub-analysis of RQ1)
 Why: δ is optimised against $t_{sh}$; PGD may exploit features specific to that target's rendering (pose, face shape, skin tone, lighting) → protection may be strongest on $t_{sh}$ and weaker on dissimilar targets. Most of the effect should go through the corrupted ArcFace identity vector (target-independent), but this is not guaranteed. Prior work doesn't test it (EOLT does not describe target handling; check DF-RAP §IV-A before claiming the same for DF-RAP).
 1. **Seen vs unseen:** PI′ and success rate on $t_{sh}$ vs the 5 unseen targets.
-2. **Dose-response:** per unseen target, similarity to $t_{sh}$ (FN/ADA cosine between the two target images, or shared gender/ethnicity) → plot PI′ vs similarity.
+2. **Dose-response:** per unseen target, similarity to $t_{sh}$ (FN/ADA/AF cosine between the two target images, or shared gender/ethnicity) → plot PI′ vs similarity.
 3. **Confound:** $t_{sh}$ is fixed while evaluation targets are matched to the source → for some demographic groups targets differ systematically from $t_{sh}$. When comparing groups, compare at similar similarity-to-$t_{sh}$ (or include it as a covariate).
 - Don't fix it (multi-target shields = averaging the loss over several targets per PGD step = defender-side improvement, future work).
 
@@ -265,7 +265,7 @@ Q = [none, 95, 92, 90, 85, 80, 70, 50]
 for x in test_src:
     x_adv[x] = png8(x + DF-RAP(x, t_sh))        # PGD through ComGAN → SimSwap
     x_pgd[x] = png8(x + PGD(x, t_sh))           # reference without ComGAN
-    x_eot[x] = png8(x + PGD_EOT(x, t_sh))       # optional (§3.5)
+    x_eot[x] = png8(x + PGD_EOT(x, t_sh))       # DF-RAP ablation (§3.5)
     log visibility: PSNR/SSIM/LPIPS vs x
 
 # ── 2. RQ1: compression sweep ─────────────────────────────────────────
@@ -313,7 +313,7 @@ for (x, t) in pairs:
 | C0 | $x$ | Upper bound of identity transfer |
 | C1 | $J_q(x)$ | Control: compression alone; reference for PI′ and M2 |
 | C2 | $x+\delta$ | Shield without compression; reproduction check |
-| C3 | $J_q(x+\delta)$ | **RQ1** — passive degradation (DF-RAP, plain PGD; PGD-EOT if run), seen vs unseen targets |
+| C3 | $J_q(x+\delta)$ | **RQ1** — passive degradation (DF-RAP, plain PGD, PGD-EOT), seen vs unseen targets |
 | C4 | $P_\phi(J_q(x+\delta))$ | **RQ2** — active removal |
 | C5 | $b(J_q(x+\delta))$, $b$ ∈ baselines | Is a learned purifier needed? |
 | C6 | $P_\phi(J_q(x))$ | Sanity: purifier doesn't damage clean images |
@@ -348,11 +348,11 @@ Generalisation is genuinely open: all shields are L∞ PGD with ε = 0.05 agains
 | Phase | Work | Exit criterion |
 |---|---|---|
 | 1 | Demographic labels (FairFace + CelebA); `pairs.csv` with matched targets; AdaFace judge; τ / $\bar s_{imp}$ calibration for FN, ADA, AF; metrics (PI′, success, bootstrap); run C0–C2 at scale | C2 on $t_{sh}$ without compression: PI′ 95 % CI above 0 for FN and AF (the shield measurably protects) |
-| 2 | JPEG sweep (C1, C3) for DF-RAP and plain PGD; three judges; seen vs unseen targets | PI′ / success-vs-q curves with CIs (RQ1, RQ1b) |
+| 2 | JPEG sweep (C1, C3) for DF-RAP, plain PGD and PGD-EOT; three judges; seen vs unseen targets | PI′ / success-vs-q curves with CIs (RQ1, RQ1b) |
 | 3 | Generate purifier training data; train U-Net (setup A); baselines; C4–C7 | Purifier vs baselines comparison (RQ2) |
-| S | Stretch: PGD-EOT shield; purifier setup B; supplementary checks (§7: S1 downscale→JPEG, S2–S3 real platforms, S4 FFHQ) | As time allows |
+| S | Stretch: purifier setup B; supplementary checks (§7: S1 downscale→JPEG, S2–S3 real platforms, S4 FFHQ) | As time allows |
 
-Priority is fixed: RQ1 (DF-RAP + plain PGD) → RQ2 (purifier) → extra shields/datasets only if time remains.
+Priority is fixed: RQ1 (DF-RAP, plain PGD, PGD-EOT) → RQ2 (purifier) → further shields/datasets only if time remains.
 
 ---
 
@@ -383,7 +383,7 @@ Priority is fixed: RQ1 (DF-RAP + plain PGD) → RQ2 (purifier) → extra shields
 | ~~**S2 How much of OSN does JPEG explain?**~~ **Dropped 2026-11-22** (OSN data deleted) | On the OSN-transmission (original, transmitted) pairs, per platform find the $q$ minimising the error between $J_q(\text{orig})$ and the transmitted image; report fitted $q$ and residual error | Low (no uploads) |
 | **S3 Real-upload validation** | Upload ~100 shielded images (stitched into mosaics) to 1–2 platforms, download, crop back; compare PI(real) with PI(JPEG at fitted $q$) | Medium (manual) |
 | **S4 Seen vs unseen by ComGAN (FFHQ)** | Repeat C2/C3 (shield alone) and C4 (purifier trained on CelebA-HQ only) on ~500–2k **FFHQ** images at 256 (70k Flickr faces, 1024² PNG, Karras alignment, more diverse, **no identity/attribute labels**, never seen by ComGAN; also used by EOLT and in DF-RAP's own test set). Gap in PI′(q) / success rate vs CelebA-HQ = effect of ComGAN having seen our images + generalisation of the purifier to a new face distribution; also gives comparability with EOLT. Evaluation only, no retraining; τ from CelebA-HQ; demographics via FairFace; random split ≈ identity-disjoint (mostly one image per person). Use a downscaled 256 mirror (full 1024 set ≈ 90 GB). Fallback: plain CelebA images not in CelebA-HQ (quality and crop differ too) | Low–medium (download + rerun) |
-| **S5 PGD-EOT reproduction of EOLT's ranking** | If PGD-EOT is run (§3.5), compare its PI′ vs DF-RAP under JPEG: independently checks EOLT Table 1's ranking (PGD-EOT > DF-RAP under compression) | Free once PGD-EOT exists |
+| **S5 PGD-EOT reproduction of EOLT's ranking** | Compare PGD-EOT's PI′ vs DF-RAP under JPEG (§3.5): independently checks EOLT Table 1's ranking (PGD-EOT > DF-RAP under compression) | Free: data already in the RQ1 run |
 
 Report wording if not done: *"We model platform compression as standard JPEG over a quality-factor sweep, the core lossy step of social-media pipelines. Real platforms may add resizing or transcoding, which generally removes further perturbation; our estimates of shield robustness are therefore likely optimistic for the defender."*
 
@@ -549,7 +549,7 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 | `notebooks/01_baseline_visual.ipynb` | Updated 2026-11-22 to the proposal: 3 shields (PGD, DF-RAP, PGD-EOT), 3 judges (FN, ADA, AF), 8-q sweep, PI′ + success rate (provisional τ / $\bar s_{imp}$ from 100 random-impostor ids), M2, judge gap, prior-work metrics; `SHOW_SOURCE` picks the person whose swaps are shown. Targets still random (not matched). Sanity results (12 pairs): PGD broken by q≈85 (PI′_FN ≈ 0.1); DF-RAP and PGD-EOT similar, PI′_FN ≈ 0.35 down to q=80, ≈0.2 at q=70, 0.04–0.15 at q=50; ADA sees more protection than FN, AF ≈ ADA |
 | Demographic labels (`annotate_demographics.py`, `src/demographics.py`) | Done 2026-11-22: raw FairFace output `data/celebahq_256/_demographics.csv` (committed); final `ethnicity` = `demographics.load_demographics()`, all non-agreeing (race4, race7) cells reviewed and resolved by manual rules (6,183 / 6,217 ids; White 80.3 %, Black 7.9 %, Asian 6.3 %, Hispanic 3.4 %, Indian 2.1 %); §4.2 |
 | AdaFace judge | Done: `metrics.adaface_embedder` (IR-101 WebFace12M, `external/AdaFace`), gate passed (§8.5b) |
-| PGD-EOT shield | Done: `src/shields.py`, checks of §3.5 passed |
+| PGD-EOT shield | Done: `src/shields.py`, checks of §3.5 passed. One of the three main RQ1 shields (run at full scale in notebook 03), no longer optional |
 | Phase 1 + 2 (RQ1, full scale) | **Run done 2026-11-23** (`notebooks/03_RQ1.ipynb`, 500 sources, 96k rows in `results/rq1/swap_scores.csv`; configs written). τ matched FN 0.588 / ADA 0.255 / AF 0.410, s_imp 0.098 / 0.017 / 0.067, TAR 0.80 / 0.97 / 0.66. Phase 1 exit check passed. DF-RAP never broken in the sweep: PI′ on unseen targets FN 0.45 (q none) → 0.52–0.53 (q 95–85) → 0.38 (q 70) → 0.24 (q 50); ADA/AF similar or higher. Plain PGD broken at q ≈ 80 (FN). PGD-EOT ≈ DF-RAP (+0.03–0.06 at q ≥ 80). Seen − unseen PI′ only +0.02–0.04; flat vs target–t_sh similarity. Clean-swap pass rate FN 0.68–0.75, ADA 0.96–0.98, AF ≈ 1. Not committed yet |
 | EOLT code | Action: email the authors |
 
@@ -598,6 +598,7 @@ x_pgd = adv_attack(x, ComG, ComG_woj, model=simG, device=dev, epsilon=0.05,
 | 2026-11-22 | Resolve FairFace 4- vs 7-class conflicts by manual rules instead of dropping them (supersedes the `race4_ok` filter); add Hispanic group (race4 Asian ∧ race7 Latino only) | Every conflicted identity inspected: White side reliable, Asian ∧ Latino were Hispanic, other cells clear or dropped (20 ids); keeps 99.7 % of identities. Rules in `src/demographics.py`, raw CSV untouched |
 | 2026-11-22 | Also review the non-conflict cells race4 White/Black/Indian ∧ race7 Latino / Middle Eastern: Black/Indian ∧ Latino → Hispanic, Black ∧ Middle Eastern → White, Indian ∧ Middle Eastern → drop, White ∧ any → White | Inspection: race4 Black/Indian with race7 Latino were Hispanic; Hispanic group grows 76 → 213 ids; 34 ids dropped in total |
 | 2026-11-22 | RQ1 runs in `notebooks/03_RQ1.ipynb`, calling resumable functions in `src/` (no `experiments/run_rq1.py`, no `make_pairs.py` / `calibrate_tau.py` scripts) | One place to run and read RQ1; shields (PNG) and swap scores (CSV, per source) are written as they go, so a killed kernel resumes |
+| 2026-12-09 | PGD-EOT is one of the three main shields (RQ1 and C7), no longer "optional / stretch"; wording in §0, §3.5, §4.1, §4.5, §4.6, §5, §7 updated | Implemented 2026-11-22 and already run at full scale in notebook 03; DF-RAP vs PGD-EOT isolates what ComGAN's learning adds and checks EOLT's ranking |
 | 2026-11-22 | Splits 500 test / 300 validation / rest train (random by identity); targets from test-split photos of other identities | Proposal sizes; train (~26k photos) serves τ calibration now and the purifier later; test photos stay untouched by calibration |
 | 2026-11-22 | Gender / age per identity by majority vote over photos | CelebA `Male` / `Young` are per photo and disagree within a person; per-identity labels keep a person in one group, as ethnicity |
 | 2026-11-22 | τ from 1M matched impostor pairs, uniform over all same-group pairs, pooled; random impostors as sensitivity; configs as JSON (`tau.json`, `rq1.json`) written once | Proposal §4.4; PyYAML not in the env (no new dependency) |
