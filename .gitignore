@@ -27,3 +27,14 @@ env/
 .DS_Store
 .vscode/
 .idea/
+
+# --- LaTeX build files of the report (the PDF is rebuilt from report/main.tex) ---
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/*.fdb_latexmk
+report/*.fls
+report/*.synctex.gz
+report/main.pdf
