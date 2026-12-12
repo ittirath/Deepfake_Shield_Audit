@@ -3,11 +3,11 @@
 #   sbatch slurm/rq2_shields.sbatch          (from the repo root)
 #SBATCH --job-name=rq2-shields
 #SBATCH --account=cs-433
-#SBATCH --partition=gpu
-#SBATCH --qos=normal
+#SBATCH --partition=l40s
+#SBATCH --qos=academic
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
-#SBATCH --mem=24G
+#SBATCH --mem=20G
 #SBATCH --time=24:00:00
 #SBATCH --output=logs/%x-%j.out
 

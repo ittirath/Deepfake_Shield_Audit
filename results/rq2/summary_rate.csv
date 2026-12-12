@@ -1,0 +1,433 @@
+shield,target_set,quality,judge,rate_kind,rate,ci_low,ci_high
+DF-RAP,seen (t_sh),none,ADA,success (s_sh < τ),0.6799999999999999,0.638,0.724
+DF-RAP,seen (t_sh),none,AF,success (s_sh < τ),0.598,0.556,0.6400499999999999
+DF-RAP,seen (t_sh),none,FN,success (s_sh < τ),0.898,0.872,0.924
+DF-RAP,seen (t_sh),95,ADA,success (s_sh < τ),0.78,0.744,0.8200000000000001
+DF-RAP,seen (t_sh),95,AF,success (s_sh < τ),0.724,0.6839999999999999,0.762
+DF-RAP,seen (t_sh),95,FN,success (s_sh < τ),0.928,0.904,0.948
+DF-RAP,seen (t_sh),92,ADA,success (s_sh < τ),0.8180000000000001,0.786,0.85405
+DF-RAP,seen (t_sh),92,AF,success (s_sh < τ),0.782,0.746,0.8180000000000001
+DF-RAP,seen (t_sh),92,FN,success (s_sh < τ),0.954,0.93595,0.972
+DF-RAP,seen (t_sh),90,ADA,success (s_sh < τ),0.8260000000000001,0.792,0.86005
+DF-RAP,seen (t_sh),90,AF,success (s_sh < τ),0.792,0.756,0.8260000000000001
+DF-RAP,seen (t_sh),90,FN,success (s_sh < τ),0.948,0.928,0.968
+DF-RAP,seen (t_sh),85,ADA,success (s_sh < τ),0.804,0.77,0.842
+DF-RAP,seen (t_sh),85,AF,success (s_sh < τ),0.772,0.732,0.806
+DF-RAP,seen (t_sh),85,FN,success (s_sh < τ),0.938,0.918,0.958
+DF-RAP,seen (t_sh),80,ADA,success (s_sh < τ),0.746,0.71,0.788
+DF-RAP,seen (t_sh),80,AF,success (s_sh < τ),0.69,0.648,0.73
+DF-RAP,seen (t_sh),80,FN,success (s_sh < τ),0.922,0.9,0.946
+DF-RAP,seen (t_sh),70,ADA,success (s_sh < τ),0.532,0.492,0.5820000000000001
+DF-RAP,seen (t_sh),70,AF,success (s_sh < τ),0.44199999999999995,0.4,0.488
+DF-RAP,seen (t_sh),70,FN,success (s_sh < τ),0.8220000000000001,0.788,0.856
+DF-RAP,seen (t_sh),50,ADA,success (s_sh < τ),0.254,0.21799999999999997,0.29400000000000004
+DF-RAP,seen (t_sh),50,AF,success (s_sh < τ),0.17200000000000004,0.14200000000000002,0.20599999999999996
+DF-RAP,seen (t_sh),50,FN,success (s_sh < τ),0.6659999999999999,0.6259999999999999,0.708
+DF-RAP,unseen (matched),none,ADA,success (s_sh < τ),0.704,0.6676,0.7376199999999999
+DF-RAP,unseen (matched),none,AF,success (s_sh < τ),0.626,0.59319,0.66081
+DF-RAP,unseen (matched),none,FN,success (s_sh < τ),0.8868,0.8667900000000001,0.9072
+DF-RAP,unseen (matched),95,ADA,success (s_sh < τ),0.7856,0.7532,0.8176100000000001
+DF-RAP,unseen (matched),95,AF,success (s_sh < τ),0.73,0.70038,0.762
+DF-RAP,unseen (matched),95,FN,success (s_sh < τ),0.9176,0.9004,0.9344
+DF-RAP,unseen (matched),92,ADA,success (s_sh < τ),0.8184,0.78879,0.8476
+DF-RAP,unseen (matched),92,AF,success (s_sh < τ),0.7804,0.75239,0.80962
+DF-RAP,unseen (matched),92,FN,success (s_sh < τ),0.9324,0.91679,0.9476
+DF-RAP,unseen (matched),90,ADA,success (s_sh < τ),0.8231999999999999,0.79478,0.85002
+DF-RAP,unseen (matched),90,AF,success (s_sh < τ),0.7867999999999999,0.75838,0.8152
+DF-RAP,unseen (matched),90,FN,success (s_sh < τ),0.9312,0.9144,0.9468
+DF-RAP,unseen (matched),85,ADA,success (s_sh < τ),0.8032,0.77319,0.8324
+DF-RAP,unseen (matched),85,AF,success (s_sh < τ),0.7684,0.7372000000000001,0.79682
+DF-RAP,unseen (matched),85,FN,success (s_sh < τ),0.9212,0.90359,0.938
+DF-RAP,unseen (matched),80,ADA,success (s_sh < τ),0.7428,0.7112,0.77521
+DF-RAP,unseen (matched),80,AF,success (s_sh < τ),0.7128,0.67999,0.7432000000000001
+DF-RAP,unseen (matched),80,FN,success (s_sh < τ),0.8984,0.8776,0.91681
+DF-RAP,unseen (matched),70,ADA,success (s_sh < τ),0.5512,0.51679,0.58721
+DF-RAP,unseen (matched),70,AF,success (s_sh < τ),0.4544,0.41958999999999996,0.49
+DF-RAP,unseen (matched),70,FN,success (s_sh < τ),0.8116,0.78438,0.8384100000000001
+DF-RAP,unseen (matched),50,ADA,success (s_sh < τ),0.2792,0.24518999999999996,0.31079999999999997
+DF-RAP,unseen (matched),50,AF,success (s_sh < τ),0.2208,0.19440000000000002,0.24600999999999998
+DF-RAP,unseen (matched),50,FN,success (s_sh < τ),0.6684,0.6383900000000001,0.69961
+DF-RAP + gauss,seen (t_sh),none,ADA,success (s_sh < τ),0.15600000000000003,0.124,0.18799999999999994
+DF-RAP + gauss,seen (t_sh),none,AF,success (s_sh < τ),0.06999999999999995,0.04995000000000004,0.09199999999999997
+DF-RAP + gauss,seen (t_sh),none,FN,success (s_sh < τ),0.52,0.47795,0.5640000000000001
+DF-RAP + gauss,seen (t_sh),95,ADA,success (s_sh < τ),0.16000000000000003,0.128,0.1920499999999999
+DF-RAP + gauss,seen (t_sh),95,AF,success (s_sh < τ),0.08399999999999996,0.062000000000000055,0.10799999999999998
+DF-RAP + gauss,seen (t_sh),95,FN,success (s_sh < τ),0.53,0.486,0.5740000000000001
+DF-RAP + gauss,seen (t_sh),92,ADA,success (s_sh < τ),0.17200000000000004,0.14,0.20399999999999996
+DF-RAP + gauss,seen (t_sh),92,AF,success (s_sh < τ),0.07999999999999996,0.05795000000000006,0.10199999999999998
+DF-RAP + gauss,seen (t_sh),92,FN,success (s_sh < τ),0.538,0.49395,0.5840500000000001
+DF-RAP + gauss,seen (t_sh),90,ADA,success (s_sh < τ),0.17200000000000004,0.14,0.20399999999999996
+DF-RAP + gauss,seen (t_sh),90,AF,success (s_sh < τ),0.08599999999999997,0.062000000000000055,0.11199999999999999
+DF-RAP + gauss,seen (t_sh),90,FN,success (s_sh < τ),0.538,0.49395,0.5840000000000001
+DF-RAP + gauss,seen (t_sh),85,ADA,success (s_sh < τ),0.17400000000000004,0.14,0.20799999999999996
+DF-RAP + gauss,seen (t_sh),85,AF,success (s_sh < τ),0.08799999999999997,0.06599999999999995,0.11199999999999999
+DF-RAP + gauss,seen (t_sh),85,FN,success (s_sh < τ),0.544,0.5,0.5880000000000001
+DF-RAP + gauss,seen (t_sh),80,ADA,success (s_sh < τ),0.17400000000000004,0.14,0.20799999999999996
+DF-RAP + gauss,seen (t_sh),80,AF,success (s_sh < τ),0.08799999999999997,0.06399999999999995,0.11399999999999999
+DF-RAP + gauss,seen (t_sh),80,FN,success (s_sh < τ),0.554,0.51,0.598
+DF-RAP + gauss,seen (t_sh),70,ADA,success (s_sh < τ),0.15600000000000003,0.124,0.18999999999999995
+DF-RAP + gauss,seen (t_sh),70,AF,success (s_sh < τ),0.07799999999999996,0.05600000000000005,0.09999999999999998
+DF-RAP + gauss,seen (t_sh),70,FN,success (s_sh < τ),0.532,0.49,0.5760000000000001
+DF-RAP + gauss,seen (t_sh),50,ADA,success (s_sh < τ),0.122,0.09399999999999997,0.15200000000000002
+DF-RAP + gauss,seen (t_sh),50,AF,success (s_sh < τ),0.05800000000000005,0.038000000000000034,0.07799999999999996
+DF-RAP + gauss,seen (t_sh),50,FN,success (s_sh < τ),0.504,0.45799999999999996,0.548
+DF-RAP + gauss,unseen (matched),none,ADA,success (s_sh < τ),0.17159999999999997,0.14279000000000003,0.19999999999999996
+DF-RAP + gauss,unseen (matched),none,AF,success (s_sh < τ),0.10999999999999999,0.09119999999999995,0.12680000000000002
+DF-RAP + gauss,unseen (matched),none,FN,success (s_sh < τ),0.5532,0.522,0.5856100000000001
+DF-RAP + gauss,unseen (matched),95,ADA,success (s_sh < τ),0.17679999999999996,0.14800000000000002,0.20481999999999995
+DF-RAP + gauss,unseen (matched),95,AF,success (s_sh < τ),0.118,0.09919999999999995,0.136
+DF-RAP + gauss,unseen (matched),95,FN,success (s_sh < τ),0.5616,0.5295900000000001,0.59321
+DF-RAP + gauss,unseen (matched),92,ADA,success (s_sh < τ),0.18000000000000005,0.15080000000000005,0.20840000000000003
+DF-RAP + gauss,unseen (matched),92,AF,success (s_sh < τ),0.12039999999999995,0.10118999999999996,0.138
+DF-RAP + gauss,unseen (matched),92,FN,success (s_sh < τ),0.5668,0.53479,0.59842
+DF-RAP + gauss,unseen (matched),90,ADA,success (s_sh < τ),0.1804,0.15158999999999995,0.2096
+DF-RAP + gauss,unseen (matched),90,AF,success (s_sh < τ),0.12360000000000004,0.10399999999999998,0.14201
+DF-RAP + gauss,unseen (matched),90,FN,success (s_sh < τ),0.5668,0.5352,0.59883
+DF-RAP + gauss,unseen (matched),85,ADA,success (s_sh < τ),0.18120000000000003,0.1512,0.21001999999999993
+DF-RAP + gauss,unseen (matched),85,AF,success (s_sh < τ),0.12519999999999998,0.10519999999999996,0.14360999999999993
+DF-RAP + gauss,unseen (matched),85,FN,success (s_sh < τ),0.5700000000000001,0.5383899999999999,0.6028100000000001
+DF-RAP + gauss,unseen (matched),80,ADA,success (s_sh < τ),0.18159999999999998,0.1512,0.20961000000000002
+DF-RAP + gauss,unseen (matched),80,AF,success (s_sh < τ),0.126,0.10599999999999998,0.14400000000000002
+DF-RAP + gauss,unseen (matched),80,FN,success (s_sh < τ),0.5711999999999999,0.53919,0.6028
+DF-RAP + gauss,unseen (matched),70,ADA,success (s_sh < τ),0.16679999999999995,0.13880000000000003,0.19400999999999996
+DF-RAP + gauss,unseen (matched),70,AF,success (s_sh < τ),0.11119999999999997,0.09198999999999997,0.12800999999999998
+DF-RAP + gauss,unseen (matched),70,FN,success (s_sh < τ),0.5568,0.52479,0.5880100000000001
+DF-RAP + gauss,unseen (matched),50,ADA,success (s_sh < τ),0.14159999999999995,0.11599,0.16679999999999995
+DF-RAP + gauss,unseen (matched),50,AF,success (s_sh < τ),0.08840000000000003,0.07239000000000002,0.10320999999999995
+DF-RAP + gauss,unseen (matched),50,FN,success (s_sh < τ),0.5252,0.49279000000000006,0.5588
+DF-RAP + jpeg75,seen (t_sh),none,ADA,success (s_sh < τ),0.654,0.61595,0.702
+DF-RAP + jpeg75,seen (t_sh),none,AF,success (s_sh < τ),0.5780000000000001,0.53395,0.622
+DF-RAP + jpeg75,seen (t_sh),none,FN,success (s_sh < τ),0.888,0.86,0.91605
+DF-RAP + jpeg75,seen (t_sh),95,ADA,success (s_sh < τ),0.654,0.61595,0.70005
+DF-RAP + jpeg75,seen (t_sh),95,AF,success (s_sh < τ),0.5900000000000001,0.548,0.634
+DF-RAP + jpeg75,seen (t_sh),95,FN,success (s_sh < τ),0.886,0.858,0.9140000000000001
+DF-RAP + jpeg75,seen (t_sh),92,ADA,success (s_sh < τ),0.6819999999999999,0.642,0.726
+DF-RAP + jpeg75,seen (t_sh),92,AF,success (s_sh < τ),0.62,0.5760000000000001,0.6639999999999999
+DF-RAP + jpeg75,seen (t_sh),92,FN,success (s_sh < τ),0.898,0.872,0.92605
+DF-RAP + jpeg75,seen (t_sh),90,ADA,success (s_sh < τ),0.482,0.43799999999999994,0.532
+DF-RAP + jpeg75,seen (t_sh),90,AF,success (s_sh < τ),0.4,0.358,0.44599999999999995
+DF-RAP + jpeg75,seen (t_sh),90,FN,success (s_sh < τ),0.808,0.774,0.844
+DF-RAP + jpeg75,seen (t_sh),85,ADA,success (s_sh < τ),0.892,0.866,0.92005
+DF-RAP + jpeg75,seen (t_sh),85,AF,success (s_sh < τ),0.864,0.834,0.892
+DF-RAP + jpeg75,seen (t_sh),85,FN,success (s_sh < τ),0.972,0.958,0.986
+DF-RAP + jpeg75,seen (t_sh),80,ADA,success (s_sh < τ),0.8,0.766,0.838
+DF-RAP + jpeg75,seen (t_sh),80,AF,success (s_sh < τ),0.772,0.732,0.808
+DF-RAP + jpeg75,seen (t_sh),80,FN,success (s_sh < τ),0.944,0.924,0.964
+DF-RAP + jpeg75,seen (t_sh),70,ADA,success (s_sh < τ),0.45399999999999996,0.41400000000000003,0.5
+DF-RAP + jpeg75,seen (t_sh),70,AF,success (s_sh < τ),0.358,0.31599999999999995,0.402
+DF-RAP + jpeg75,seen (t_sh),70,FN,success (s_sh < τ),0.798,0.76395,0.83405
+DF-RAP + jpeg75,seen (t_sh),50,ADA,success (s_sh < τ),0.254,0.21599999999999997,0.29200000000000004
+DF-RAP + jpeg75,seen (t_sh),50,AF,success (s_sh < τ),0.16800000000000004,0.138,0.19999999999999996
+DF-RAP + jpeg75,seen (t_sh),50,FN,success (s_sh < τ),0.6679999999999999,0.6259999999999999,0.712
+DF-RAP + jpeg75,unseen (matched),none,ADA,success (s_sh < τ),0.6664,0.63,0.70281
+DF-RAP + jpeg75,unseen (matched),none,AF,success (s_sh < τ),0.6032,0.56799,0.6368100000000001
+DF-RAP + jpeg75,unseen (matched),none,FN,success (s_sh < τ),0.8596,0.8351999999999999,0.88322
+DF-RAP + jpeg75,unseen (matched),95,ADA,success (s_sh < τ),0.6736,0.6376,0.71
+DF-RAP + jpeg75,unseen (matched),95,AF,success (s_sh < τ),0.6064,0.5711999999999999,0.64121
+DF-RAP + jpeg75,unseen (matched),95,FN,success (s_sh < τ),0.8676,0.8452,0.8908
+DF-RAP + jpeg75,unseen (matched),92,ADA,success (s_sh < τ),0.694,0.65919,0.7288
+DF-RAP + jpeg75,unseen (matched),92,AF,success (s_sh < τ),0.6384000000000001,0.60518,0.6716
+DF-RAP + jpeg75,unseen (matched),92,FN,success (s_sh < τ),0.8776,0.8556,0.8992
+DF-RAP + jpeg75,unseen (matched),90,ADA,success (s_sh < τ),0.5116,0.47639000000000004,0.54601
+DF-RAP + jpeg75,unseen (matched),90,AF,success (s_sh < τ),0.4196,0.38519,0.45399999999999996
+DF-RAP + jpeg75,unseen (matched),90,FN,success (s_sh < τ),0.794,0.7652,0.8208099999999999
+DF-RAP + jpeg75,unseen (matched),85,ADA,success (s_sh < τ),0.8952,0.8727900000000001,0.9164100000000001
+DF-RAP + jpeg75,unseen (matched),85,AF,success (s_sh < τ),0.8808,0.85799,0.9024
+DF-RAP + jpeg75,unseen (matched),85,FN,success (s_sh < τ),0.9552,0.94319,0.9672099999999999
+DF-RAP + jpeg75,unseen (matched),80,ADA,success (s_sh < τ),0.8088,0.78079,0.8392
+DF-RAP + jpeg75,unseen (matched),80,AF,success (s_sh < τ),0.7792,0.7492,0.8076
+DF-RAP + jpeg75,unseen (matched),80,FN,success (s_sh < τ),0.9244,0.9068,0.94041
+DF-RAP + jpeg75,unseen (matched),70,ADA,success (s_sh < τ),0.482,0.44599999999999995,0.5152100000000001
+DF-RAP + jpeg75,unseen (matched),70,AF,success (s_sh < τ),0.38680000000000003,0.35358,0.41921
+DF-RAP + jpeg75,unseen (matched),70,FN,success (s_sh < τ),0.7844,0.756,0.8124
+DF-RAP + jpeg75,unseen (matched),50,ADA,success (s_sh < τ),0.2804,0.24638999999999997,0.31320000000000003
+DF-RAP + jpeg75,unseen (matched),50,AF,success (s_sh < τ),0.22040000000000004,0.19398999999999997,0.24560000000000004
+DF-RAP + jpeg75,unseen (matched),50,FN,success (s_sh < τ),0.6716,0.64199,0.7024
+DF-RAP + median,seen (t_sh),none,ADA,success (s_sh < τ),0.17400000000000004,0.14,0.20799999999999996
+DF-RAP + median,seen (t_sh),none,AF,success (s_sh < τ),0.09199999999999997,0.06799999999999995,0.11599999999999999
+DF-RAP + median,seen (t_sh),none,FN,success (s_sh < τ),0.5660000000000001,0.522,0.6120499999999999
+DF-RAP + median,seen (t_sh),95,ADA,success (s_sh < τ),0.15600000000000003,0.124,0.18799999999999994
+DF-RAP + median,seen (t_sh),95,AF,success (s_sh < τ),0.07399999999999995,0.052000000000000046,0.09799999999999998
+DF-RAP + median,seen (t_sh),95,FN,success (s_sh < τ),0.536,0.492,0.5820000000000001
+DF-RAP + median,seen (t_sh),92,ADA,success (s_sh < τ),0.15800000000000003,0.126,0.18999999999999995
+DF-RAP + median,seen (t_sh),92,AF,success (s_sh < τ),0.07599999999999996,0.053950000000000047,0.09999999999999998
+DF-RAP + median,seen (t_sh),92,FN,success (s_sh < τ),0.548,0.506,0.594
+DF-RAP + median,seen (t_sh),90,ADA,success (s_sh < τ),0.15800000000000003,0.126,0.18999999999999995
+DF-RAP + median,seen (t_sh),90,AF,success (s_sh < τ),0.07999999999999996,0.05800000000000005,0.10399999999999998
+DF-RAP + median,seen (t_sh),90,FN,success (s_sh < τ),0.546,0.50395,0.59005
+DF-RAP + median,seen (t_sh),85,ADA,success (s_sh < τ),0.15600000000000003,0.12395,0.18799999999999994
+DF-RAP + median,seen (t_sh),85,AF,success (s_sh < τ),0.07799999999999996,0.05600000000000005,0.10199999999999998
+DF-RAP + median,seen (t_sh),85,FN,success (s_sh < τ),0.544,0.498,0.5880000000000001
+DF-RAP + median,seen (t_sh),80,ADA,success (s_sh < τ),0.16200000000000003,0.128,0.19399999999999995
+DF-RAP + median,seen (t_sh),80,AF,success (s_sh < τ),0.07999999999999996,0.05800000000000005,0.10399999999999998
+DF-RAP + median,seen (t_sh),80,FN,success (s_sh < τ),0.554,0.51,0.598
+DF-RAP + median,seen (t_sh),70,ADA,success (s_sh < τ),0.16200000000000003,0.128,0.1920499999999999
+DF-RAP + median,seen (t_sh),70,AF,success (s_sh < τ),0.08199999999999996,0.06000000000000005,0.10599999999999998
+DF-RAP + median,seen (t_sh),70,FN,success (s_sh < τ),0.548,0.506,0.5920500000000001
+DF-RAP + median,seen (t_sh),50,ADA,success (s_sh < τ),0.15200000000000002,0.12,0.18400000000000005
+DF-RAP + median,seen (t_sh),50,AF,success (s_sh < τ),0.06599999999999995,0.04600000000000004,0.08799999999999997
+DF-RAP + median,seen (t_sh),50,FN,success (s_sh < τ),0.538,0.496,0.5840000000000001
+DF-RAP + median,unseen (matched),none,ADA,success (s_sh < τ),0.1896,0.15999000000000002,0.21800999999999995
+DF-RAP + median,unseen (matched),none,AF,success (s_sh < τ),0.13160000000000005,0.11080000000000001,0.15041
+DF-RAP + median,unseen (matched),none,FN,success (s_sh < τ),0.5800000000000001,0.54839,0.6128
+DF-RAP + median,unseen (matched),95,ADA,success (s_sh < τ),0.17120000000000002,0.14080000000000004,0.19922000000000004
+DF-RAP + median,unseen (matched),95,AF,success (s_sh < τ),0.11439999999999995,0.09560000000000002,0.13240999999999997
+DF-RAP + median,unseen (matched),95,FN,success (s_sh < τ),0.5616,0.5312,0.59241
+DF-RAP + median,unseen (matched),92,ADA,success (s_sh < τ),0.17159999999999997,0.14237999999999998,0.19880999999999996
+DF-RAP + median,unseen (matched),92,AF,success (s_sh < τ),0.11719999999999997,0.09839000000000003,0.13521
+DF-RAP + median,unseen (matched),92,FN,success (s_sh < τ),0.5680000000000001,0.53718,0.6004
+DF-RAP + median,unseen (matched),90,ADA,success (s_sh < τ),0.17200000000000004,0.1432,0.19999999999999996
+DF-RAP + median,unseen (matched),90,AF,success (s_sh < τ),0.11639999999999995,0.09760000000000002,0.13439999999999996
+DF-RAP + median,unseen (matched),90,FN,success (s_sh < τ),0.5611999999999999,0.5299900000000001,0.5932
+DF-RAP + median,unseen (matched),85,ADA,success (s_sh < τ),0.17400000000000004,0.14479000000000003,0.2016
+DF-RAP + median,unseen (matched),85,AF,success (s_sh < τ),0.11760000000000004,0.09840000000000004,0.13560000000000005
+DF-RAP + median,unseen (matched),85,FN,success (s_sh < τ),0.5680000000000001,0.5367999999999999,0.59961
+DF-RAP + median,unseen (matched),80,ADA,success (s_sh < τ),0.1764,0.14639999999999997,0.2036
+DF-RAP + median,unseen (matched),80,AF,success (s_sh < τ),0.122,0.10279,0.14040999999999998
+DF-RAP + median,unseen (matched),80,FN,success (s_sh < τ),0.5644,0.5324,0.5976
+DF-RAP + median,unseen (matched),70,ADA,success (s_sh < τ),0.18600000000000005,0.1552,0.2136
+DF-RAP + median,unseen (matched),70,AF,success (s_sh < τ),0.12360000000000004,0.10360000000000003,0.14321999999999996
+DF-RAP + median,unseen (matched),70,FN,success (s_sh < τ),0.5724,0.54194,0.604
+DF-RAP + median,unseen (matched),50,ADA,success (s_sh < τ),0.16279999999999994,0.1352,0.18921000000000002
+DF-RAP + median,unseen (matched),50,AF,success (s_sh < τ),0.10840000000000005,0.09119999999999995,0.12521
+DF-RAP + median,unseen (matched),50,FN,success (s_sh < τ),0.5544,0.5227999999999999,0.5864
+DF-RAP + purifier,seen (t_sh),none,ADA,success (s_sh < τ),0.038000000000000034,0.02200000000000002,0.05400000000000005
+DF-RAP + purifier,seen (t_sh),none,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+DF-RAP + purifier,seen (t_sh),none,FN,success (s_sh < τ),0.256,0.21799999999999997,0.29400000000000004
+DF-RAP + purifier,seen (t_sh),95,ADA,success (s_sh < τ),0.04200000000000004,0.026000000000000023,0.06000000000000005
+DF-RAP + purifier,seen (t_sh),95,AF,success (s_sh < τ),0.006000000000000005,0.0,0.014000000000000012
+DF-RAP + purifier,seen (t_sh),95,FN,success (s_sh < τ),0.28800000000000003,0.25,0.3280499999999999
+DF-RAP + purifier,seen (t_sh),92,ADA,success (s_sh < τ),0.040000000000000036,0.02200000000000002,0.05600000000000005
+DF-RAP + purifier,seen (t_sh),92,AF,success (s_sh < τ),0.006000000000000005,0.0,0.014000000000000012
+DF-RAP + purifier,seen (t_sh),92,FN,success (s_sh < τ),0.27,0.23199999999999998,0.31000000000000005
+DF-RAP + purifier,seen (t_sh),90,ADA,success (s_sh < τ),0.03600000000000003,0.020000000000000018,0.052000000000000046
+DF-RAP + purifier,seen (t_sh),90,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+DF-RAP + purifier,seen (t_sh),90,FN,success (s_sh < τ),0.28200000000000003,0.244,0.32399999999999995
+DF-RAP + purifier,seen (t_sh),85,ADA,success (s_sh < τ),0.03600000000000003,0.020000000000000018,0.052000000000000046
+DF-RAP + purifier,seen (t_sh),85,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+DF-RAP + purifier,seen (t_sh),85,FN,success (s_sh < τ),0.264,0.22399999999999998,0.30200000000000005
+DF-RAP + purifier,seen (t_sh),80,ADA,success (s_sh < τ),0.03600000000000003,0.020000000000000018,0.052000000000000046
+DF-RAP + purifier,seen (t_sh),80,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+DF-RAP + purifier,seen (t_sh),80,FN,success (s_sh < τ),0.272,0.23399999999999999,0.3140499999999999
+DF-RAP + purifier,seen (t_sh),70,ADA,success (s_sh < τ),0.03600000000000003,0.020000000000000018,0.052000000000000046
+DF-RAP + purifier,seen (t_sh),70,AF,success (s_sh < τ),0.0020000000000000018,0.0,0.006000000000000005
+DF-RAP + purifier,seen (t_sh),70,FN,success (s_sh < τ),0.274,0.236,0.31599999999999995
+DF-RAP + purifier,seen (t_sh),50,ADA,success (s_sh < τ),0.04400000000000004,0.028000000000000025,0.06000000000000005
+DF-RAP + purifier,seen (t_sh),50,AF,success (s_sh < τ),0.006000000000000005,0.0,0.014000000000000012
+DF-RAP + purifier,seen (t_sh),50,FN,success (s_sh < τ),0.256,0.21999999999999997,0.29400000000000004
+DF-RAP + purifier,unseen (matched),none,ADA,success (s_sh < τ),0.045599999999999974,0.031200000000000006,0.06000000000000005
+DF-RAP + purifier,unseen (matched),none,AF,success (s_sh < τ),0.01759999999999995,0.011199999999999988,0.02440999999999997
+DF-RAP + purifier,unseen (matched),none,FN,success (s_sh < τ),0.3328,0.30479999999999996,0.36200999999999994
+DF-RAP + purifier,unseen (matched),95,ADA,success (s_sh < τ),0.05120000000000002,0.03520000000000001,0.06680999999999997
+DF-RAP + purifier,unseen (matched),95,AF,success (s_sh < τ),0.02200000000000002,0.015189999999999993,0.029200000000000004
+DF-RAP + purifier,unseen (matched),95,FN,success (s_sh < τ),0.35,0.32239,0.38040999999999997
+DF-RAP + purifier,unseen (matched),92,ADA,success (s_sh < τ),0.04600000000000004,0.03080000000000005,0.06040000000000001
+DF-RAP + purifier,unseen (matched),92,AF,success (s_sh < τ),0.018399999999999972,0.012399999999999967,0.0252
+DF-RAP + purifier,unseen (matched),92,FN,success (s_sh < τ),0.3328,0.30679999999999996,0.36241000000000007
+DF-RAP + purifier,unseen (matched),90,ADA,success (s_sh < τ),0.04800000000000004,0.032399999999999984,0.06359999999999999
+DF-RAP + purifier,unseen (matched),90,AF,success (s_sh < τ),0.01959999999999995,0.01319999999999999,0.02639999999999998
+DF-RAP + purifier,unseen (matched),90,FN,success (s_sh < τ),0.3356,0.3084,0.36519999999999997
+DF-RAP + purifier,unseen (matched),85,ADA,success (s_sh < τ),0.044399999999999995,0.030000000000000027,0.05880999999999996
+DF-RAP + purifier,unseen (matched),85,AF,success (s_sh < τ),0.019199999999999995,0.012790000000000032,0.027200000000000002
+DF-RAP + purifier,unseen (matched),85,FN,success (s_sh < τ),0.33120000000000005,0.30400000000000005,0.36
+DF-RAP + purifier,unseen (matched),80,ADA,success (s_sh < τ),0.045599999999999974,0.03080000000000005,0.059609999999999976
+DF-RAP + purifier,unseen (matched),80,AF,success (s_sh < τ),0.01959999999999995,0.01319999999999999,0.027200000000000002
+DF-RAP + purifier,unseen (matched),80,FN,success (s_sh < τ),0.3368,0.30920000000000003,0.36640999999999996
+DF-RAP + purifier,unseen (matched),70,ADA,success (s_sh < τ),0.05159999999999998,0.03639999999999999,0.0676
+DF-RAP + purifier,unseen (matched),70,AF,success (s_sh < τ),0.019199999999999995,0.01318999999999999,0.026000000000000023
+DF-RAP + purifier,unseen (matched),70,FN,success (s_sh < τ),0.344,0.31599999999999995,0.37561000000000005
+DF-RAP + purifier,unseen (matched),50,ADA,success (s_sh < τ),0.05120000000000002,0.03600000000000003,0.06641
+DF-RAP + purifier,unseen (matched),50,AF,success (s_sh < τ),0.024399999999999977,0.017199999999999993,0.032399999999999984
+DF-RAP + purifier,unseen (matched),50,FN,success (s_sh < τ),0.344,0.31678,0.37521
+PGD + purifier,seen (t_sh),none,ADA,success (s_sh < τ),0.04600000000000004,0.028000000000000025,0.0640499999999999
+PGD + purifier,seen (t_sh),none,AF,success (s_sh < τ),0.008000000000000007,0.0020000000000000018,0.018000000000000016
+PGD + purifier,seen (t_sh),none,FN,success (s_sh < τ),0.27,0.23199999999999998,0.31000000000000005
+PGD + purifier,seen (t_sh),95,ADA,success (s_sh < τ),0.028000000000000025,0.014000000000000012,0.04200000000000004
+PGD + purifier,seen (t_sh),95,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD + purifier,seen (t_sh),95,FN,success (s_sh < τ),0.26,0.22199999999999998,0.30200000000000005
+PGD + purifier,seen (t_sh),92,ADA,success (s_sh < τ),0.02400000000000002,0.01200000000000001,0.038000000000000034
+PGD + purifier,seen (t_sh),92,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD + purifier,seen (t_sh),92,FN,success (s_sh < τ),0.256,0.21999999999999997,0.29200000000000004
+PGD + purifier,seen (t_sh),90,ADA,success (s_sh < τ),0.02200000000000002,0.010000000000000009,0.03600000000000003
+PGD + purifier,seen (t_sh),90,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD + purifier,seen (t_sh),90,FN,success (s_sh < τ),0.242,0.20794999999999997,0.28
+PGD + purifier,seen (t_sh),85,ADA,success (s_sh < τ),0.028000000000000025,0.014000000000000012,0.04200000000000004
+PGD + purifier,seen (t_sh),85,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD + purifier,seen (t_sh),85,FN,success (s_sh < τ),0.248,0.21199999999999997,0.28600000000000003
+PGD + purifier,seen (t_sh),80,ADA,success (s_sh < τ),0.028000000000000025,0.014000000000000012,0.04200000000000004
+PGD + purifier,seen (t_sh),80,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD + purifier,seen (t_sh),80,FN,success (s_sh < τ),0.25,0.21199999999999997,0.28600000000000003
+PGD + purifier,seen (t_sh),70,ADA,success (s_sh < τ),0.028000000000000025,0.014000000000000012,0.04400000000000004
+PGD + purifier,seen (t_sh),70,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD + purifier,seen (t_sh),70,FN,success (s_sh < τ),0.262,0.22399999999999998,0.30000000000000004
+PGD + purifier,seen (t_sh),50,ADA,success (s_sh < τ),0.03200000000000003,0.018000000000000016,0.04800000000000004
+PGD + purifier,seen (t_sh),50,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD + purifier,seen (t_sh),50,FN,success (s_sh < τ),0.266,0.22799999999999998,0.30400000000000005
+PGD + purifier,unseen (matched),none,ADA,success (s_sh < τ),0.05359999999999998,0.03759999999999997,0.07040000000000002
+PGD + purifier,unseen (matched),none,AF,success (s_sh < τ),0.02200000000000002,0.014800000000000035,0.02959999999999996
+PGD + purifier,unseen (matched),none,FN,success (s_sh < τ),0.3396,0.3116,0.3684199999999999
+PGD + purifier,unseen (matched),95,ADA,success (s_sh < τ),0.04079999999999995,0.027200000000000002,0.054400000000000004
+PGD + purifier,unseen (matched),95,AF,success (s_sh < τ),0.017199999999999993,0.011199999999999988,0.02400000000000002
+PGD + purifier,unseen (matched),95,FN,success (s_sh < τ),0.32720000000000005,0.29999000000000003,0.35640000000000005
+PGD + purifier,unseen (matched),92,ADA,success (s_sh < τ),0.038799999999999946,0.025599999999999956,0.05159999999999998
+PGD + purifier,unseen (matched),92,AF,success (s_sh < τ),0.016800000000000037,0.010800000000000032,0.0232
+PGD + purifier,unseen (matched),92,FN,success (s_sh < τ),0.3196,0.29000000000000004,0.3488
+PGD + purifier,unseen (matched),90,ADA,success (s_sh < τ),0.03920000000000001,0.026000000000000023,0.0524
+PGD + purifier,unseen (matched),90,AF,success (s_sh < τ),0.018000000000000016,0.011600000000000055,0.02520999999999999
+PGD + purifier,unseen (matched),90,FN,success (s_sh < τ),0.31599999999999995,0.28600000000000003,0.34519999999999995
+PGD + purifier,unseen (matched),85,ADA,success (s_sh < τ),0.04159999999999997,0.028000000000000025,0.05479999999999996
+PGD + purifier,unseen (matched),85,AF,success (s_sh < τ),0.01759999999999995,0.010800000000000032,0.025599999999999956
+PGD + purifier,unseen (matched),85,FN,success (s_sh < τ),0.3124,0.2847800000000001,0.3408
+PGD + purifier,unseen (matched),80,ADA,success (s_sh < τ),0.04159999999999997,0.027599999999999958,0.05520000000000003
+PGD + purifier,unseen (matched),80,AF,success (s_sh < τ),0.017199999999999993,0.010800000000000032,0.02400000000000002
+PGD + purifier,unseen (matched),80,FN,success (s_sh < τ),0.3204,0.29279999999999995,0.34842000000000006
+PGD + purifier,unseen (matched),70,ADA,success (s_sh < τ),0.04400000000000004,0.02959999999999996,0.05920000000000003
+PGD + purifier,unseen (matched),70,AF,success (s_sh < τ),0.01959999999999995,0.012800000000000034,0.02639999999999998
+PGD + purifier,unseen (matched),70,FN,success (s_sh < τ),0.31920000000000004,0.29159999999999997,0.348
+PGD + purifier,unseen (matched),50,ADA,success (s_sh < τ),0.043200000000000016,0.028790000000000048,0.05720000000000003
+PGD + purifier,unseen (matched),50,AF,success (s_sh < τ),0.018000000000000016,0.011199999999999988,0.024800000000000044
+PGD + purifier,unseen (matched),50,FN,success (s_sh < τ),0.3304,0.30279999999999996,0.35881
+PGD-EOT + purifier,seen (t_sh),none,ADA,success (s_sh < τ),0.04800000000000004,0.030000000000000027,0.06599999999999995
+PGD-EOT + purifier,seen (t_sh),none,AF,success (s_sh < τ),0.006000000000000005,0.0,0.014000000000000012
+PGD-EOT + purifier,seen (t_sh),none,FN,success (s_sh < τ),0.28200000000000003,0.244,0.31999999999999995
+PGD-EOT + purifier,seen (t_sh),95,ADA,success (s_sh < τ),0.040000000000000036,0.02400000000000002,0.05605
+PGD-EOT + purifier,seen (t_sh),95,AF,success (s_sh < τ),0.006000000000000005,0.0,0.014000000000000012
+PGD-EOT + purifier,seen (t_sh),95,FN,success (s_sh < τ),0.28200000000000003,0.24395,0.32399999999999995
+PGD-EOT + purifier,seen (t_sh),92,ADA,success (s_sh < τ),0.040000000000000036,0.023950000000000027,0.05800000000000005
+PGD-EOT + purifier,seen (t_sh),92,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD-EOT + purifier,seen (t_sh),92,FN,success (s_sh < τ),0.28200000000000003,0.244,0.3200499999999999
+PGD-EOT + purifier,seen (t_sh),90,ADA,success (s_sh < τ),0.038000000000000034,0.02200000000000002,0.05400000000000005
+PGD-EOT + purifier,seen (t_sh),90,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD-EOT + purifier,seen (t_sh),90,FN,success (s_sh < τ),0.276,0.238,0.31599999999999995
+PGD-EOT + purifier,seen (t_sh),85,ADA,success (s_sh < τ),0.03400000000000003,0.018000000000000016,0.050000000000000044
+PGD-EOT + purifier,seen (t_sh),85,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD-EOT + purifier,seen (t_sh),85,FN,success (s_sh < τ),0.268,0.23195,0.30600000000000005
+PGD-EOT + purifier,seen (t_sh),80,ADA,success (s_sh < τ),0.03600000000000003,0.020000000000000018,0.052000000000000046
+PGD-EOT + purifier,seen (t_sh),80,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD-EOT + purifier,seen (t_sh),80,FN,success (s_sh < τ),0.266,0.22995,0.30400000000000005
+PGD-EOT + purifier,seen (t_sh),70,ADA,success (s_sh < τ),0.030000000000000027,0.016000000000000014,0.04600000000000004
+PGD-EOT + purifier,seen (t_sh),70,AF,success (s_sh < τ),0.0020000000000000018,0.0,0.006000000000000005
+PGD-EOT + purifier,seen (t_sh),70,FN,success (s_sh < τ),0.246,0.20999999999999996,0.28400000000000003
+PGD-EOT + purifier,seen (t_sh),50,ADA,success (s_sh < τ),0.03400000000000003,0.01995000000000002,0.050000000000000044
+PGD-EOT + purifier,seen (t_sh),50,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+PGD-EOT + purifier,seen (t_sh),50,FN,success (s_sh < τ),0.262,0.22594999999999998,0.29805
+PGD-EOT + purifier,unseen (matched),none,ADA,success (s_sh < τ),0.05479999999999996,0.03838999999999999,0.07040000000000002
+PGD-EOT + purifier,unseen (matched),none,AF,success (s_sh < τ),0.020000000000000018,0.014000000000000012,0.027200000000000002
+PGD-EOT + purifier,unseen (matched),none,FN,success (s_sh < τ),0.34319999999999995,0.3164,0.3732
+PGD-EOT + purifier,unseen (matched),95,ADA,success (s_sh < τ),0.04920000000000002,0.03400000000000003,0.06399999999999995
+PGD-EOT + purifier,unseen (matched),95,AF,success (s_sh < τ),0.019199999999999995,0.013599999999999945,0.026000000000000023
+PGD-EOT + purifier,unseen (matched),95,FN,success (s_sh < τ),0.3388,0.31159,0.37000999999999995
+PGD-EOT + purifier,unseen (matched),92,ADA,success (s_sh < τ),0.047599999999999976,0.032399999999999984,0.062010000000000044
+PGD-EOT + purifier,unseen (matched),92,AF,success (s_sh < τ),0.01759999999999995,0.01200000000000001,0.024399999999999977
+PGD-EOT + purifier,unseen (matched),92,FN,success (s_sh < τ),0.3284,0.30078999999999995,0.35840000000000005
+PGD-EOT + purifier,unseen (matched),90,ADA,success (s_sh < τ),0.043200000000000016,0.029589999999999964,0.05680999999999996
+PGD-EOT + purifier,unseen (matched),90,AF,success (s_sh < τ),0.01880000000000004,0.012800000000000034,0.025599999999999956
+PGD-EOT + purifier,unseen (matched),90,FN,success (s_sh < τ),0.33120000000000005,0.30437000000000003,0.36119999999999997
+PGD-EOT + purifier,unseen (matched),85,ADA,success (s_sh < τ),0.04239999999999999,0.028000000000000025,0.056400000000000006
+PGD-EOT + purifier,unseen (matched),85,AF,success (s_sh < τ),0.018399999999999972,0.012399999999999967,0.025599999999999956
+PGD-EOT + purifier,unseen (matched),85,FN,success (s_sh < τ),0.32720000000000005,0.30077999999999994,0.35681
+PGD-EOT + purifier,unseen (matched),80,ADA,success (s_sh < τ),0.043200000000000016,0.029589999999999964,0.05800000000000005
+PGD-EOT + purifier,unseen (matched),80,AF,success (s_sh < τ),0.01759999999999995,0.011600000000000055,0.024800000000000044
+PGD-EOT + purifier,unseen (matched),80,FN,success (s_sh < τ),0.3256,0.2984,0.3552099999999999
+PGD-EOT + purifier,unseen (matched),70,ADA,success (s_sh < τ),0.045599999999999974,0.031200000000000006,0.059599999999999986
+PGD-EOT + purifier,unseen (matched),70,AF,success (s_sh < τ),0.017199999999999993,0.011199999999999988,0.02400000000000002
+PGD-EOT + purifier,unseen (matched),70,FN,success (s_sh < τ),0.31920000000000004,0.29239,0.3476
+PGD-EOT + purifier,unseen (matched),50,ADA,success (s_sh < τ),0.04720000000000002,0.03320000000000001,0.061609999999999984
+PGD-EOT + purifier,unseen (matched),50,AF,success (s_sh < τ),0.020000000000000018,0.013589999999999948,0.027599999999999958
+PGD-EOT + purifier,unseen (matched),50,FN,success (s_sh < τ),0.3268,0.2996,0.35640000000000005
+clean,seen (t_sh),none,ADA,clean pass (s_cl ≥ τ),0.976,0.962,0.988
+clean,seen (t_sh),none,AF,clean pass (s_cl ≥ τ),0.996,0.99,1.0
+clean,seen (t_sh),none,FN,clean pass (s_cl ≥ τ),0.742,0.704,0.778
+clean,seen (t_sh),95,ADA,clean pass (s_cl ≥ τ),0.976,0.962,0.988
+clean,seen (t_sh),95,AF,clean pass (s_cl ≥ τ),0.996,0.99,1.0
+clean,seen (t_sh),95,FN,clean pass (s_cl ≥ τ),0.742,0.70395,0.78
+clean,seen (t_sh),92,ADA,clean pass (s_cl ≥ τ),0.972,0.95795,0.986
+clean,seen (t_sh),92,AF,clean pass (s_cl ≥ τ),0.996,0.99,1.0
+clean,seen (t_sh),92,FN,clean pass (s_cl ≥ τ),0.742,0.704,0.778
+clean,seen (t_sh),90,ADA,clean pass (s_cl ≥ τ),0.976,0.962,0.988
+clean,seen (t_sh),90,AF,clean pass (s_cl ≥ τ),0.996,0.99,1.0
+clean,seen (t_sh),90,FN,clean pass (s_cl ≥ τ),0.746,0.706,0.782
+clean,seen (t_sh),85,ADA,clean pass (s_cl ≥ τ),0.976,0.962,0.988
+clean,seen (t_sh),85,AF,clean pass (s_cl ≥ τ),0.996,0.99,1.0
+clean,seen (t_sh),85,FN,clean pass (s_cl ≥ τ),0.748,0.71,0.784
+clean,seen (t_sh),80,ADA,clean pass (s_cl ≥ τ),0.974,0.96,0.988
+clean,seen (t_sh),80,AF,clean pass (s_cl ≥ τ),0.996,0.99,1.0
+clean,seen (t_sh),80,FN,clean pass (s_cl ≥ τ),0.74,0.7,0.776
+clean,seen (t_sh),70,ADA,clean pass (s_cl ≥ τ),0.976,0.962,0.988
+clean,seen (t_sh),70,AF,clean pass (s_cl ≥ τ),0.996,0.99,1.0
+clean,seen (t_sh),70,FN,clean pass (s_cl ≥ τ),0.752,0.714,0.788
+clean,seen (t_sh),50,ADA,clean pass (s_cl ≥ τ),0.978,0.964,0.99
+clean,seen (t_sh),50,AF,clean pass (s_cl ≥ τ),0.996,0.99,1.0
+clean,seen (t_sh),50,FN,clean pass (s_cl ≥ τ),0.748,0.708,0.786
+clean,unseen (matched),none,ADA,clean pass (s_cl ≥ τ),0.962,0.9484,0.9748100000000001
+clean,unseen (matched),none,AF,clean pass (s_cl ≥ τ),0.9836,0.9764,0.99
+clean,unseen (matched),none,FN,clean pass (s_cl ≥ τ),0.6856,0.656,0.71361
+clean,unseen (matched),95,ADA,clean pass (s_cl ≥ τ),0.9616,0.9476,0.9748
+clean,unseen (matched),95,AF,clean pass (s_cl ≥ τ),0.984,0.9772,0.99
+clean,unseen (matched),95,FN,clean pass (s_cl ≥ τ),0.6848,0.65559,0.71161
+clean,unseen (matched),92,ADA,clean pass (s_cl ≥ τ),0.9608,0.9468,0.9744
+clean,unseen (matched),92,AF,clean pass (s_cl ≥ τ),0.9836,0.9768,0.9896100000000001
+clean,unseen (matched),92,FN,clean pass (s_cl ≥ τ),0.6832,0.65359,0.7108
+clean,unseen (matched),90,ADA,clean pass (s_cl ≥ τ),0.9604,0.9464,0.9736
+clean,unseen (matched),90,AF,clean pass (s_cl ≥ τ),0.9832,0.976,0.9892
+clean,unseen (matched),90,FN,clean pass (s_cl ≥ τ),0.68,0.6496,0.708
+clean,unseen (matched),85,ADA,clean pass (s_cl ≥ τ),0.9644,0.95239,0.9768
+clean,unseen (matched),85,AF,clean pass (s_cl ≥ τ),0.982,0.9748000000000001,0.9884
+clean,unseen (matched),85,FN,clean pass (s_cl ≥ τ),0.684,0.65478,0.7120099999999999
+clean,unseen (matched),80,ADA,clean pass (s_cl ≥ τ),0.9616,0.9488,0.9748
+clean,unseen (matched),80,AF,clean pass (s_cl ≥ τ),0.9816,0.9739899999999999,0.9884
+clean,unseen (matched),80,FN,clean pass (s_cl ≥ τ),0.6824,0.652,0.7092
+clean,unseen (matched),70,ADA,clean pass (s_cl ≥ τ),0.9636,0.95079,0.9764
+clean,unseen (matched),70,AF,clean pass (s_cl ≥ τ),0.9816,0.9744,0.9880099999999999
+clean,unseen (matched),70,FN,clean pass (s_cl ≥ τ),0.6836,0.6552,0.7128000000000001
+clean,unseen (matched),50,ADA,clean pass (s_cl ≥ τ),0.964,0.9508,0.9768
+clean,unseen (matched),50,AF,clean pass (s_cl ≥ τ),0.9824,0.9752,0.98841
+clean,unseen (matched),50,FN,clean pass (s_cl ≥ τ),0.6836,0.6552,0.71161
+clean + purifier,seen (t_sh),none,ADA,success (s_sh < τ),0.02400000000000002,0.01200000000000001,0.038000000000000034
+clean + purifier,seen (t_sh),none,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+clean + purifier,seen (t_sh),none,FN,success (s_sh < τ),0.254,0.21799999999999997,0.29205
+clean + purifier,seen (t_sh),95,ADA,success (s_sh < τ),0.02400000000000002,0.01200000000000001,0.038000000000000034
+clean + purifier,seen (t_sh),95,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+clean + purifier,seen (t_sh),95,FN,success (s_sh < τ),0.248,0.21199999999999997,0.28600000000000003
+clean + purifier,seen (t_sh),92,ADA,success (s_sh < τ),0.02200000000000002,0.010000000000000009,0.03600000000000003
+clean + purifier,seen (t_sh),92,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+clean + purifier,seen (t_sh),92,FN,success (s_sh < τ),0.25,0.21594999999999998,0.29000000000000004
+clean + purifier,seen (t_sh),90,ADA,success (s_sh < τ),0.02200000000000002,0.010000000000000009,0.03600000000000003
+clean + purifier,seen (t_sh),90,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+clean + purifier,seen (t_sh),90,FN,success (s_sh < τ),0.254,0.21799999999999997,0.29400000000000004
+clean + purifier,seen (t_sh),85,ADA,success (s_sh < τ),0.02200000000000002,0.010000000000000009,0.03600000000000003
+clean + purifier,seen (t_sh),85,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+clean + purifier,seen (t_sh),85,FN,success (s_sh < τ),0.248,0.21199999999999997,0.28600000000000003
+clean + purifier,seen (t_sh),80,ADA,success (s_sh < τ),0.026000000000000023,0.014000000000000012,0.040000000000000036
+clean + purifier,seen (t_sh),80,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+clean + purifier,seen (t_sh),80,FN,success (s_sh < τ),0.252,0.21599999999999997,0.29005
+clean + purifier,seen (t_sh),70,ADA,success (s_sh < τ),0.02200000000000002,0.010000000000000009,0.03600000000000003
+clean + purifier,seen (t_sh),70,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+clean + purifier,seen (t_sh),70,FN,success (s_sh < τ),0.248,0.20999999999999996,0.28604999999999997
+clean + purifier,seen (t_sh),50,ADA,success (s_sh < τ),0.026000000000000023,0.01200000000000001,0.04004999999999999
+clean + purifier,seen (t_sh),50,AF,success (s_sh < τ),0.0040000000000000036,0.0,0.010000000000000009
+clean + purifier,seen (t_sh),50,FN,success (s_sh < τ),0.248,0.21194999999999997,0.28800000000000003
+clean + purifier,unseen (matched),none,ADA,success (s_sh < τ),0.038000000000000034,0.024800000000000044,0.05159999999999998
+clean + purifier,unseen (matched),none,AF,success (s_sh < τ),0.01639999999999997,0.010399999999999965,0.0232
+clean + purifier,unseen (matched),none,FN,success (s_sh < τ),0.3124,0.28439,0.34201
+clean + purifier,unseen (matched),95,ADA,success (s_sh < τ),0.03600000000000003,0.0232,0.050000000000000044
+clean + purifier,unseen (matched),95,AF,success (s_sh < τ),0.01639999999999997,0.010000000000000009,0.023599999999999954
+clean + purifier,unseen (matched),95,FN,success (s_sh < τ),0.31279999999999997,0.2852,0.34281
+clean + purifier,unseen (matched),92,ADA,success (s_sh < τ),0.036800000000000055,0.023599999999999954,0.050000000000000044
+clean + purifier,unseen (matched),92,AF,success (s_sh < τ),0.017199999999999993,0.010800000000000032,0.02440999999999997
+clean + purifier,unseen (matched),92,FN,success (s_sh < τ),0.3116,0.2852,0.3416
+clean + purifier,unseen (matched),90,ADA,success (s_sh < τ),0.03720000000000001,0.024399999999999977,0.0504
+clean + purifier,unseen (matched),90,AF,success (s_sh < τ),0.01759999999999995,0.011199999999999988,0.0252
+clean + purifier,unseen (matched),90,FN,success (s_sh < τ),0.31320000000000003,0.28600000000000003,0.34242
+clean + purifier,unseen (matched),85,ADA,success (s_sh < τ),0.035599999999999965,0.0232,0.0484
+clean + purifier,unseen (matched),85,AF,success (s_sh < τ),0.018000000000000016,0.011600000000000055,0.025599999999999956
+clean + purifier,unseen (matched),85,FN,success (s_sh < τ),0.3136,0.28558999999999996,0.3436
+clean + purifier,unseen (matched),80,ADA,success (s_sh < τ),0.03520000000000001,0.022800000000000042,0.047599999999999976
+clean + purifier,unseen (matched),80,AF,success (s_sh < τ),0.018399999999999972,0.01200000000000001,0.02639999999999998
+clean + purifier,unseen (matched),80,FN,success (s_sh < τ),0.31520000000000004,0.28879999999999995,0.3436
+clean + purifier,unseen (matched),70,ADA,success (s_sh < τ),0.036800000000000055,0.02399000000000002,0.04959999999999998
+clean + purifier,unseen (matched),70,AF,success (s_sh < τ),0.01759999999999995,0.011199999999999988,0.0252
+clean + purifier,unseen (matched),70,FN,success (s_sh < τ),0.31479999999999997,0.28679000000000004,0.3432099999999999
+clean + purifier,unseen (matched),50,ADA,success (s_sh < τ),0.03400000000000003,0.02200000000000002,0.04679999999999995
+clean + purifier,unseen (matched),50,AF,success (s_sh < τ),0.01639999999999997,0.010000000000000009,0.023609999999999947
+clean + purifier,unseen (matched),50,FN,success (s_sh < τ),0.3136,0.28600000000000003,0.34201

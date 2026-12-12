@@ -4,11 +4,11 @@
 #   sbatch --export=ALL,ARGS="--run smoke --epochs 1 --limit 200" slurm/rq2_train.sbatch
 #SBATCH --job-name=rq2-train
 #SBATCH --account=cs-433
-#SBATCH --partition=gpu
-#SBATCH --qos=normal
+#SBATCH --partition=l40s
+#SBATCH --qos=academic
 #SBATCH --gres=gpu:1
-#SBATCH --cpus-per-task=10
-#SBATCH --mem=48G
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40G
 #SBATCH --time=24:00:00
 #SBATCH --output=logs/%x-%j.out
 
