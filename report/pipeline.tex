@@ -1,0 +1,73 @@
+% Pipeline diagram of the report (hand-written TikZ, \input from main.tex; needs \usetikzlibrary{arrows.meta}).
+% Top lane: setup, done once. Bottom lane: evaluation of every (source, target) pair at every JPEG quality q, for the
+% shielded source (upper row) and the unprotected reference (lower row). The purifier (dashed) is RQ2 only.
+% The transformation T inside the shield box is explained in the figure caption.
+\begin{tikzpicture}[x=1cm, y=1cm, font=\scriptsize,
+  box/.style={draw=black!65, rounded corners=1pt, align=center, inner sep=2pt, minimum height=0.85cm,
+              text width=#1, fill=white},
+  box/.default=1.6cm,
+  data/.style={box=#1, rounded corners=5pt, fill=blue!5, draw=blue!40!black!55},
+  data/.default=1.4cm,
+  keep/.style={box=#1, draw=orange!75!black, line width=0.8pt},
+  rqtwo/.style={box=#1, dashed, draw=red!60!black, fill=red!4},
+  arr/.style={-{Stealth[length=4pt]}, black!65, line width=0.5pt},
+  lbl/.style={font=\scriptsize\itshape, text=black!65, inner sep=1pt},
+  lane/.style={fill=black!4, draw=none, rounded corners=4pt},
+  title/.style={font=\scriptsize\bfseries, text=black!75, anchor=north west, inner sep=2pt}]
+
+  % ---------- lanes ----------
+  \fill[lane] (0, 4.15) rectangle (17, 6.25);
+  \node[title] at (0.05, 6.25) {Setup (once)};
+  \fill[lane] (0, 0.3) rectangle (17, 4.0);
+  \node[title] at (0.05, 4.0) {Evaluation (every pair, $q$, shield)};
+
+  % ---------- setup ----------
+  \node[data=2.1cm] (hq)  at (1.2, 5.05)  {CelebA-HQ\\30,000 images\\$256 \times 256$};
+  \node[box=3.3cm]  (lab) at (4.4, 5.05)  {Labels per identity\\gender, age (CelebA)\\ethnicity (FairFace)};
+  \node[box=2.2cm]  (spl) at (7.6, 5.05)  {Split by identity\\test 500 $\cdot$ val.\ 300\\train 5,383};
+  \node[keep=2.9cm] (prs) at (11.0, 5.05) {3,000 pairs\\source + $t_{sh}$ +\\5 matched targets};
+  \node[keep=3.2cm] (cal) at (14.95, 5.05) {$\tau$, $\bar s_{imp}$ per judge\\1M matched impostors\\(training photos)};
+  \draw[arr] (hq) -- (lab);
+  \draw[arr] (lab) -- (spl);
+  \draw[arr] (spl) -- node[lbl, above] {test} (prs);
+  \draw[arr] (spl.north) |- ++(0, 0.3) -| node[lbl, above, pos=0.25] {train} (cal.north);
+
+  % ---------- protected row ----------
+  \node[data]       (x)   at (0.925, 2.95) {source $x$};
+  \node[box=2.6cm]  (sh)  at (3.525, 2.95) {Shield $\delta$ (PGD)\\through $T$ + SimSwap\\$\epsilon = 0.05$, 10 steps};
+  \node[box=1.8cm]  (jp1) at (6.425, 2.95) {JPEG$_q$\\(Pillow, 4:2:0)};
+  \node[rqtwo=1.5cm] (pu) at (8.675, 2.95) {Purifier $P_\phi$\\(RQ2 only)};
+  \node[box=1.3cm]  (ss1) at (10.675, 2.95) {SimSwap\\$S(\cdot, t)$};
+  \node[box=1.8cm]  (j1)  at (12.925, 2.95) {Judges $f$\\FaceNet, AdaFace,\\ArcFace};
+  \draw[arr] (x) -- (sh);
+  \draw[arr] (sh) -- node[lbl, above] {$x{+}\delta$} (jp1);
+  \draw[arr, dashed] (jp1) -- (pu);
+  \draw[arr, dashed] (pu) -- (ss1);
+  \draw[arr] (jp1.north east) to[bend left=22] node[lbl, above] {RQ1: no purifier} (ss1.north west);
+  \draw[arr] (ss1) -- node[lbl, above] {$sw_{sh}$} (j1);
+
+  % shield target
+  \node[data=1.5cm, minimum height=0.5cm] (tsh) at (3.525, 1.75) {$t_{sh}$ (fixed)};
+  \node[lbl] at (6.425, 2.15) {$q$: none, 95, \dots, 50};
+  \draw[arr, dashed] (tsh) -- node[lbl, left] {optimised against} (sh);
+
+  % ---------- unprotected reference row ----------
+  \node[box=1.8cm]  (jp2) at (6.425, 0.95) {JPEG$_q$\\(same $q$)};
+  \node[box=1.3cm]  (ss2) at (10.675, 0.95) {SimSwap\\$S(\cdot, t)$};
+  \node[box=1.8cm]  (j2)  at (12.925, 0.95) {Judges $f$};
+  \draw[arr] (x.south) |- node[lbl, below, pos=0.75] {no shield} (jp2.west);
+  \draw[arr] (jp2) -- (ss2);
+  \draw[arr] (ss2) -- node[lbl, above] {$sw_{cl}$} (j2);
+
+  % target between the rows
+  \node[data=1.4cm, minimum height=0.5cm] (t) at (10.675, 1.95) {target $t$};
+  \draw[arr] (t) -- (ss1);
+  \draw[arr] (t) -- (ss2);
+  \node[lbl, align=center] at (12.925, 1.95) {cos to $f(x)$};
+
+  % ---------- metrics ----------
+  \node[keep=2.0cm] (m) at (15.675, 1.95) {PI$'$ and success\\rate, 95\% CI\\over sources};
+  \draw[arr] (j1.east) -- node[lbl, above] {$s_{sh}$} ++(0.4, 0) |- ([yshift=2mm]m.west);
+  \draw[arr] (j2.east) -- node[lbl, below] {$s_{cl}$} ++(0.4, 0) |- ([yshift=-2mm]m.west);
+  \draw[arr] (cal.south) -- (m.north);
+\end{tikzpicture}

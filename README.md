@@ -169,3 +169,22 @@ x, t = api.load_source("data/celebahq_256/00000.png"), api.load_target(api.T_SH)
 x_adv = api.shield(x, t, simG, ComG, ComG_woj, comgan=True, seed=0)    # DF-RAP; comgan=False → plain PGD
 sw = api.swap(x_adv, t, simG)
 ```
+
+## Third-party code, models and data (please cite)
+
+We build on the repositories, models and datasets below. Each row gives the citation its authors ask for (from their
+README or project page); the BibTeX of every entry is in [report/references.bib](report/references.bib), under the key shown.
+
+| What | Used for | Source | Cite | Licence / terms |
+|---|---|---|---|---|
+| **DF-RAP** (code + ComGAN weights) | The audited shield; also ships SimSwap, ArcFace and DiffJPEG | [ZOMIN28/DF_RAP](https://github.com/ZOMIN28/DF_RAP) @ `14eb38f` | Qu et al., *DF-RAP: A Robust Adversarial Perturbation for Defending against Deepfakes in Real-World Social Network Scenarios*, IEEE TIFS 19, 2024 (`qu2024dfrap`) | CC BY-NC-SA 4.0, academic research only |
+| **SimSwap** (224 "people" checkpoint, via DF_RAP) | The face-swapper under attack | [neuralchen/SimSwap](https://github.com/neuralchen/SimSwap) | Chen et al., *SimSwap: An Efficient Framework For High Fidelity Face Swapping*, ACM MM 2020 (`chen2020simswap`) | see the SimSwap repo |
+| **ArcFace** (SimSwap's identity encoder) | Optimistic judge | via DF_RAP / SimSwap; [deepinsight/insightface](https://github.com/deepinsight/insightface) | Deng et al., *ArcFace: Additive Angular Margin Loss for Deep Face Recognition*, CVPR 2019 (`deng2019arcface`) | see the insightface repo |
+| **DiffJPEG** (vendored in DF_RAP) | Differentiable JPEG inside ComGAN and the PGD-EOT shield | [mlomnitz/DiffJPEG](https://github.com/mlomnitz/DiffJPEG) | The repo (`diffjpegcode`) and the paper it is based on: Shin and Song, *JPEG-resistant Adversarial Images*, NIPS 2017 MLSec workshop (`shin2017jpeg`) | see the DiffJPEG repo |
+| **AdaFace** IR-101 WebFace12M | Second independent judge (`net.py` only) | [mk-minchul/AdaFace](https://github.com/mk-minchul/AdaFace) @ `c60eaa7` | Kim, Jain, Liu, *AdaFace: Quality Adaptive Margin for Face Recognition*, CVPR 2022 (`kim2022adaface`) | MIT |
+| **FaceNet** (`facenet-pytorch==2.5.3`, `vggface2` weights) | Main judge | [timesler/facenet-pytorch](https://github.com/timesler/facenet-pytorch) (`esler2019facenetpytorch`); weights ported from [davidsandberg/facenet](https://github.com/davidsandberg/facenet) (`sandberg2018facenet`) | The repo's references: Schroff et al., *FaceNet*, CVPR 2015 (`schroff2015facenet`); Cao et al., *VGGFace2*, FG 2018 (`cao2018vggface2`) | MIT (facenet-pytorch) |
+| **FairFace** (4- and 7-class ResNet-34) | Ethnicity labels for matched pairs (weights deleted after labelling) | [dchen236/FairFace](https://github.com/dchen236/FairFace) @ `74b4f93`, weights from [joojs/fairface](https://github.com/joojs/fairface) | Kärkkäinen and Joo, *FairFace: Face Attribute Dataset for Balanced Race, Gender, and Age for Bias Measurement and Mitigation*, WACV 2021 (`karkkainen2021fairface`) | CC BY 4.0 |
+| **CelebA-HQ** (CelebAMask-HQ release) | Source and target images | [switchablenorms/CelebAMask-HQ](https://github.com/switchablenorms/CelebAMask-HQ) | Lee et al., *MaskGAN: Towards Diverse and Interactive Facial Image Manipulation*, CVPR 2020 (`lee2020maskgan`); Karras et al., *Progressive Growing of GANs*, ICLR 2018 (`karras2018progressive`) | Non-commercial research and education only |
+| **CelebA** annotations (identities, `Male`, `Young`) | Identity-disjoint splits, gender and age | [CelebA project page](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) | Liu et al., *Deep Learning Face Attributes in the Wild*, ICCV 2015 (`liu2015celeba`) | Non-commercial research only |
+| **LPIPS** (`lpips==0.1.4`, AlexNet, LPIPS v0.1) | Shield visibility; purifier loss | [richzhang/PerceptualSimilarity](https://github.com/richzhang/PerceptualSimilarity) | Zhang et al., *The Unreasonable Effectiveness of Deep Features as a Perceptual Metric*, CVPR 2018 (`zhang2018lpips`) | BSD-2-Clause |
+| **Pillow** 8.4.0 | Evaluation JPEG (4:2:0) | [python-pillow/Pillow](https://github.com/python-pillow/Pillow) | `pillow` (no official citation) | HPND |

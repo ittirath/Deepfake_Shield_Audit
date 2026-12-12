@@ -1,26 +1,53 @@
-% Bibliography of the report. Checked 2026-12-10:
+% Bibliography of the report. Checked 2026-12-10/12:
+%   [repo]  = the citation the code/dataset's own README or project page asks for
 %   [pdf]   = against the local PDF (~/Downloads/ml/papers/)
 %   [arxiv] = authors (and venue note) against the arXiv abstract page
-%   [mem]   = not checked online (DBLP/CVF were unreachable); standard references, verify before submission
-% Page numbers are given only where they were checked. Names in titles are braced so BibTeX keeps their case.
+%   [mem]   = not checked online; standard reference, verify before submission
+% Page numbers only where a source gave them. Names in titles are braced so BibTeX keeps their case.
+% BibTeX does not allow % comments inside an entry: keep them on the line above.
+% Only cited entries are printed (no \nocite{*}), so unused RQ2 entries below cost nothing.
 
-% ---------- Audited system ----------
-% [pdf]
+% ---------- Audited system and the code it ships ----------
+% [repo] external/DF_RAP/README.md (title case fixed: Google Scholar's "Df-rap")
 @article{qu2024dfrap,
-  author  = {Qu, Zuomin and Xi, Zuping and Lu, Wei and Luo, Xiangyang and Wang, Qian and Li, Bin},
-  title   = {{DF-RAP}: A Robust Adversarial Perturbation for Defending against Deepfakes in Real-World Social Network Scenarios},
-  journal = {IEEE Transactions on Information Forensics and Security},
-  volume  = {19},
-  pages   = {3943--3957},
-  year    = {2024}
+  author    = {Qu, Zuomin and Xi, Zuping and Lu, Wei and Luo, Xiangyang and Wang, Qian and Li, Bin},
+  title     = {{DF-RAP}: A Robust Adversarial Perturbation for Defending against Deepfakes in Real-World Social Network Scenarios},
+  journal   = {IEEE Transactions on Information Forensics and Security},
+  volume    = {19},
+  pages     = {3943--3957},
+  year      = {2024},
+  publisher = {IEEE}
 }
 
-% [arxiv] DOI 10.1145/3394171.3413630
+% [repo] code and weights used as released (SimSwap 224 "people" checkpoint and ComGAN included), commit 14eb38f
+@misc{dfrapcode,
+  author       = {Qu, Zuomin},
+  title        = {{DF\_RAP}: official implementation of {DF-RAP}},
+  howpublished = {\url{https://github.com/ZOMIN28/DF_RAP}, commit 14eb38f}
+}
+
+% [repo] neuralchen/SimSwap README, "To cite our papers" (DBLP:conf/mm/ChenCNG20)
 @inproceedings{chen2020simswap,
   author    = {Chen, Renwang and Chen, Xuanhong and Ni, Bingbing and Ge, Yanhao},
-  title     = {{SimSwap}: An Efficient Framework for High Fidelity Face Swapping},
-  booktitle = {Proceedings of the 28th ACM International Conference on Multimedia (ACM MM)},
+  title     = {{SimSwap}: An Efficient Framework For High Fidelity Face Swapping},
+  booktitle = {{MM} '20: The 28th {ACM} International Conference on Multimedia},
   year      = {2020}
+}
+
+% [repo] mlomnitz/DiffJPEG README names this paper as its basis; title/authors from the PDF and the NIPS 2017 MLSec
+% workshop page (https://machine-learning-and-security.github.io/)
+@inproceedings{shin2017jpeg,
+  author    = {Shin, Richard and Song, Dawn},
+  title     = {{JPEG}-resistant Adversarial Images},
+  booktitle = {NIPS 2017 Workshop on Machine Learning and Computer Security},
+  year      = {2017}
+}
+
+% [repo] DiffJPEG, vendored inside DF_RAP and used for PGD-EOT; the README gives no BibTeX
+@misc{diffjpegcode,
+  author       = {Lomnitz, Michael},
+  title        = {{DiffJPEG}: A {PyTorch} implementation of differentiable {JPEG} compression},
+  howpublished = {\url{https://github.com/mlomnitz/DiffJPEG}}
 }
 
 % ---------- Other protective perturbations ----------
@@ -30,33 +57,6 @@
   title   = {Towards Robust Protective Perturbation against {DeepFake} Face Swapping},
   journal = {arXiv preprint arXiv:2512.07228},
   year    = {2025}
-}
-
-% [pdf]
-@article{huang2025disruptive,
-  author  = {Huang, Mengxiao and Shu, Minglei and Zhou, Shuwang and Liu, Zhaoyang},
-  title   = {Disruptive Attacks on Face Swapping via Low-Frequency Perceptual Perturbations},
-  journal = {arXiv preprint arXiv:2508.20595},
-  year    = {2025}
-}
-
-% [pdf] 12 pages from p. 5161
-@article{feng2026dctsap,
-  author  = {Feng, Yixiang and Huang, Fangjun},
-  title   = {Compression-Resistant Adversarial Perturbation for Real-World Proactive Defense Against Deepfakes},
-  journal = {IEEE Transactions on Circuits and Systems for Video Technology},
-  volume  = {36},
-  number  = {4},
-  pages   = {5161--5172},
-  year    = {2026}
-}
-
-% [arxiv] authors; ICCV 2025 not confirmed online (arXiv 2503.18678)
-@inproceedings{wang2025nullswap,
-  author    = {Wang, Tianyi and Cheng, Harry and Zhang, Xiao and Wang, Yinglong},
-  title     = {{NullSwap}: Proactive Identity Cloaking Against Deepfake Face Swapping},
-  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
-  year      = {2025}
 }
 
 % ---------- Adversarial optimisation ----------
@@ -77,7 +77,7 @@
 }
 
 % ---------- Data ----------
-% [arxiv]
+% [arxiv] CelebA-HQ
 @inproceedings{karras2018progressive,
   author    = {Karras, Tero and Aila, Timo and Laine, Samuli and Lehtinen, Jaakko},
   title     = {Progressive Growing of {GANs} for Improved Quality, Stability, and Variation},
@@ -85,32 +85,34 @@
   year      = {2018}
 }
 
-% [arxiv] CelebAMask-HQ
+% [repo] switchablenorms/CelebAMask-HQ README, "License and Citation" (non-commercial research use only)
 @inproceedings{lee2020maskgan,
   author    = {Lee, Cheng-Han and Liu, Ziwei and Wu, Lingyun and Luo, Ping},
   title     = {{MaskGAN}: Towards Diverse and Interactive Facial Image Manipulation},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
   year      = {2020}
 }
 
-% [mem]
+% [repo] CelebA project page (identity and attribute annotations; non-commercial research use only)
 @inproceedings{liu2015celeba,
   author    = {Liu, Ziwei and Luo, Ping and Wang, Xiaogang and Tang, Xiaoou},
   title     = {Deep Learning Face Attributes in the Wild},
-  booktitle = {Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  booktitle = {Proceedings of International Conference on Computer Vision (ICCV)},
+  month     = {December},
   year      = {2015}
 }
 
-% [arxiv] authors and title; WACV 2021 [mem]
+% [repo] dchen236/FairFace and joojs/fairface READMEs ("If you use our dataset or model in your paper, please cite")
 @inproceedings{karkkainen2021fairface,
   author    = {K{\"a}rkk{\"a}inen, Kimmo and Joo, Jungseock},
-  title     = {{FairFace}: Face Attribute Dataset for Balanced Race, Gender, and Age},
+  title     = {{FairFace}: Face Attribute Dataset for Balanced Race, Gender, and Age for Bias Measurement and Mitigation},
   booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  pages     = {1548--1558},
   year      = {2021}
 }
 
 % ---------- Judges (face recognisers) ----------
-% [mem]
+% [repo] listed in the facenet-pytorch README "References" (the README gives no BibTeX); published at CVPR 2015
 @inproceedings{schroff2015facenet,
   author    = {Schroff, Florian and Kalenichenko, Dmitry and Philbin, James},
   title     = {{FaceNet}: A Unified Embedding for Face Recognition and Clustering},
@@ -118,7 +120,7 @@
   year      = {2015}
 }
 
-% [mem] training set of the facenet-pytorch weights
+% [repo] listed in the facenet-pytorch README "References" (training set of the vggface2 weights we use)
 @inproceedings{cao2018vggface2,
   author    = {Cao, Qiong and Shen, Li and Xie, Weidi and Parkhi, Omkar M. and Zisserman, Andrew},
   title     = {{VGGFace2}: A Dataset for Recognising Faces across Pose and Age},
@@ -126,15 +128,21 @@
   year      = {2018}
 }
 
-% [mem]
+% [repo] the package we use (pinned 2.5.3)
 @misc{esler2019facenetpytorch,
   author       = {Esler, Tim},
   title        = {facenet-pytorch: Face Recognition Using {PyTorch}},
-  year         = {2019},
   howpublished = {\url{https://github.com/timesler/facenet-pytorch}, version 2.5.3}
 }
 
-% [arxiv] CVPR 2022 (oral)
+% [repo] facenet-pytorch README reference 1: its pretrained weights are ported from this TensorFlow repository
+@misc{sandberg2018facenet,
+  author       = {Sandberg, David},
+  title        = {facenet: Face recognition using {TensorFlow}},
+  howpublished = {\url{https://github.com/davidsandberg/facenet}}
+}
+
+% [repo] external/AdaFace/README.md (MIT licence); we use net.py at commit c60eaa7 and the IR-101 WebFace12M weights
 @inproceedings{kim2022adaface,
   author    = {Kim, Minchul and Jain, Anil K. and Liu, Xiaoming},
   title     = {{AdaFace}: Quality Adaptive Margin for Face Recognition},
@@ -142,7 +150,7 @@
   year      = {2022}
 }
 
-% [mem] CVPR author list (arXiv v4 is the later TPAMI version)
+% [repo] deepinsight/insightface README, "Citation" (SimSwap's identity encoder is an ArcFace model)
 @inproceedings{deng2019arcface,
   author    = {Deng, Jiankang and Guo, Jia and Xue, Niannan and Zafeiriou, Stefanos},
   title     = {{ArcFace}: Additive Angular Margin Loss for Deep Face Recognition},
@@ -150,12 +158,20 @@
   year      = {2019}
 }
 
-% [mem]
+% ---------- Image quality and compression libraries ----------
+% [repo] richzhang/PerceptualSimilarity README, "Citation" (asks to state the version: lpips 0.1.4 = LPIPS v0.1)
 @inproceedings{zhang2018lpips,
   author    = {Zhang, Richard and Isola, Phillip and Efros, Alexei A. and Shechtman, Eli and Wang, Oliver},
   title     = {The Unreasonable Effectiveness of Deep Features as a Perceptual Metric},
   booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
   year      = {2018}
+}
+
+% [mem] Pillow gives no official citation; our JPEG encoder (version matters: encoders differ)
+@misc{pillow,
+  author       = {Clark, Alex and contributors},
+  title        = {Pillow ({PIL} Fork)},
+  howpublished = {\url{https://python-pillow.org}, version 8.4.0}
 }
 
 % ---------- Purification (RQ2) ----------

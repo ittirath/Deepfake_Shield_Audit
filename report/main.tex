@@ -9,6 +9,9 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{figs/}}
@@ -28,15 +31,15 @@
 \newcommand{\jpeg}{\mathrm{JPEG}}
 
 % ---------- Title ----------
-\title{Breaking the Shield: How Much Anti-Deepfake Protection\\Survives Compression and Purification?}
+\title{How Safe Is Your Selfie? Auditing DF-RAP Shield Robustness Against Face-Swap Deepfakes After Social-Media Compression}
 \author{
-  \todo{Author 1} \\ EPFL \\ \texttt{\todo{first.last@epfl.ch}}
+  Ittirath WIWATWANONT
   \and
-  \todo{Author 2} \\ EPFL \\ \texttt{\todo{first.last@epfl.ch}}
+  Mercy EZE
   \and
-  \todo{Author 3} \\ EPFL \\ \texttt{\todo{first.last@epfl.ch}}
+  Chiara CANDIOTTI
 }
-\date{}
+\date{December, 17th 2026}
 
 \begin{document}
 
@@ -50,8 +53,9 @@ compression social networks apply, by optimising them through a learned model of
 against the SimSwap face-swapper from the attacker's side, on 3,000 demographically matched source--target pairs
 scored by three calibrated face recognisers. (RQ1) Real JPEG compression breaks a plain adversarial shield at
 platform-like quality but not DF-RAP, whose protection also carries over to unseen targets. That protection is
-partial, however: about half of the identity still transfers, one protected swap in five still passes face
-verification, and a plain differentiable-JPEG ablation matches DF-RAP. (RQ2) \todo{one or two sentences: does the
+partial, however: at the qualities platforms use, the shield removes only about 60\% of the identity an
+unprotected swap transfers, a face recogniser still verifies one protected swap in five, and a plain
+differentiable-JPEG ablation matches DF-RAP. (RQ2) \todo{one or two sentences: does the
 purifier remove what survives, versus baselines, and at what image-quality cost.}
 \end{abstract}
 
@@ -60,14 +64,14 @@ purifier remove what survives, versus baselines, and at what image-quality cost.
 One-shot face-swapping models such as SimSwap~\cite{chen2020simswap} need a single photo of a person to transplant
 their identity onto another face. Public social-media photos are an obvious source, and the harm is concrete: in a
 2023 survey of 95,820 deepfake videos, 98\% were pornographic and 99\% of the people targeted in them were
-women~\cite{securityhero2023}. \emph{Proactive} defences let users protect a photo before posting it, by adding a
+women~\cite{securityhero2023}. Proactive defences let users protect a photo before posting it, by adding a
 small adversarial perturbation $\delta$ so that a swap made from $x+\delta$ no longer looks like them. Platforms,
 however, re-encode uploads with lossy JPEG, which removes much of such perturbations. DF-RAP~\cite{qu2024dfrap}
 counters this by optimising $\delta$ through ComGAN, a learned differentiable model of platform compression, and
 reports strong protection of SimSwap after real transmission.
 
-We take the attacker's side and ask: \textbf{RQ1} — to what extent does realistic JPEG compression degrade DF-RAP's
-protection against SimSwap, including on targets the shield was not optimised for? \textbf{RQ2} — can a learned
+We take the attacker's side and ask: \textbf{RQ1}: to what extent does realistic JPEG compression degrade DF-RAP's
+protection against SimSwap, including on targets the shield was not optimised for? \textbf{RQ2}: can a learned
 purifier remove the protection that survives, and at what cost to image quality? If compression or a cheap purifier
 defeats the shield, its users have a false sense of security.
 
@@ -79,16 +83,13 @@ targets. (iv) \todo{RQ2 contribution: the purifier and its comparison with basel
 
 % =====================================================================================================================
 \section{Related Work}
-Protective perturbations against deepfake models are usually optimised with PGD~\cite{madry2018pgd}. To survive
-compression, DF-RAP~\cite{qu2024dfrap} optimises through ComGAN, other shields restrict the perturbation to low
-frequencies~\cite{huang2025disruptive,feng2026dctsap}, EOLT~\cite{yao2025eolt} learns the distribution of
-transformations to optimise over, and NullSwap~\cite{wang2025nullswap} cloaks identity with a feed-forward network.
-EOLT finds DF-RAP barely more robust than plain PGD on SimSwap, but scores identity with ArcFace only and averages
-JPEG with other transformations. Each paper uses its own data, judge and transformations, so there is no established
-state of the art; we measure what an attacker faces instead of proposing a stronger shield. Purification removes
-perturbations before the attacked model sees them, \textit{e.g.}\ with a diffusion model~\cite{nie2022diffpure}; for
-protections of artworks it defeats several published shields~\cite{cao2023impress,hoenig2025adversarial}. For
-compression-robust face-swap shields it is, to our knowledge, underexplored; RQ2 addresses it.
+Protective perturbations against deepfake models are optimised with PGD~\cite{madry2018pgd}. To survive compression,
+DF-RAP~\cite{qu2024dfrap} optimises through a learned compression model, and EOLT~\cite{yao2025eolt} learns which
+transformations to optimise over. EOLT finds DF-RAP barely more robust than plain PGD on SimSwap, but scores identity
+with ArcFace only and does not report JPEG separately. Rather than proposing a stronger shield, we measure what an
+attacker faces. Purification, which removes perturbations before the attacked model sees them, defeats several
+published protections of artworks~\cite{hoenig2025adversarial}; for compression-robust face-swap shields it is, to our
+knowledge, underexplored, which RQ2 addresses.
 
 % =====================================================================================================================
 \section{Experimental Setup}
@@ -99,7 +100,7 @@ compression-robust face-swap shields it is, to our knowledge, underexplored; RQ2
   \includegraphics[width=\textwidth]{rq1_protection.pdf}
   \caption{Protection index $\PIp$ versus the JPEG quality of the source, on the 2,500 unseen-target pairs, for each
   judge (bands: 95\% CI over sources). Grey: qualities inside the QF range DF-RAP and PGD-EOT were optimised over
-  (71--100; \emph{none} = no compression). Dashed: broken ($\PIp < 0.1$). Plain PGD is broken from $q = 80$ on;
+  (71--100; \emph{none} = no compression). Dashed: broken ($\PIp < 0.1$). Plain PGD is broken from $q = 70$ (AdaFace) or 80 (FaceNet, ArcFace) on;
   DF-RAP and PGD-EOT never are, but their protection falls below the optimised range.}
   \label{fig:protection}
 \end{figure*}
@@ -107,17 +108,20 @@ compression-robust face-swap shields it is, to our knowledge, underexplored; RQ2
 \paragraph{Pipeline.}
 A source photo $x$ is shielded, compressed by the platform, optionally purified by the attacker (RQ2), and swapped
 onto a target $t$: $x \rightarrow x+\delta \rightarrow \jpeg_q(x+\delta) \rightarrow S(\cdot, t)$. The attacker
-chooses $t$ but never sees the clean $x$. SimSwap $S$ (224-px checkpoint) reads the source only through its ArcFace
-identity embedding~\cite{deng2019arcface}. DF-RAP's code and weights are used as released.
+chooses $t$ but never sees the clean $x$. SimSwap $S$ reads the source only through its ArcFace
+identity embedding~\cite{deng2019arcface}. DF-RAP's code and weights, which include SimSwap, are used as
+released~\cite{dfrapcode}. The appendix gives the full pipeline (\autoref{fig:pipeline}) and every setting
+(\autoref{tab:settings}).
 
 \paragraph{Shields.}
-All shields solve $\max_{\|\delta\|_\infty \le \epsilon} \mathrm{MSE}\big(S(T(x+\delta), t_{sh}), S(x, t_{sh})\big)$
-by PGD with DF-RAP's defaults: $\epsilon = 0.05$ on $[-1,1]$ (6/255), 10 steps of 0.01, random start, and one fixed
+All shields solve
+\[ \max_{\|\delta\|_\infty \le \epsilon} \mathrm{MSE}\big(S(T(x+\delta), t_{sh}), S(x, t_{sh})\big) \]
+by PGD with DF-RAP's defaults: $\epsilon = 0.05$ on $[-1,1]$, 10 steps of 0.01, random start, and one fixed
 shield target $t_{sh}$ (DF-RAP's). They differ in $T$: identity for \textbf{PGD}; ComGAN, a U-Net followed by a
-differentiable JPEG with a quality factor (QF) drawn at each step from measured platform statistics (71--100), for
+differentiable JPEG~\cite{shin2017jpeg,diffjpegcode} with a quality factor (QF) drawn at each step from measured platform statistics (71--100), for
 \textbf{DF-RAP}; the same differentiable JPEG and QFs without the U-Net for \textbf{PGD-EOT}~\cite{athalye2018eot},
 an ablation of what ComGAN's learning adds. Shields are computed once per source and stored as 8-bit PNG. All are
-nearly invisible (PSNR 35.8--36.6\,dB, SSIM 0.91, LPIPS~\cite{zhang2018lpips} $\le 0.06$; \autoref{fig:swaps}).
+nearly invisible (PSNR 35.8--36.6\,dB, SSIM 0.91, LPIPS v0.1 (AlexNet)~\cite{zhang2018lpips} $\le 0.06$; \autoref{fig:swaps}).
 
 \paragraph{Data.}
 We use the 30,000 CelebA-HQ images~\cite{karras2018progressive,lee2020maskgan} at $256^2$, with CelebA identity
@@ -128,41 +132,47 @@ age come from CelebA attributes, ethnicity from FairFace~\cite{karkkainen2021fai
 fall back to gender and age. The 3,000 pairs were fixed before any experiment.
 
 \paragraph{Compression.}
-Only the source is compressed, with Pillow 8.4.0 JPEG (4:2:0) at $q \in \{\text{none}, 95, 92, 90, 85, 80, 70,
+Only the source is compressed, with Pillow 8.4.0~\cite{pillow} JPEG (4:2:0) at $q \in \{\text{none}, 95, 92, 90, 85, 80, 70,
 50\}$; \emph{none} is an 8-bit PNG round trip. DF-RAP measured Facebook to use QF 71--95, mostly 92, and Twitter 85
 for large images~\cite{qu2024dfrap}. ComGAN is never used for evaluation: the shield was optimised through it.
 
 \paragraph{Judges and metrics.}
-Identity is scored by three face recognisers with embedding $f$: \textbf{FaceNet}~\cite{schroff2015facenet}
-(trained on VGGFace2~\cite{cao2018vggface2}; implementation~\cite{esler2019facenetpytorch}), our main judge; \textbf{AdaFace}~\cite{kim2022adaface}
-(IR-101), a second independent one; and \textbf{ArcFace}, SimSwap's own identity network, which the shield attacks.
-Cosine scales differ between judges, so each has its own threshold $\tau$ at a false-accept rate of $10^{-3}$ and
-stranger level $\bar s_{imp}$ (mean), both from 1M \emph{matched} impostor pairs (different people, same demographic
-group) of clean training photos: $\tau = 0.588$, $0.255$ and $0.410$ for FaceNet, AdaFace and ArcFace
-(\autoref{tab:judges}). With $s_{cl} = \cos\big(f(S(\jpeg_q(x), t)), f(x)\big)$ for the unprotected swap and $s_{sh}$
+Identity is scored by three face recognisers with embedding $f$: \textbf{AdaFace}~\cite{kim2022adaface}, our main
+judge; \textbf{FaceNet}~\cite{schroff2015facenet,esler2019facenetpytorch}, a second independent one; and
+\textbf{ArcFace}, SimSwap's own identity network, which the shield attacks. Cosine scales differ between judges, so
+each has its own threshold $\tau$ at a false-accept rate of $10^{-3}$ and stranger level $\bar s_{imp}$ (mean), both
+from 1M \emph{matched} impostor pairs (different people but same demographic group) of clean training photos:
+$\tau = 0.255$, $0.588$ and $0.410$ for AdaFace, FaceNet and ArcFace (\autoref{tab:judges}). AdaFace became the main
+judge after the sweep (FaceNet was planned): it separates people best and verifies 96\% of unprotected swaps,
+FaceNet 68\% (appendix~\ref{app:lessons}). With $s_{cl} = \cos\big(f(S(\jpeg_q(x), t)), f(x)\big)$ for the unprotected swap and $s_{sh}$
 the same for $x+\delta$, our main metric is the protection index
 \begin{equation}
   \PIp(q) = (\bar s_{cl} - \bar s_{sh}) \,/\, (\bar s_{cl} - \bar s_{imp}),
 \end{equation}
 with means over pairs: the share of the achievable identity transfer that the shield removes. $\PIp = 1$: the swap
 looks like a similar stranger; $\PIp < 0.1$: the shield is \emph{broken}. Comparing with the clean swap \emph{at the
-same $q$} separates the shield's effect from what compression does to every swap. The \emph{success rate} is the
-share of protected swaps a judge rejects ($s_{sh} < \tau$). 95\% CIs come from 1,000 bootstrap resamples of
-sources, since a source's six pairs share one $\delta$. All thresholds were fixed before the sweep.
+same $q$} separates the shield's effect from what compression does to every swap. With $p$ the share of
+swaps a judge verifies ($s \ge \tau$), the \emph{stopped rate} $(p_{cl} - p_{sh})/p_{cl}$ is the share of the swaps
+verified without protection that the shield stops; unlike the success rate $1 - p_{sh}$, it ignores swaps that fail
+anyway. 95\% CIs come from 1,000
+bootstrap resamples of sources, since a source's six pairs share one $\delta$. $\tau$ and $\bar s_{imp}$ were fixed
+before the sweep; the stopped rate's breaking point (also 0.1) was added after it.
 
 % =====================================================================================================================
 \section{RQ1: Does Compression Break the Shield?}
 
 \begin{table}[t]
   \centering
-  \caption{Unseen targets. Left: $\PIp$ for FaceNet (95\% CIs within $\pm 0.03$). Right: success rate under AdaFace,
-  the share of protected swaps it rejects (within $\pm 0.04$). $^\ast$Share of unprotected swaps it accepts.}
+  \caption{Protection under AdaFace, unseen targets, by JPEG quality $q$ of the source. $\PIp$: share of the
+  identity transfer the shield removes; stopped rate: share of the swaps verified without protection that it stops;
+  both against the unprotected swap at the same $q$; broken below 0.1. CIs within $\pm 0.02$ and $\pm 0.04$.
+  $^\ast$Share of unprotected swaps verified.}
   \label{tab:rq1}
   \footnotesize
-  \setlength{\tabcolsep}{2.3pt}
+  \setlength{\tabcolsep}{2.1pt}
   \begin{tabular}{l@{\hspace{4pt}}ccccc@{\hspace{7pt}}cccc}
     \toprule
-    & \multicolumn{5}{c}{$\PIp$, FaceNet} & \multicolumn{4}{c}{Success rate, AdaFace} \\
+    & \multicolumn{5}{c}{$\PIp$} & \multicolumn{4}{c}{Stopped rate} \\
     \cmidrule(r){2-6} \cmidrule(l){7-10}
     $q$ & none & 92 & 85 & 70 & 50 & 92 & 85 & 70 & 50 \\
     \midrule
@@ -172,40 +182,41 @@ sources, since a source's six pairs share one $\delta$. All thresholds were fixe
 \end{table}
 
 \paragraph{Without compression, all shields protect.}
-$\PIp_{\text{FaceNet}}$ is 0.45 (DF-RAP), 0.60 (PGD) and 0.49 (PGD-EOT) on unseen targets, with CIs far above zero.
+$\PIp$ is 0.56 (DF-RAP), 0.66 (PGD) and 0.57 (PGD-EOT) on unseen targets, with CIs far above zero.
 As a reproduction check, by DF-RAP's own criterion (ArcFace similarity below 0.4), 74\% of our DF-RAP swaps are
 protected at $q = 85$, the 74\% DF-RAP reports for SimSwap after real Twitter transmission~\cite{qu2024dfrap}
 (unprotected swaps: 1.3\%).
 
 \paragraph{JPEG breaks plain PGD, not DF-RAP} (\autoref{fig:protection}, \autoref{tab:rq1}). PGD's $\PIp$ falls
-from 0.60 to 0.36 at $q = 92$, 0.13 at $q = 85$, and below 0.1 from $q = 80$ on. DF-RAP is never broken. Inside its
-optimised QF range its protection even \emph{rises} with compression, from 0.45 to 0.52 [0.50, 0.54] at $q = 92$ and
-$q = 85$: the shield is tuned to compressed inputs. Below that range it decays, to 0.38 at $q = 70$ and 0.24 at
-$q = 50$.
+from 0.66 to 0.44 at $q = 92$, 0.18 at $q = 85$, and below 0.1 from $q = 70$ on (FaceNet, ArcFace: $q = 80$). Its
+stopped rate is already 0.09 at $q = 85$. DF-RAP is never broken, by either measure or judge
+(\autoref{tab:breaking}). Inside its optimised QF range its protection even \emph{rises} with compression, from 0.56
+to 0.63 [0.62, 0.64] at $q = 92$ and 0.62 at $q = 85$: the shield is tuned to compressed inputs. Below that range it
+decays, to 0.48 at $q = 70$ and 0.32 at $q = 50$.
 
 \paragraph{But the protection is partial.}
-$\PIp \approx 0.5$ means the average protected swap sits halfway between the person and a similar stranger. AdaFace,
-which accepts 96\% of unprotected swaps, still accepts about one protected DF-RAP swap in five at platform qualities
-(success rate 0.81 at $q = 92$, 0.80 at $q = 85$), 45\% at $q = 70$ and 72\% at $q = 50$. We read verification
-through AdaFace because FaceNet already rejects 32\% of unprotected swaps, which inflates its success rates.
+$\PIp \approx 0.6$ means that, on average, a protected swap keeps 40\% of the similarity to the person that an
+unprotected swap has above a similar stranger. AdaFace, which verifies 96\% of unprotected swaps, still verifies about
+one protected DF-RAP swap in five at platform qualities: the shield stops 80\% of the swaps it would verify at
+$q = 92$, 79\% at $q = 85$, but 54\% at $q = 70$ and 26\% at $q = 50$.
 
 \paragraph{ComGAN's learned part adds nothing measurable.}
 PGD-EOT, with plain differentiable JPEG instead of ComGAN, is slightly \emph{more} protective than DF-RAP for
-$q \ge 80$ ($+0.04$ to $+0.06$ $\PIp_{\text{FaceNet}}$) and slightly less below ($-0.01$ at $q = 70$, $-0.04$ at
-$q = 50$), in line with EOLT's ranking~\cite{yao2025eolt}. Caveat: this is PGD-EOT's best case, since its
+$q \ge 80$ ($\PIp$ $+0.02$ to $+0.03$; stopped rate $+0.06$ at $q = 92$ and 85) and slightly less below
+($\PIp$ $-0.03$ at $q = 70$, $-0.05$ at $q = 50$), in line with EOLT's ranking~\cite{yao2025eolt}. Caveat: this is PGD-EOT's best case, since its
 differentiable JPEG matches our codec; real platforms, which ComGAN imitates, may favour DF-RAP.
 
 \paragraph{Protection transfers across judges and targets.}
 The attacked network does not see the most protection: at $q = 85$, $\PIp$ for DF-RAP is 0.62 under AdaFace, 0.58
 under ArcFace and 0.52 under FaceNet, and all three agree on every trend. Although $\delta$ is optimised against
 $t_{sh}$ only, $\PIp$ on $t_{sh}$ exceeds $\PIp$ on unseen targets by at most 0.04, and among unseen targets it does
-not depend on their similarity to $t_{sh}$ (DF-RAP, $q = 85$: 0.51--0.52 $\PIp_{\text{FaceNet}}$ in every quartile).
+not depend on their similarity to $t_{sh}$ (DF-RAP, $q = 85$: $\PIp$ 0.62--0.63 in every quartile).
 As SimSwap's architecture suggests, the shield acts through the source's identity embedding, so choosing another
 target does not escape it.
 
 \paragraph{Answer to RQ1.}
 Platform-like JPEG does not break DF-RAP, unlike a plain adversarial shield, but it leaves only partial protection
-($\PIp \approx 0.5$, one swap in five verified) that decays below the optimised QF range. An attacker needs an active
+($\PIp \approx 0.6$, one swap in five verified) that decays below the optimised QF range. An attacker needs an active
 step to remove the rest, which motivates RQ2.
 
 % =====================================================================================================================
@@ -222,11 +233,12 @@ step to remove the rest, which motivates RQ2.
 training pairs), architecture, training data, loss and hyper-parameters, baselines. Delete this box when written.}
 
 \subsection{Results}
-\reserve{0.47\textheight}{Reserved for RQ2 results (part 1): a figure or table of $\PIp$ / success rate after
+\reserve{0.3\textheight}{Reserved for RQ2 results (part 1): a figure or table of $\PIp$ / stopped rate after
 purification versus compression only and versus baselines. Delete this box when written.}
 \reserve{0.93\textheight}{Reserved for RQ2 results (part 2): image-quality cost (PSNR / LPIPS to the clean source);
 effect on clean images; transfer to the PGD and PGD-EOT shields; answer to RQ2. Delete this box when written.\\[1ex]
-Together, the three red boxes mark all the space left for RQ2 within the 4 pages.}
+Together, the four red boxes mark all the space left for RQ2 within the 4 pages.}
+\reserve{0.47\textheight}{Reserved for RQ2 (part 3): discussion of RQ2 results. Delete this box when written.}
 
 % =====================================================================================================================
 \section{Limitations and Conclusion}
@@ -234,12 +246,13 @@ We model platforms as JPEG only; real platforms also downscale and transcode lar
 so real-world protection is likely \emph{lower} than our estimates. ComGAN was trained on transmitted copies of the
 same CelebA-HQ images (29,988 of 30,000), which can only favour DF-RAP. Like DF-RAP's code, we optimise against one
 target. Demographic labels are predictions, used only for pairing and calibration, and CelebA-HQ is skewed (80\% of
-identities labelled White). We audit one shield and one swapper; EOLT and NullSwap have no public code.
+identities labelled White). We audit one shield and one swapper; newer shields such as EOLT have no public code.
 \todo{RQ2 limitations, e.g.\ white-box knowledge of the shield algorithm.}
 
 DF-RAP's compression-aware optimisation works against JPEG: unlike a plain adversarial shield, it is not broken at
 the qualities social networks use, and its protection transfers to unseen targets and to independent recognisers. It
-is far from complete, though: half of the identity still transfers, one protected swap in five passes verification,
+is far from complete, though: it removes only about 60\% of the identity transfer, one protected swap in five
+passes verification,
 and the same robustness is obtained without ComGAN's learned model. \todo{RQ2 conclusion: what the purifier adds on
 top of compression, and the implication for users of such shields.}
 
@@ -260,8 +273,8 @@ already works on unprotected photos, which are the vast majority, so our work ma
 users who deliberately protect themselves, the people a false sense of security hurts most.
 
 \textbf{How we evaluated it.} We quantified the risk with the project's own metrics rather than by assumption: the
-share of protected swaps that independent face recognisers still verify as the person (success rate at a threshold
-with a $10^{-3}$ false-accept rate) and the share of identity the shield removes ($\PIp$). RQ1 shows that after
+share of protected swaps that independent face recognisers still verify as the person, at a threshold with a
+$10^{-3}$ false-accept rate (and, relative to unprotected swaps, the stopped rate), and the share of identity the shield removes ($\PIp$). RQ1 shows that after
 platform-like compression about one protected swap in five is still verified, so the false sense of security exists
 even without any purifier. \todo{RQ2: how much the purifier increases this share.}
 
@@ -279,10 +292,87 @@ is standard and cannot be withheld.
 \bibliography{references}
 
 % =====================================================================================================================
+% Appendix: no page limit, single column.
+\clearpage
+\onecolumn
 \appendix
-\section{Judge Calibration and Example Swaps}
 
-\begin{table}[h]
+\section{Pipeline and Reproducibility}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{pipeline.tex}}
+  \caption{Pipeline. \emph{Setup} (once): labels, identity-disjoint splits, the 3,000 fixed source--target pairs, and
+  the judges' thresholds from training photos. \emph{Evaluation}: every pair is swapped at every JPEG quality $q$, once
+  from the shielded source (upper row) and once from the unprotected source compressed at the same $q$ (lower row,
+  the reference that $\PIp$ compares with). Inside the shield, $T$ is the identity for PGD, ComGAN (a U-Net followed by
+  a differentiable JPEG) for DF-RAP, and the differentiable JPEG alone for PGD-EOT. Orange: outputs fixed before the
+  experiments and reused. Dashed red: the purifier, used only in RQ2.}
+  \label{fig:pipeline}
+\end{figure}
+
+\paragraph{How to reproduce.} The repository's \texttt{README.md} lists the downloads (weights, CelebAMask-HQ, CelebA
+annotations). Then \texttt{bash scripts/setup\_dfrap.sh} and \texttt{python scripts/prepare\_celebahq.py} build the
+image set, \texttt{notebooks/03\_RQ1.ipynb} writes the configurations, shields and \texttt{results/rq1/swap\_scores.csv}
+(resumable), and \texttt{python scripts/make\_report\_figs.py} produces every figure, table and number of this report
+from that file. Shields differ very slightly between GPU runs (non-deterministic cuDNN kernels), which is why they are
+computed once and stored.
+
+\begin{table}[H]
+  \centering
+  \caption{Every setting of the RQ1 experiments. Values are fixed in \texttt{configs/rq1.json},
+  \texttt{configs/tau.json}, \texttt{configs/splits.csv} and \texttt{configs/pairs.csv}, written once before any swap
+  was scored.}
+  \label{tab:settings}
+  \small
+  \begin{tabular}{@{}p{0.17\linewidth}p{0.79\linewidth}@{}}
+    \toprule
+    Data & CelebA-HQ from the CelebAMask-HQ release, all 30,000 images, Lanczos downscale $1024^2 \to 256^2$, stored
+           as 8-bit PNG. Identities from CelebA (\texttt{identity\_CelebA.txt}, 6,217 identities). \\
+    Labels & Gender (\texttt{Male}) and age (\texttt{Young}) from CelebA, by majority vote over each person's photos;
+             ethnicity from FairFace (4-class model, mean probability over the person's photos), checked against the
+             7-class model: the 23 combinations of 4-class and 7-class labels on which the two disagree were reviewed
+             by hand and resolved by fixed rules; 34 ambiguous identities dropped (6,183 kept). \\
+    Splits & By identity, random (seed 0): 500 test, 300 validation, 5,383 training identities
+             (2,278 / 1,230 / 26,415 photos). \\
+    Pairs & One random photo per test identity as source. Targets: $t_{sh}$ (DF-RAP's
+            \texttt{data/simswap\_target/target.png}) and one photo each of 5 other test identities from the same
+            (gender, age, ethnicity) group; gender and age only if the group has fewer than 10 eligible photos or
+            5 identities (23 sources). \\
+    Shields & $L_\infty$ PGD on $[-1,1]$: $\epsilon = 0.05$, 10 steps of 0.01, random start, loss
+              $\mathrm{MSE}(S(T(x+\delta), t_{sh}), S(x, t_{sh}))$; seed = image index (same random start for the
+              three shields). DF-RAP: released \texttt{adv\_attack} with \texttt{comgan=True}; PGD:
+              \texttt{comgan=False}; PGD-EOT: one differentiable JPEG per step at a QF drawn from DF-RAP's
+              \texttt{data/qf.txt} (71--100, 100 = no JPEG). Saved once as 8-bit PNG. \\
+    Swapper & SimSwap 224 ``people'' checkpoint and its ArcFace, from DF-RAP's release; aligned crops fed directly
+              (no face detection), source in $[-1,1]$, target in $[0,1]$. \\
+    Compression & Source only; Pillow 8.4.0 JPEG, 4:2:0 chroma subsampling, $q \in \{$none, 95, 92, 90, 85, 80,
+                  70, 50$\}$; none = 8-bit PNG round trip. \\
+    Judges & AdaFace (main): IR-101 (WebFace12M), resize to 112 px, BGR. FaceNet: facenet-pytorch
+             2.5.3~\cite{esler2019facenetpytorch,sandberg2018facenet}, InceptionResNet-V1 trained on
+             VGGFace2~\cite{cao2018vggface2}, bilinear resize to 160 px. ArcFace: SimSwap's, input in $[0,1]$ at
+             112 px. No alignment beyond CelebA-HQ's. \\
+    Thresholds & Clean photos of the training identities: all 107,483 genuine pairs; 1M matched impostor pairs
+                 (different identities, same group, uniform over such pairs) and 1M random impostor pairs (seeds 0
+                 and 1). $\tau$ = 99.9th percentile of matched impostors (FAR $10^{-3}$), $\bar s_{imp}$ = their
+                 mean. \\
+    Metrics & $\PIp$ as a ratio of means over pairs; broken if $\PIp < 0.1$; success rate = share of protected swaps
+              with $s_{sh} < \tau$; stopped rate = (clean pass $-$ shield pass) / clean pass, pass = $s \ge \tau$,
+              broken if $< 0.1$ (cut set after the sweep, equal to $\PIp$'s). 95\% CIs: percentile bootstrap, 1,000 resamples of sources (seed 0), the same
+              resamples for every cell. Visibility: PSNR, SSIM (scikit-image 0.19.3), LPIPS v0.1 (AlexNet). \\
+    Software & Python 3.8, PyTorch 1.10.2 + CUDA 11.3, NumPy 1.19.5, all pinned in \texttt{requirements.txt}; DF-RAP at
+               commit \texttt{14eb38f}, AdaFace at \texttt{c60eaa7}, used unmodified. \\
+    Compute & One NVIDIA GTX 1660 Ti (6\,GB): about 5 min for the calibration embeddings, 3 h for the 1,500 shields
+              and several hours for the 96,000 scored swaps (500 sources $\times$ 6 targets $\times$ 4 conditions
+              $\times$ 8 qualities). \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\clearpage
+\section{Judge Calibration}
+
+\begin{table}[H]
   \centering
   \caption{Judge calibration on clean photos of the 5,383 training identities: threshold $\tau$ at a false-accept
   rate of $10^{-3}$ and mean $\bar s_{imp}$ of 1M matched impostor pairs, mean genuine (same-person) score,
@@ -298,24 +388,99 @@ is standard and cannot be withheld.
   \end{tabular}
 \end{table}
 
-\begin{figure*}[h]
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{calibration.pdf}
+  \caption{Score distributions on clean training photos: genuine pairs (same person), matched impostors (different
+  people of the same gender, age group and ethnicity) and random impostors. Dash-dotted: $\tau$ (FAR $10^{-3}$ on
+  matched impostors). The three judges place both distributions very differently (FaceNet's genuine scores centre
+  near 0.7, ArcFace's near 0.5), so one fixed cosine threshold cannot serve all three. Matched impostors score higher
+  than random ones, most visibly under FaceNet, so a threshold set on random impostors would be too lenient for the
+  case that matters here: a failed swap looks like a similar stranger.}
+  \label{fig:calibration}
+\end{figure}
+
+\section{Additional RQ1 Results}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{rq1_identity.pdf}
+  \caption{Mean similarity of the swap to the clean source (unseen targets), with each judge's mean genuine score
+  (same person), $\tau$, and $\bar s_{imp}$ (similar stranger). Compression alone barely changes the unprotected swap
+  (AdaFace: 0.454 at every quality; FaceNet: 0.635 without compression, 0.634 at $q = 50$), so the changes in $\PIp$ come from the shield, not from
+  compression degrading every swap. Under ArcFace, unprotected swaps (0.68) score above two real photos of the same
+  person (0.47): SimSwap injects exactly ArcFace's identity embedding.}
+  \label{fig:identity}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{rq1_success.pdf}
+  \caption{Success rate (share of protected swaps rejected at $\tau$; bands: 95\% CI) and the share of unprotected
+  swaps accepted (dashed). FaceNet already rejects 31--32\% of unprotected swaps, which inflates its success rates;
+  AdaFace and ArcFace accept 96\% and 98\% of them, so their success rates are directly interpretable. The stopped
+  rate (\autoref{fig:stopped}) removes this base rate.}
+  \label{fig:success}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{rq1_stopped.pdf}
+  \caption{Stopped rate, $(p_{cl} - p_{sh})/p_{cl}$ with $p$ the share of swaps verified at $\tau$: of the swaps a
+  judge verifies without protection, the share the shield stops (unseen targets; bands: 95\% CI; dashed: broken,
+  $< 0.1$). It follows $\PIp$ (\autoref{fig:protection}) but depends on where $\tau$ falls among the unprotected-swap
+  scores: FaceNet's $\tau$ lies inside them (68\% verified), so a small average drop flips many pairs and its stopped
+  rates are the highest; AdaFace's and ArcFace's $\tau$ lie far below them, so only a large drop stops a swap.}
+  \label{fig:stopped}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Breaking points: the mildest JPEG quality at which a measure falls below 0.1 (--: never in the sweep,
+  down to $q = 50$). The two measures disagree only on plain PGD, and in opposite directions between judges, because
+  the stopped rate also depends on where $\tau$ lies (\autoref{fig:stopped}).}
+  \label{tab:breaking}
+  \small
+  \begin{tabular}{llcccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Unseen targets} & \multicolumn{3}{c}{Seen ($t_{sh}$)} \\
+    \cmidrule(lr){3-5} \cmidrule(l){6-8}
+    Shield & Measure & AdaFace & FaceNet & ArcFace & AdaFace & FaceNet & ArcFace \\
+    \midrule
+    \tablerows{tables/breaking.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{rq1_targets.pdf}
+  \caption{Target generalisation (AdaFace). (a) $\PIp$ on the shield target $t_{sh}$ (one pair per source) and on the
+  five unseen matched targets: at most 0.04 apart at every quality. (b) Unseen targets at $q = 85$, split into quartiles
+  of their similarity to $t_{sh}$ (AdaFace embedding; bars: 95\% CI): protection does not depend on how much the
+  attacker's target resembles the one the shield was optimised against.}
+  \label{fig:targets}
+\end{figure}
+
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{rq1_swaps.pdf}
-  \caption{One test source swapped onto one of its unseen, demographically matched targets, chosen automatically as
-  the pair whose FaceNet scores at $q = 85$ are closest to the median among pairs whose unprotected swap passes
-  verification (\texttt{scripts/make\_report\_figs.py}). Rows: what is fed to SimSwap (clean or shielded source).
-  Second column: the target, then the perturbation $\delta$ amplified $10\times$. Under each swap: FaceNet
-  similarity to the clean source and its verdict at $\tau = 0.588$. The PGD swap is accepted from $q = 85$ on; for
-  this pair, the DF-RAP and PGD-EOT swaps stay below $\tau$ down to $q = 50$, although their scores rise.}
+  \caption{One test source swapped onto one of its unseen, demographically matched targets, chosen automatically: among
+  pairs whose unprotected swap passes AdaFace verification, the one whose AdaFace scores at $q = 85$ (unprotected, PGD,
+  DF-RAP) are jointly closest to their medians (\texttt{scripts/make\_report\_figs.py}). Rows: what is fed to SimSwap (clean or shielded source).
+  Second column: the target, then the perturbation $\delta$ amplified $10\times$. Under each swap: AdaFace
+  similarity to the clean source and its verdict at $\tau = 0.255$. The PGD swap is accepted from $q = 92$ on; for
+  this pair, the DF-RAP and PGD-EOT swaps are rejected down to $q = 85$, then their scores rise: PGD-EOT is accepted
+  from $q = 70$, DF-RAP at $q = 50$ (at $q = 70$ it scores 0.250, just below $\tau$).}
   \label{fig:swaps}
-\end{figure*}
+\end{figure}
 
 \section{Use of AI Tools}
 \todo{Team: complete with every tool each member used.} We used Claude Code (Anthropic) as a coding assistant in our
 repository: to write and review code in \texttt{src/} and the notebooks, to set up the pinned environment, to check
 bibliographic details, and to draft parts of the documentation and of this report, including the script that
-generates its figures and tables from the result files. Experimental design decisions were taken by the team; every
-number in the report is produced by \texttt{scripts/make\_report\_figs.py} from the committed results and was checked
-by us. The authors take full responsibility for the content.
+generates its figures and tables from the result files and the pipeline diagram. Experimental design decisions were
+taken by the team; every number in the report is produced by \texttt{scripts/make\_report\_figs.py} from the committed
+results and was checked by us. The authors take full responsibility for the content.
 
 \end{document}

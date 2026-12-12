@@ -37,4 +37,3 @@ report/*.out
 report/*.fdb_latexmk
 report/*.fls
 report/*.synctex.gz
-report/main.pdf

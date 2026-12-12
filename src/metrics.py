@@ -12,7 +12,8 @@ bootstrap: the pairs of one source share the same shield δ, so they are not ind
     scores = long_scores(results, judges)                         # one row per (pair, shield, q, judge)
     protection_table(scores, impostor_floor, cells)               # PI′ (or old PI with floor 0) + CI
     rate_table(scores, tau, cells)                                # success rate (s_sh < τ) and clean pass rate + CI
-    breaking_points(pi_table, threshold=0.1)                      # mildest q with PI′ < threshold
+    stopped_table(scores, tau, cells)                             # stopped rate: (clean pass − shield pass) / clean pass + CI
+    breaking_points(table, threshold=0.1, value="PI")             # mildest q with PI′ (or value="stopped") < threshold
 LPIPS / SSIM of shields: rq1.shield_visibility.
 """
 import importlib.util
@@ -133,13 +134,11 @@ def _with_ci(point, resampled, name):
     return pd.DataFrame({name: point.values, "ci_low": low, "ci_high": high}, index=point.index)
 
 
-def protection_table(scores, impostor_floor, cells=("target_set", "quality", "judge"), clean="clean",
-                     n_resamples=1000, seed=0):
-    """PI′ per shield and cell, with 95 % CI. `impostor_floor` = {judge: s_imp} (or 0 for every judge → old PI).
-    Columns: s_clean, s_shield (mean M1 similarity to the clean source), PI, ci_low, ci_high."""
+def _drop_vs_clean(scores, value, floor, name, mean_names, cells, clean, n_resamples, seed):
+    """Per shield and cell: (mean_clean − mean_shield) / (mean_clean − floor[judge]) of `value`, with 95 % CI from the
+    paired source bootstrap. Columns: mean_names[0] (clean), mean_names[1] (shield), name, ci_low, ci_high."""
     cells = list(cells)
-    point, resampled = bootstrap_cell_means(scores, "s_to_source", ["shield"] + cells, n_resamples=n_resamples,
-                                            seed=seed)
+    point, resampled = bootstrap_cell_means(scores, value, ["shield"] + cells, n_resamples=n_resamples, seed=seed)
     tables = []
     for shield in point.index.get_level_values("shield").unique():
         if shield == clean:
@@ -147,14 +146,22 @@ def protection_table(scores, impostor_floor, cells=("target_set", "quality", "ju
         clean_point = point.xs(clean, level="shield")
         shield_point = point.xs(shield, level="shield").reindex(clean_point.index)
         shield_boot, clean_boot = resampled.xs(shield, axis=1, level="shield"), resampled.xs(clean, axis=1, level="shield")
-        floor = np.array([impostor_floor[judge] for judge in clean_point.index.get_level_values("judge")])
-        pi_point = protection_index(clean_point, shield_point, floor)
-        pi_boot = protection_index(clean_boot, shield_boot[clean_boot.columns], floor)
-        table = _with_ci(pi_point, pi_boot, "PI")
-        table.insert(0, "s_shield", shield_point.values)
-        table.insert(0, "s_clean", clean_point.values)
+        judge_floor = np.array([floor[judge] for judge in clean_point.index.get_level_values("judge")])
+        drop_point = protection_index(clean_point, shield_point, judge_floor)
+        drop_boot = protection_index(clean_boot, shield_boot[clean_boot.columns], judge_floor)
+        table = _with_ci(drop_point, drop_boot, name)
+        table.insert(0, mean_names[1], shield_point.values)
+        table.insert(0, mean_names[0], clean_point.values)
         tables.append(pd.concat({shield: table}, names=["shield"]))
     return pd.concat(tables)
+
+
+def protection_table(scores, impostor_floor, cells=("target_set", "quality", "judge"), clean="clean",
+                     n_resamples=1000, seed=0):
+    """PI′ per shield and cell, with 95 % CI. `impostor_floor` = {judge: s_imp} (or 0 for every judge → old PI).
+    Columns: s_clean, s_shield (mean M1 similarity to the clean source), PI, ci_low, ci_high."""
+    return _drop_vs_clean(scores, "s_to_source", impostor_floor, "PI", ("s_clean", "s_shield"), cells, clean,
+                          n_resamples, seed)
 
 
 def rate_table(scores, tau, cells=("target_set", "quality", "judge"), clean="clean", n_resamples=1000, seed=0):
@@ -172,12 +179,24 @@ def rate_table(scores, tau, cells=("target_set", "quality", "judge"), clean="cle
     return table
 
 
-def breaking_points(pi_table, quality_order, threshold=0.1):
-    """Per (shield, other cells except quality): the mildest JPEG quality at which PI′ < threshold (None if never),
-    scanning `quality_order` from mild to strong (e.g. none, 95, …, 50)."""
+def stopped_table(scores, tau, cells=("target_set", "quality", "judge"), clean="clean", n_resamples=1000, seed=0):
+    """Stopped rate per shield and cell, with 95 % CI: (clean pass − shield pass) / clean pass, pass = s ≥ τ_judge.
+    The share of the swaps that would pass verification unprotected that the shield stops (net): PI′ computed on the
+    pass/fail outcome instead of the similarity (floor 0). Unlike the success rate it does not count clean swaps that
+    fail anyway. `tau` = {judge: τ}. Columns: clean_pass, shield_pass, stopped, ci_low, ci_high."""
+    thresholds = scores.judge.astype(str).map(tau).astype(float).values
+    scores = scores.assign(passes=(scores.s_to_source.values >= thresholds).astype(float))
+    return _drop_vs_clean(scores, "passes", {judge: 0.0 for judge in tau}, "stopped", ("clean_pass", "shield_pass"),
+                          cells, clean, n_resamples, seed)
+
+
+def breaking_points(table, quality_order, threshold=0.1, value="PI"):
+    """Per (shield, other cells except quality): the mildest JPEG quality at which `value` (PI′, or the stopped rate
+    with value="stopped") < threshold (None if never), scanning `quality_order` from mild to strong (none, 95, …, 50)."""
     def first_broken(group):
-        by_quality = group.reset_index("quality").set_index("quality").PI.reindex(quality_order)
+        by_quality = group.reset_index("quality").set_index("quality")[value].reindex(quality_order)
         broken = by_quality[by_quality < threshold]
         return broken.index[0] if len(broken) else None
-    levels = [name for name in pi_table.index.names if name != "quality"]
-    return pi_table.groupby(level=levels).apply(first_broken).rename(f"mildest q with PI′ < {threshold}")
+    levels = [name for name in table.index.names if name != "quality"]
+    label = "PI′" if value == "PI" else value
+    return table.groupby(level=levels).apply(first_broken).rename(f"mildest q with {label} < {threshold}")
