@@ -1,0 +1,201 @@
+source_hq,source_identity,target,target_hq,target_identity,seen,match_level
+1210,9440,t_sh,-1,-1,True,shield target (fixed)
+1210,9440,hq00194,194,6016,False,gender+age+ethnicity
+1620,7336,t_sh,-1,-1,True,shield target (fixed)
+1620,7336,hq11174,11174,2173,False,gender+age+ethnicity
+1685,174,t_sh,-1,-1,True,shield target (fixed)
+1685,174,hq28159,28159,7411,False,gender+age+ethnicity
+2488,2141,t_sh,-1,-1,True,shield target (fixed)
+2488,2141,hq24643,24643,4280,False,gender+age+ethnicity
+3361,6074,t_sh,-1,-1,True,shield target (fixed)
+3361,6074,hq17489,17489,599,False,gender+age
+4043,6386,t_sh,-1,-1,True,shield target (fixed)
+4043,6386,hq14993,14993,698,False,gender+age+ethnicity
+4175,7411,t_sh,-1,-1,True,shield target (fixed)
+4175,7411,hq26226,26226,8459,False,gender+age+ethnicity
+4542,2134,t_sh,-1,-1,True,shield target (fixed)
+4542,2134,hq23190,23190,6366,False,gender+age+ethnicity
+4634,5625,t_sh,-1,-1,True,shield target (fixed)
+4634,5625,hq20326,20326,1688,False,gender+age+ethnicity
+4878,3058,t_sh,-1,-1,True,shield target (fixed)
+4878,3058,hq22123,22123,8916,False,gender+age+ethnicity
+6100,438,t_sh,-1,-1,True,shield target (fixed)
+6100,438,hq24320,24320,1987,False,gender+age+ethnicity
+6339,7574,t_sh,-1,-1,True,shield target (fixed)
+6339,7574,hq23591,23591,7204,False,gender+age+ethnicity
+8505,340,t_sh,-1,-1,True,shield target (fixed)
+8505,340,hq06339,6339,7574,False,gender+age+ethnicity
+8705,16,t_sh,-1,-1,True,shield target (fixed)
+8705,16,hq29192,29192,9951,False,gender+age+ethnicity
+8744,8426,t_sh,-1,-1,True,shield target (fixed)
+8744,8426,hq06108,6108,5942,False,gender+age+ethnicity
+9085,8598,t_sh,-1,-1,True,shield target (fixed)
+9085,8598,hq09482,9482,1559,False,gender+age+ethnicity
+9248,4182,t_sh,-1,-1,True,shield target (fixed)
+9248,4182,hq21252,21252,6427,False,gender+age+ethnicity
+9408,6879,t_sh,-1,-1,True,shield target (fixed)
+9408,6879,hq26836,26836,9984,False,gender+age+ethnicity
+9877,315,t_sh,-1,-1,True,shield target (fixed)
+9877,315,hq08934,8934,7252,False,gender+age+ethnicity
+10622,1401,t_sh,-1,-1,True,shield target (fixed)
+10622,1401,hq10798,10798,9353,False,gender+age+ethnicity
+10719,4423,t_sh,-1,-1,True,shield target (fixed)
+10719,4423,hq17832,17832,6427,False,gender+age+ethnicity
+10789,6,t_sh,-1,-1,True,shield target (fixed)
+10789,6,hq16623,16623,8707,False,gender+age+ethnicity
+11505,9232,t_sh,-1,-1,True,shield target (fixed)
+11505,9232,hq19698,19698,7374,False,gender+age
+11549,7243,t_sh,-1,-1,True,shield target (fixed)
+11549,7243,hq26790,26790,1212,False,gender+age+ethnicity
+11723,2778,t_sh,-1,-1,True,shield target (fixed)
+11723,2778,hq11454,11454,5738,False,gender+age+ethnicity
+12594,3566,t_sh,-1,-1,True,shield target (fixed)
+12594,3566,hq14690,14690,1401,False,gender+age+ethnicity
+13348,9168,t_sh,-1,-1,True,shield target (fixed)
+13348,9168,hq16512,16512,3805,False,gender+age+ethnicity
+13390,5103,t_sh,-1,-1,True,shield target (fixed)
+13390,5103,hq19300,19300,5424,False,gender+age
+13588,6596,t_sh,-1,-1,True,shield target (fixed)
+13588,6596,hq16085,16085,7743,False,gender+age+ethnicity
+13981,5039,t_sh,-1,-1,True,shield target (fixed)
+13981,5039,hq02156,2156,5700,False,gender+age+ethnicity
+14538,6427,t_sh,-1,-1,True,shield target (fixed)
+14538,6427,hq28404,28404,5171,False,gender+age+ethnicity
+14906,6087,t_sh,-1,-1,True,shield target (fixed)
+14906,6087,hq27906,27906,4852,False,gender+age+ethnicity
+15252,4404,t_sh,-1,-1,True,shield target (fixed)
+15252,4404,hq09038,9038,2707,False,gender+age+ethnicity
+15501,5264,t_sh,-1,-1,True,shield target (fixed)
+15501,5264,hq25703,25703,3269,False,gender+age+ethnicity
+15822,4809,t_sh,-1,-1,True,shield target (fixed)
+15822,4809,hq14209,14209,1057,False,gender+age+ethnicity
+15992,4400,t_sh,-1,-1,True,shield target (fixed)
+15992,4400,hq21819,21819,4504,False,gender+age+ethnicity
+16279,3634,t_sh,-1,-1,True,shield target (fixed)
+16279,3634,hq13923,13923,3329,False,gender+age+ethnicity
+16675,5638,t_sh,-1,-1,True,shield target (fixed)
+16675,5638,hq11398,11398,4664,False,gender+age+ethnicity
+16832,5796,t_sh,-1,-1,True,shield target (fixed)
+16832,5796,hq00677,677,6155,False,gender+age+ethnicity
+17415,6435,t_sh,-1,-1,True,shield target (fixed)
+17415,6435,hq28674,28674,3563,False,gender+age+ethnicity
+17950,1866,t_sh,-1,-1,True,shield target (fixed)
+17950,1866,hq26264,26264,7592,False,gender+age+ethnicity
+18032,2004,t_sh,-1,-1,True,shield target (fixed)
+18032,2004,hq08251,8251,3508,False,gender+age+ethnicity
+18041,7827,t_sh,-1,-1,True,shield target (fixed)
+18041,7827,hq23400,23400,1728,False,gender+age+ethnicity
+18426,3029,t_sh,-1,-1,True,shield target (fixed)
+18426,3029,hq19314,19314,8758,False,gender+age+ethnicity
+18606,2269,t_sh,-1,-1,True,shield target (fixed)
+18606,2269,hq21524,21524,7603,False,gender+age+ethnicity
+18681,3315,t_sh,-1,-1,True,shield target (fixed)
+18681,3315,hq28311,28311,69,False,gender+age+ethnicity
+19124,10054,t_sh,-1,-1,True,shield target (fixed)
+19124,10054,hq10530,10530,9984,False,gender+age+ethnicity
+19300,5424,t_sh,-1,-1,True,shield target (fixed)
+19300,5424,hq29019,29019,4404,False,gender+age+ethnicity
+19314,8758,t_sh,-1,-1,True,shield target (fixed)
+19314,8758,hq24643,24643,4280,False,gender+age+ethnicity
+19364,3362,t_sh,-1,-1,True,shield target (fixed)
+19364,3362,hq24347,24347,1287,False,gender+age+ethnicity
+19517,2164,t_sh,-1,-1,True,shield target (fixed)
+19517,2164,hq27718,27718,6366,False,gender+age+ethnicity
+19644,7488,t_sh,-1,-1,True,shield target (fixed)
+19644,7488,hq05125,5125,7120,False,gender+age+ethnicity
+19803,10100,t_sh,-1,-1,True,shield target (fixed)
+19803,10100,hq26939,26939,8963,False,gender+age+ethnicity
+20107,3643,t_sh,-1,-1,True,shield target (fixed)
+20107,3643,hq13981,13981,5039,False,gender+age+ethnicity
+20488,2389,t_sh,-1,-1,True,shield target (fixed)
+20488,2389,hq18725,18725,9509,False,gender+age+ethnicity
+20759,9917,t_sh,-1,-1,True,shield target (fixed)
+20759,9917,hq25754,25754,2286,False,gender+age+ethnicity
+21171,5896,t_sh,-1,-1,True,shield target (fixed)
+21171,5896,hq20144,20144,7012,False,gender+age+ethnicity
+21180,4905,t_sh,-1,-1,True,shield target (fixed)
+21180,4905,hq18603,18603,5479,False,gender+age+ethnicity
+21296,8755,t_sh,-1,-1,True,shield target (fixed)
+21296,8755,hq04023,4023,7795,False,gender+age+ethnicity
+21708,543,t_sh,-1,-1,True,shield target (fixed)
+21708,543,hq11454,11454,5738,False,gender+age
+21819,4504,t_sh,-1,-1,True,shield target (fixed)
+21819,4504,hq28016,28016,2778,False,gender+age+ethnicity
+21918,7887,t_sh,-1,-1,True,shield target (fixed)
+21918,7887,hq29869,29869,9168,False,gender+age+ethnicity
+22079,7933,t_sh,-1,-1,True,shield target (fixed)
+22079,7933,hq22545,22545,7336,False,gender+age+ethnicity
+22461,9263,t_sh,-1,-1,True,shield target (fixed)
+22461,9263,hq01620,1620,7336,False,gender+age+ethnicity
+23307,3956,t_sh,-1,-1,True,shield target (fixed)
+23307,3956,hq16085,16085,7743,False,gender+age+ethnicity
+23464,5004,t_sh,-1,-1,True,shield target (fixed)
+23464,5004,hq04296,4296,9951,False,gender+age+ethnicity
+23680,7902,t_sh,-1,-1,True,shield target (fixed)
+23680,7902,hq14870,14870,2783,False,gender+age+ethnicity
+23723,5479,t_sh,-1,-1,True,shield target (fixed)
+23723,5479,hq15397,15397,7243,False,gender+age+ethnicity
+24132,6298,t_sh,-1,-1,True,shield target (fixed)
+24132,6298,hq28159,28159,7411,False,gender+age+ethnicity
+24398,5624,t_sh,-1,-1,True,shield target (fixed)
+24398,5624,hq26082,26082,8185,False,gender+age
+24491,4875,t_sh,-1,-1,True,shield target (fixed)
+24491,4875,hq26121,26121,8963,False,gender+age+ethnicity
+24643,4280,t_sh,-1,-1,True,shield target (fixed)
+24643,4280,hq19314,19314,8758,False,gender+age+ethnicity
+24676,9398,t_sh,-1,-1,True,shield target (fixed)
+24676,9398,hq19513,19513,2383,False,gender+age+ethnicity
+24701,6250,t_sh,-1,-1,True,shield target (fixed)
+24701,6250,hq18705,18705,2215,False,gender+age+ethnicity
+24835,935,t_sh,-1,-1,True,shield target (fixed)
+24835,935,hq17635,17635,8379,False,gender+age+ethnicity
+25054,9446,t_sh,-1,-1,True,shield target (fixed)
+25054,9446,hq03528,3528,2368,False,gender+age+ethnicity
+25243,3333,t_sh,-1,-1,True,shield target (fixed)
+25243,3333,hq18835,18835,7120,False,gender+age+ethnicity
+25292,6736,t_sh,-1,-1,True,shield target (fixed)
+25292,6736,hq01812,1812,5942,False,gender+age+ethnicity
+25837,2494,t_sh,-1,-1,True,shield target (fixed)
+25837,2494,hq26182,26182,6594,False,gender+age+ethnicity
+26182,6594,t_sh,-1,-1,True,shield target (fixed)
+26182,6594,hq06728,6728,3956,False,gender+age+ethnicity
+26260,1171,t_sh,-1,-1,True,shield target (fixed)
+26260,1171,hq29196,29196,2269,False,gender+age+ethnicity
+26264,7592,t_sh,-1,-1,True,shield target (fixed)
+26264,7592,hq18817,18817,3322,False,gender+age+ethnicity
+26361,4949,t_sh,-1,-1,True,shield target (fixed)
+26361,4949,hq09085,9085,8598,False,gender+age+ethnicity
+26939,8963,t_sh,-1,-1,True,shield target (fixed)
+26939,8963,hq27305,27305,3768,False,gender+age+ethnicity
+27256,2184,t_sh,-1,-1,True,shield target (fixed)
+27256,2184,hq27183,27183,4809,False,gender+age+ethnicity
+27305,3768,t_sh,-1,-1,True,shield target (fixed)
+27305,3768,hq13421,13421,7413,False,gender+age+ethnicity
+27425,3809,t_sh,-1,-1,True,shield target (fixed)
+27425,3809,hq12959,12959,634,False,gender+age
+27613,973,t_sh,-1,-1,True,shield target (fixed)
+27613,973,hq28554,28554,4873,False,gender+age+ethnicity
+28140,9001,t_sh,-1,-1,True,shield target (fixed)
+28140,9001,hq24300,24300,7746,False,gender+age+ethnicity
+28508,6016,t_sh,-1,-1,True,shield target (fixed)
+28508,6016,hq27659,27659,8162,False,gender+age+ethnicity
+28558,4354,t_sh,-1,-1,True,shield target (fixed)
+28558,4354,hq07023,7023,6429,False,gender+age+ethnicity
+28559,2228,t_sh,-1,-1,True,shield target (fixed)
+28559,2228,hq16999,16999,1688,False,gender+age+ethnicity
+29192,9951,t_sh,-1,-1,True,shield target (fixed)
+29192,9951,hq20748,20748,2269,False,gender+age+ethnicity
+29299,640,t_sh,-1,-1,True,shield target (fixed)
+29299,640,hq14395,14395,340,False,gender+age+ethnicity
+29339,7795,t_sh,-1,-1,True,shield target (fixed)
+29339,7795,hq21081,21081,9834,False,gender+age+ethnicity
+29379,3450,t_sh,-1,-1,True,shield target (fixed)
+29379,3450,hq29218,29218,9667,False,gender+age+ethnicity
+29534,7307,t_sh,-1,-1,True,shield target (fixed)
+29534,7307,hq28216,28216,434,False,gender+age
+29769,4530,t_sh,-1,-1,True,shield target (fixed)
+29769,4530,hq10067,10067,9871,False,gender+age+ethnicity
+29811,3322,t_sh,-1,-1,True,shield target (fixed)
+29811,3322,hq12437,12437,4087,False,gender+age+ethnicity
+29971,9667,t_sh,-1,-1,True,shield target (fixed)
+29971,9667,hq29379,29379,3450,False,gender+age+ethnicity
