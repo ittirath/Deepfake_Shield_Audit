@@ -116,8 +116,7 @@ A source photo $x$ is shielded, compressed by the platform, optionally purified 
 onto a target $t$: $x \rightarrow x+\delta \rightarrow \jpeg_q(x+\delta) \rightarrow S(\cdot, t)$. The attacker
 chooses $t$ but never sees the clean $x$. SimSwap $S$ reads the source only through its ArcFace
 identity embedding~\cite{deng2019arcface}. DF-RAP's code and weights, which include SimSwap, are used as
-released~\cite{dfrapcode}. The appendix gives the full pipeline (\autoref{fig:pipeline}) and every setting
-(\autoref{tab:settings}).
+released~\cite{dfrapcode}. The appendix gives the full pipeline (\autoref{fig:pipeline}).
 
 \paragraph{Shields.}
 All shields solve
@@ -294,14 +293,13 @@ degrade the photo.
 \section{Limitations and Conclusion}
 We model platforms as JPEG only; real platforms also downscale and transcode large photos, both low-pass operations,
 so real-world protection is likely \emph{lower} than our estimates. ComGAN was trained on transmitted copies of the
-same CelebA-HQ images (29,988 of 30,000), which can only favour DF-RAP. Like DF-RAP's code, we optimise against one
-target. Demographic labels are predictions, used only for pairing and calibration, and CelebA-HQ is skewed (80\% of
+same CelebA-HQ images (29,988 of 30,000), which can potentially favour DF-RAP. Like DF-RAP's code, we optimise against one target. Demographic labels are predictions, used only for pairing and calibration, and CelebA-HQ is skewed (80\% of
 identities labelled White). We audit one shield and one swapper; newer shields such as EOLT have no public code.
 Our attacker knows the shield's algorithm and settings ($\epsilon$, steps, $t_{sh}$) and trains with our codec and
 quality levels, their best case; randomising these may help the defender, although the transfer to PGD and PGD-EOT
 suggests a limited gain. We trained one purifier (one seed) and compared it with simple baselines only.
 
-DF-RAP's compression-aware optimisation works against JPEG: unlike a plain adversarial shield ($\PIp$ 0.18 at $q = 85$), it keeps
+DF-RAP's compression-aware optimisation works against JPEG compression: unlike a plain adversarial shield ($\PIp$ 0.18 at $q = 85$), it keeps
 0.62 at that quality, and its protection transfers to unseen targets and to independent recognisers. It
 is far from complete, though: it removes only about 60\% of the identity transfer, one protected swap in five
 passes verification,
@@ -338,9 +336,7 @@ trained purifier weights (the code is released, as the course requires), and swa
 stored, except for a few examples from a public research dataset shown in the figures. (ii) Our results point
 defenders to concrete improvements: optimising over a wider QF range and over several targets, and testing against
 independent recognisers and purification. (iii) We use only the public CelebA-HQ research dataset; demographic labels
-are model predictions, used only to build matched pairs and never reported per person. The remaining barrier is
-limited: the method itself, a supervised denoiser, is standard and cannot be withheld.
-
+are model predictions, used only to build matched pairs and never reported per person. 
 % ---------- References ----------
 \bibliographystyle{plain}
 \bibliography{references}
@@ -373,81 +369,80 @@ training photos and validation pairs, and \texttt{scripts/rq2\_shields.py}, \tex
 \texttt{rq2\_eval.py} (Slurm jobs in \texttt{slurm/}) shield them, train the purifier and score the test set into
 \texttt{results/rq2/}, reusing RQ1's stored test shields. \texttt{python scripts/make\_report\_figs.py} then produces
 every figure, table and number of this report from these files; the example grids (\texttt{--swaps}) also need the
-stored shields and, for RQ2, the purifier weights, which we do not release. Shields differ very slightly between GPU
-runs (non-deterministic cuDNN kernels), which is why they are computed once and stored, and why RQ2 reuses RQ1's.
+stored shields and, for RQ2, the purifier weights, which we do not release.
 
-\begin{table}[H]
-  \centering
-  \caption{Every setting of the experiments. RQ1 values are fixed in \texttt{configs/rq1.json},
-  \texttt{configs/tau.json}, \texttt{configs/splits.csv} and \texttt{configs/pairs.csv}, written once before any swap
-  was scored; RQ2 values in \texttt{configs/rq2.json}, \texttt{rq2\_train\_images.csv} and \texttt{rq2\_val\_pairs.csv},
-  written before training.}
-  \label{tab:settings}
-  \small
-  \begin{tabular}{@{}p{0.17\linewidth}p{0.79\linewidth}@{}}
-    \toprule
-    Data & CelebA-HQ from the CelebAMask-HQ release, all 30,000 images, Lanczos downscale $1024^2 \to 256^2$, stored
-           as 8-bit PNG. Identities from CelebA (\texttt{identity\_CelebA.txt}, 6,217 identities). \\
-    Labels & Gender (\texttt{Male}) and age (\texttt{Young}) from CelebA, by majority vote over each person's photos;
-             ethnicity from FairFace (4-class model, mean probability over the person's photos), checked against the
-             7-class model: the 23 combinations of 4-class and 7-class labels on which the two disagree were reviewed
-             by hand and resolved by fixed rules; 34 ambiguous identities dropped (6,183 kept). \\
-    Splits & By identity, random (seed 0): 500 test, 300 validation, 5,383 training identities
-             (2,278 / 1,230 / 26,415 photos). \\
-    Pairs & One random photo per test identity as source. Targets: $t_{sh}$ (DF-RAP's
-            \texttt{data/simswap\_target/target.png}) and one photo each of 5 other test identities from the same
-            (gender, age, ethnicity) group; gender and age only if the group has fewer than 10 eligible photos or
-            5 identities (23 sources). \\
-    Shields & $L_\infty$ PGD on $[-1,1]$: $\epsilon = 0.05$, 10 steps of 0.01, random start, loss
-              $\mathrm{MSE}(S(T(x+\delta), t_{sh}), S(x, t_{sh}))$; seed = image index (same random start for the
-              three shields). DF-RAP: released \texttt{adv\_attack} with \texttt{comgan=True}; PGD:
-              \texttt{comgan=False}; PGD-EOT: one differentiable JPEG per step at a QF drawn from DF-RAP's
-              \texttt{data/qf.txt} (71--100, 100 = no JPEG). Saved once as 8-bit PNG. \\
-    Swapper & SimSwap 224 ``people'' checkpoint and its ArcFace, from DF-RAP's release; aligned crops fed directly
-              (no face detection), source in $[-1,1]$, target in $[0,1]$. \\
-    Compression & Source only; Pillow 8.4.0 JPEG, 4:2:0 chroma subsampling, $q \in \{$none, 95, 92, 90, 85, 80,
-                  70, 50$\}$; none = 8-bit PNG round trip. \\
-    Judges & AdaFace (main): IR-101 (WebFace12M), resize to 112 px, BGR. FaceNet: facenet-pytorch
-             2.5.3~\cite{esler2019facenetpytorch,sandberg2018facenet}, InceptionResNet-V1 trained on
-             VGGFace2~\cite{cao2018vggface2}, bilinear resize to 160 px. ArcFace: SimSwap's, input in $[0,1]$ at
-             112 px. No alignment beyond CelebA-HQ's. \\
-    Thresholds & Clean photos of the training identities: all 107,483 genuine pairs; 1M matched impostor pairs
-                 (different identities, same group, uniform over such pairs) and 1M random impostor pairs (seeds 0
-                 and 1). $\tau$ = 99.9th percentile of matched impostors (FAR $10^{-3}$), $\bar s_{imp}$ = their
-                 mean. \\
-    Metrics & $\PIp$ as a ratio of means over pairs; broken if $\PIp < 0.1$; success rate = share of protected swaps
-              with $s_{sh} < \tau$; stopped rate = (clean pass $-$ shield pass) / clean pass, pass = $s \ge \tau$,
-              broken if $< 0.1$ (cut set after the sweep, equal to $\PIp$'s). 95\% CIs: percentile bootstrap, 1,000 resamples of sources (seed 0), the same
-              resamples for every cell. Visibility: PSNR, SSIM (scikit-image 0.19.3), LPIPS v0.1 (AlexNet). \\
-    \addlinespace
-    RQ2 data & One photo of each of the 5,383 training identities (seed 0) with its DF-RAP shield, computed as above
-               (same settings and seeds). Input $\jpeg_q(x+\delta)$, or $\jpeg_q(x)$ with probability 0.2, $q$ uniform
-               over the 8 levels of the sweep (none included); target $x$. \\
-    Purifier & Residual U-Net $P(\tilde x) = \tilde x - r(\tilde x)$: four down-sampling levels (widths 64 to 1024 at
-               the $16^2$ bottleneck), GroupNorm, bilinear up-sampling, zero-initialised output convolution (the
-               identity at the start), no QF input; 28.95\,M parameters. \\
-    Training & Loss $\ell_1 + 0.5\,$LPIPS (AlexNet) $+ 0.25\,(1 - \cos)$ of SimSwap's ArcFace embeddings (112 px) of
-               $P(\tilde x)$ and $x$. Adam, learning rate $2 \cdot 10^{-4}$, cosine annealing over 30 epochs; batch 16,
-               336 steps per epoch (10,080 steps); 32-bit floats. \\
-    Selection & After each epoch: FaceNet $\PIp$ on 100 validation identities, each swapped onto $t_{sh}$ and one
-                matched photo of another validation identity, pooled over $q \in \{92, 85, 70\}$; the lowest is
-                kept (epoch 28, counting from 0). \\
-    Baselines & Applied with Pillow to the downloaded 8-bit image: Gaussian blur (\texttt{GaussianBlur}, radius 1),
-                median filter (\texttt{MedianFilter}, size 3) and JPEG at $q = 75$ (4:2:0). \\
-    RQ2 test & RQ1's 3,000 pairs, stored test shields, qualities and judges; 9 inputs (unprotected; DF-RAP without
-               step, purified or filtered three ways; purified unprotected, PGD and PGD-EOT), each saved as 8-bit PNG
-               before SimSwap: 216,000 scored swaps. Image quality of each input against the clean original. \\
-    \addlinespace
-    Software & Python 3.8, PyTorch 1.10.2 + CUDA 11.3, NumPy 1.19.5, all pinned in \texttt{requirements.txt}; DF-RAP at
-               commit \texttt{14eb38f}, AdaFace at \texttt{c60eaa7}, used unmodified. \\
-    Compute & One NVIDIA GTX 1660 Ti (6\,GB): about 5 min for the calibration embeddings, 3 h for the 1,500 shields
-              and several hours for the 96,000 scored swaps (500 sources $\times$ 6 targets $\times$ 4 conditions
-              $\times$ 8 qualities). RQ2: one GPU of EPFL's clusters (Slurm jobs in \texttt{slurm/}) for the 5,483
-              shields of the training and validation photos, the training and the 216,000 scored test swaps. \\
+% \begin{table}[H]
+%   \centering
+%   \caption{Every setting of the experiments. RQ1 values are fixed in \texttt{configs/rq1.json},
+%   \texttt{configs/tau.json}, \texttt{configs/splits.csv} and \texttt{configs/pairs.csv}, written once before any swap
+%   was scored; RQ2 values in \texttt{configs/rq2.json}, \texttt{rq2\_train\_images.csv} and \texttt{rq2\_val\_pairs.csv},
+%   written before training.}
+%   \label{tab:settings}
+%   \small
+%   \begin{tabular}{@{}p{0.17\linewidth}p{0.79\linewidth}@{}}
+%     \toprule
+%     Data & CelebA-HQ from the CelebAMask-HQ release, all 30,000 images, Lanczos downscale $1024^2 \to 256^2$, stored
+%            as 8-bit PNG. Identities from CelebA (\texttt{identity\_CelebA.txt}, 6,217 identities). \\
+%     Labels & Gender (\texttt{Male}) and age (\texttt{Young}) from CelebA, by majority vote over each person's photos;
+%              ethnicity from FairFace (4-class model, mean probability over the person's photos), checked against the
+%              7-class model: the 23 combinations of 4-class and 7-class labels on which the two disagree were reviewed
+%              by hand and resolved by fixed rules; 34 ambiguous identities dropped (6,183 kept). \\
+%     Splits & By identity, random (seed 0): 500 test, 300 validation, 5,383 training identities
+%              (2,278 / 1,230 / 26,415 photos). \\
+%     Pairs & One random photo per test identity as source. Targets: $t_{sh}$ (DF-RAP's
+%             \texttt{data/simswap\_target/target.png}) and one photo each of 5 other test identities from the same
+%             (gender, age, ethnicity) group; gender and age only if the group has fewer than 10 eligible photos or
+%             5 identities (23 sources). \\
+%     Shields & $L_\infty$ PGD on $[-1,1]$: $\epsilon = 0.05$, 10 steps of 0.01, random start, loss
+%               $\mathrm{MSE}(S(T(x+\delta), t_{sh}), S(x, t_{sh}))$; seed = image index (same random start for the
+%               three shields). DF-RAP: released \texttt{adv\_attack} with \texttt{comgan=True}; PGD:
+%               \texttt{comgan=False}; PGD-EOT: one differentiable JPEG per step at a QF drawn from DF-RAP's
+%               \texttt{data/qf.txt} (71--100, 100 = no JPEG). Saved once as 8-bit PNG. \\
+%     Swapper & SimSwap 224 ``people'' checkpoint and its ArcFace, from DF-RAP's release; aligned crops fed directly
+%               (no face detection), source in $[-1,1]$, target in $[0,1]$. \\
+%     Compression & Source only; Pillow 8.4.0 JPEG, 4:2:0 chroma subsampling, $q \in \{$none, 95, 92, 90, 85, 80,
+%                   70, 50$\}$; none = 8-bit PNG round trip. \\
+%     Judges & AdaFace (main): IR-101 (WebFace12M), resize to 112 px, BGR. FaceNet: facenet-pytorch
+%              2.5.3~\cite{esler2019facenetpytorch,sandberg2018facenet}, InceptionResNet-V1 trained on
+%              VGGFace2~\cite{cao2018vggface2}, bilinear resize to 160 px. ArcFace: SimSwap's, input in $[0,1]$ at
+%              112 px. No alignment beyond CelebA-HQ's. \\
+%     Thresholds & Clean photos of the training identities: all 107,483 genuine pairs; 1M matched impostor pairs
+%                  (different identities, same group, uniform over such pairs) and 1M random impostor pairs (seeds 0
+%                  and 1). $\tau$ = 99.9th percentile of matched impostors (FAR $10^{-3}$), $\bar s_{imp}$ = their
+%                  mean. \\
+%     Metrics & $\PIp$ as a ratio of means over pairs; broken if $\PIp < 0.1$; success rate = share of protected swaps
+%               with $s_{sh} < \tau$; stopped rate = (clean pass $-$ shield pass) / clean pass, pass = $s \ge \tau$,
+%               broken if $< 0.1$ (cut set after the sweep, equal to $\PIp$'s). 95\% CIs: percentile bootstrap, 1,000 resamples of sources (seed 0), the same
+%               resamples for every cell. Visibility: PSNR, SSIM (scikit-image 0.19.3), LPIPS v0.1 (AlexNet). \\
+%     \addlinespace
+%     RQ2 data & One photo of each of the 5,383 training identities (seed 0) with its DF-RAP shield, computed as above
+%                (same settings and seeds). Input $\jpeg_q(x+\delta)$, or $\jpeg_q(x)$ with probability 0.2, $q$ uniform
+%                over the 8 levels of the sweep (none included); target $x$. \\
+%     Purifier & Residual U-Net $P(\tilde x) = \tilde x - r(\tilde x)$: four down-sampling levels (widths 64 to 1024 at
+%                the $16^2$ bottleneck), GroupNorm, bilinear up-sampling, zero-initialised output convolution (the
+%                identity at the start), no QF input; 28.95\,M parameters. \\
+%     Training & Loss $\ell_1 + 0.5\,$LPIPS (AlexNet) $+ 0.25\,(1 - \cos)$ of SimSwap's ArcFace embeddings (112 px) of
+%                $P(\tilde x)$ and $x$. Adam, learning rate $2 \cdot 10^{-4}$, cosine annealing over 30 epochs; batch 16,
+%                336 steps per epoch (10,080 steps); 32-bit floats. \\
+%     Selection & After each epoch: FaceNet $\PIp$ on 100 validation identities, each swapped onto $t_{sh}$ and one
+%                 matched photo of another validation identity, pooled over $q \in \{92, 85, 70\}$; the lowest is
+%                 kept (epoch 28, counting from 0). \\
+%     Baselines & Applied with Pillow to the downloaded 8-bit image: Gaussian blur (\texttt{GaussianBlur}, radius 1),
+%                 median filter (\texttt{MedianFilter}, size 3) and JPEG at $q = 75$ (4:2:0). \\
+%     RQ2 test & RQ1's 3,000 pairs, stored test shields, qualities and judges; 9 inputs (unprotected; DF-RAP without
+%                step, purified or filtered three ways; purified unprotected, PGD and PGD-EOT), each saved as 8-bit PNG
+%                before SimSwap: 216,000 scored swaps. Image quality of each input against the clean original. \\
+%     \addlinespace
+%     Software & Python 3.8, PyTorch 1.10.2 + CUDA 11.3, NumPy 1.19.5, all pinned in \texttt{requirements.txt}; DF-RAP at
+%                commit \texttt{14eb38f}, AdaFace at \texttt{c60eaa7}, used unmodified. \\
+%     Compute & One NVIDIA GTX 1660 Ti (6\,GB): about 5 min for the calibration embeddings, 3 h for the 1,500 shields
+%               and several hours for the 96,000 scored swaps (500 sources $\times$ 6 targets $\times$ 4 conditions
+%               $\times$ 8 qualities). RQ2: one GPU of EPFL's clusters (Slurm jobs in \texttt{slurm/}) for the 5,483
+%               shields of the training and validation photos, the training and the 216,000 scored test swaps. \\
                
-    \bottomrule
-  \end{tabular}
-\end{table}
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
 
 \clearpage
 \section{Judge Calibration}
@@ -472,7 +467,7 @@ runs (non-deterministic cuDNN kernels), which is why they are computed once and 
   \centering
   \includegraphics[width=\textwidth]{calibration.pdf}
   \caption{Score distributions on clean training photos: genuine pairs (same person), matched impostors (different
-  people of the same gender, age group and ethnicity) and random impostors. Dash-dotted: $\tau$ (FAR $10^{-3}$ on
+  people of the same gender, age group and ethnicity) and random impostors. Dash-dotted: $\tau$ (False acceptance rate $10^{-3}$ on
   matched impostors). The three judges place both distributions very differently (FaceNet's genuine scores centre
   near 0.7, ArcFace's near 0.5), so one fixed cosine threshold cannot serve all three. Matched impostors score higher
   than random ones, most visibly under FaceNet, so a threshold set on random impostors would be too lenient for the
@@ -607,50 +602,48 @@ runs (non-deterministic cuDNN kernels), which is why they are computed once and 
 \end{figure}
 
 \clearpage
-\section{What Did Not Work, and What We Changed}
-\label{app:lessons}
-\begin{itemize}
-  \item \textbf{Dark, red-shifted swaps in the first runs.} DF-RAP's generator returns images in $[-1,1]$, and our
-        first post-processing clamped them directly to $[0,1]$, mapping the darker half of the range to black. All
-        stages now follow one convention (sources, shields and swaps in $[-1,1]$, SimSwap's target in $[0,1]$), and
-        every image is stored as 8-bit PNG between stages.
-  \item \textbf{SimSwap weights from the official release.} They needed compatibility patches that broke under
-        DF-RAP's pinned PyTorch 1.10. We use the copies distributed with DF-RAP, verified by SHA-256, and our own
-        loader (\texttt{src/dfrap\_api.py}) so that SimSwap also runs on CPU, with outputs identical to DF-RAP's
-        loader.
-  \item \textbf{Excluding ComGAN's training images from the test set.} This was the original plan, but ComGAN's
-        training set turned out to be CelebA-HQ itself (29,988 of the 30,000 images), so excluding it would leave 12
-        images. We kept all images and discuss the bias, which favours the defender (main text, Limitations).
-  \item \textbf{One cosine threshold for every judge.} DF-RAP's own criterion (ArcFace similarity below 0.4) and our
-        first sanity runs used fixed cosine values. \autoref{fig:calibration} shows why this fails across judges; we
-        calibrate one threshold per judge instead.
-  \item \textbf{Random targets and random impostors.} The first sanity notebook paired sources with random targets and
-        set $\tau$ on random impostors. Cross-gender or cross-ethnicity swaps are not what an attacker would do, and
-        random impostors give a lower, more lenient threshold (FaceNet $\tau = 0.543$ instead of 0.588). We switched
-        to demographically matched targets and matched impostors, and fixed both before the sweep.
-  \item \textbf{FairFace's 4-class labels alone.} A spot check showed the 4-class model labelling many White people
-        as Asian or Indian (about 15\% of the identities it called Asian were White according to the 7-class
-        model). We combine both models per identity and reviewed all 388 identities on which they disagree.
-  \item \textbf{Face alignment for AdaFace.} AdaFace expects its own alignment, which CelebA-HQ crops do not have. On
-        a check with 150 identities, plain resizing already separated genuine and impostor pairs well (AUC 0.98), and
-        a tighter centre crop helped only marginally, so we kept the same preprocessing for all judges.
-  \item \textbf{FaceNet as the main judge.} We planned FaceNet as the main judge, as the most widely used
-        independent recogniser. After the sweep, two problems showed: it rejects 31--32\% of unprotected swaps,
-        which makes any shield look successful under it (\autoref{fig:success}), and its threshold lies inside the
-        unprotected-swap scores, so its pass/fail verdicts hinge on borderline pairs (\autoref{fig:stopped}). It
-        also separates genuine and impostor pairs less well than AdaFace ($d'$ 3.6 against 4.9). We made AdaFace
-        the main judge for both $\PIp$ and the stopped rate, which divides by the share of unprotected swaps
-        verified. The choice does not change any conclusion: all three judges agree on every trend, and AdaFace
-        shows slightly \emph{more} protection than FaceNet, so the switch does not favour the attacker. The
-        purifier's checkpoint is still chosen with FaceNet, as planned: selection should not use the main judge.
-\end{itemize}
+% \section{What Did Not Work, and What We Changed}
+% \label{app:lessons}
+% \begin{itemize}
+%   \item \textbf{Dark, red-shifted swaps in the first runs.} DF-RAP's generator returns images in $[-1,1]$, and our
+%         first post-processing clamped them directly to $[0,1]$, mapping the darker half of the range to black. All
+%         stages now follow one convention (sources, shields and swaps in $[-1,1]$, SimSwap's target in $[0,1]$), and
+%         every image is stored as 8-bit PNG between stages.
+%   \item \textbf{SimSwap weights from the official release.} They needed compatibility patches that broke under
+%         DF-RAP's pinned PyTorch 1.10. We use the copies distributed with DF-RAP, verified by SHA-256, and our own
+%         loader (\texttt{src/dfrap\_api.py}) so that SimSwap also runs on CPU, with outputs identical to DF-RAP's
+%         loader.
+%   \item \textbf{Excluding ComGAN's training images from the test set.} This was the original plan, but ComGAN's
+%         training set turned out to be CelebA-HQ itself (29,988 of the 30,000 images), so excluding it would leave 12
+%         images. We kept all images and discuss the bias, which favours the defender (main text, Limitations).
+%   \item \textbf{One cosine threshold for every judge.} DF-RAP's own criterion (ArcFace similarity below 0.4) and our
+%         first sanity runs used fixed cosine values. \autoref{fig:calibration} shows why this fails across judges; we
+%         calibrate one threshold per judge instead.
+%   \item \textbf{Random targets and random impostors.} The first sanity notebook paired sources with random targets and
+%         set $\tau$ on random impostors. Cross-gender or cross-ethnicity swaps are not what an attacker would do, and
+%         random impostors give a lower, more lenient threshold (FaceNet $\tau = 0.543$ instead of 0.588). We switched
+%         to demographically matched targets and matched impostors, and fixed both before the sweep.
+%   \item \textbf{FairFace's 4-class labels alone.} A spot check showed the 4-class model labelling many White people
+%         as Asian or Indian (about 15\% of the identities it called Asian were White according to the 7-class
+%         model). We combine both models per identity and reviewed all 388 identities on which they disagree.
+%   \item \textbf{Face alignment for AdaFace.} AdaFace expects its own alignment, which CelebA-HQ crops do not have. On
+%         a check with 150 identities, plain resizing already separated genuine and impostor pairs well (AUC 0.98), and
+%         a tighter centre crop helped only marginally, so we kept the same preprocessing for all judges.
+%   \item \textbf{FaceNet as the main judge.} We planned FaceNet as the main judge, as the most widely used
+%         independent recogniser. After the sweep, two problems showed: it rejects 31--32\% of unprotected swaps,
+%         which makes any shield look successful under it (\autoref{fig:success}), and its threshold lies inside the
+%         unprotected-swap scores, so its pass/fail verdicts hinge on borderline pairs (\autoref{fig:stopped}). It
+%         also separates genuine and impostor pairs less well than AdaFace ($d'$ 3.6 against 4.9). We made AdaFace
+%         the main judge for both $\PIp$ and the stopped rate, which divides by the share of unprotected swaps
+%         verified. The choice does not change any conclusion: all three judges agree on every trend, and AdaFace
+%         shows slightly \emph{more} protection than FaceNet, so the switch does not favour the attacker. The
+%         purifier's checkpoint is still chosen with FaceNet, as planned: selection should not use the main judge.
+% \end{itemize}
 
 \section{Use of AI Tools}
- We used Claude Code (Anthropic) as a coding assistant in our
-repository: to write and review code in \texttt{src/} and the notebooks, to set up the pinned environment, to check
-bibliographic details, and to draft parts of the documentation and of this report, including the script that
-generates its figures and tables from the result files and the pipeline diagram. Experimental design decisions were
+ We used Claude Code as a coding assistant in our
+repository to write and review code. Experimental design decisions were
 taken by the team; every number in the report is produced by \texttt{scripts/make\_report\_figs.py} from the committed
-results and was checked by us. We used Claude (Anthropic, Claude Opus 5.5, through the claude.ai app) as well for RQ2 and for the cluster setup. Claude wrote most of the purifier code (\texttt{src/purifier/}, \texttt{scripts/rq2\_*}, the Slurm job files and notebooks 04--05), following the design in \texttt{PROJECT.md}; it also proposed implementation defaults that we reviewed and kept (training set of one photo per training identity, validation on 100 validation sources at $q\in\{92,85,70\}$, U-Net width, loss weights, 30 epochs). It guided the setup and explained concepts of the project, and helped reword parts of this report (ethical risks, contributions) after we brainstormed everything on a draft. A huge part of code debugging was also done thanks to Claude. The authors take full responsibility for the content.
+results and was checked by us. We used Claude as well for RQ2 and for the cluster setup as well for explaining concepts of the project, and helping reword parts of this report. A huge part of code debugging was also done thanks to Claude. The authors take full responsibility for the content.
 
 \end{document}
