@@ -1,0 +1,28 @@
+{
+  "base": 64,
+  "levels": 4,
+  "batch_size": 16,
+  "lr": 0.0002,
+  "epochs": 30,
+  "weights": {
+    "l1": 1.0,
+    "lpips": 0.5,
+    "identity": 0.25
+  },
+  "p_clean": 0.2,
+  "num_workers": 8,
+  "seed": 0,
+  "log_every": 50,
+  "amp": false,
+  "shield": "DF-RAP",
+  "qualities": [
+    "none",
+    95,
+    92,
+    90,
+    85,
+    80,
+    70,
+    50
+  ]
+}
