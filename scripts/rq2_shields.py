@@ -1,4 +1,4 @@
-"""RQ2 phase 3, step 1: DF-RAP shields of the purifier's training and validation photos (PROJECT.md §4.7, setup A).
+"""RQ2 phase 3, step 1: DF-RAP shields of the purifier's training and validation photos (setup A).
 
 Long (thousands of PGD runs through ComGAN + SimSwap) → run as a Slurm job (slurm/rq2_shields.sbatch), not in a
 notebook. Resumable: existing PNGs are skipped, so a killed or timed-out job is simply resubmitted.

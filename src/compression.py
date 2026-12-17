@@ -1,4 +1,4 @@
-"""Compression used for evaluation (PROJECT.md §4.3): real JPEG through Pillow, never ComGAN.
+"""Compression used for evaluation: real JPEG through Pillow, never ComGAN.
 
 All functions take and return 1x3xHxW tensors in [-1, 1] (DF-RAP's convention for sources and shields), on the
 input's device. Compression is applied to the *source* image only (the photo the user uploads); targets stay clean.

@@ -1,4 +1,4 @@
-"""Residual U-Net purifier (PROJECT.md §4.7). Input and output: Nx3x256x256 in [-1, 1]. Blind: no QF input.
+"""Residual U-Net purifier. Input and output: Nx3x256x256 in [-1, 1]. Blind: no QF input.
 
     net = ResidualUNet(base=64, levels=4)      # 64 → 128 → 256 → 512 channels, bottleneck 1024 at 16×16
     y = net(x_tilde)                           # = x_tilde − r(x_tilde), not clamped (training)

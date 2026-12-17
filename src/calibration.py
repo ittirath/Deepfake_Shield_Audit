@@ -1,4 +1,4 @@
-"""Face-verification threshold τ and impostor floor s_imp per judge (PROJECT.md §3.6, §4.4), from clean images of
+"""Face-verification threshold τ and impostor floor s_imp per judge, from clean images of
 **training** identities only (the test set is never touched).
 
   * genuine pairs  : every pair of two photos of the same person (→ TAR at τ, sanity check)

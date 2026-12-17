@@ -9,7 +9,7 @@ Outputs:
   data/celebahq_256/{hq_idx:05d}.png   RGB, 8-bit PNG, LANCZOS downscale 1024 → 256 (existing files are skipped)
   data/celebahq_256/_index.csv          hq_idx, celeba_file, identity   (identity → identity-disjoint splits)
 
-No filtering against ComGAN's training set: it is CelebA-HQ itself (PROJECT.md §4.2), so all 30k images are kept.
+No filtering against ComGAN's training set: it is CelebA-HQ itself, so all 30k images are kept.
 
 Usage (dfrap env):
   python scripts/prepare_celebahq.py               # ~a few minutes the first time, safe to re-run

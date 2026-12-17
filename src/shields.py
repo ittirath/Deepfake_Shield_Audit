@@ -1,4 +1,4 @@
-"""PGD-EOT shield (PROJECT.md §3.5): DF-RAP's PGD loop with a random differentiable JPEG in place of ComGAN.
+"""PGD-EOT shield: DF-RAP's PGD loop with a random differentiable JPEG in place of ComGAN.
 
 DF-RAP code is reached only through `dfrap_api` (DiffJPEG, qf.txt). The loop copies the SimSwap branch of DF-RAP's
 `LinfPGDAttack.perturb` (same loss, epsilon, step, 10 steps, np.random start), so the three shields cost the same:

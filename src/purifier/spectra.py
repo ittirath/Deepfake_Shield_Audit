@@ -1,4 +1,4 @@
-"""What does the purifier have to remove? (notebook 04, motivates PROJECT.md §4.7 "Generalisation").
+"""What does the purifier have to remove? (notebook 04).
 
     radial_spectrum(delta)                      energy of δ per spatial frequency (0 = flat, 0.5 = Nyquist)
     surviving_share(x, x_shield, qualities)     ‖J_q(x+δ) − J_q(x)‖ / ‖δ‖: how much of the shield JPEG lets through

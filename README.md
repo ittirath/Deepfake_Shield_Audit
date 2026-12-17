@@ -1,7 +1,7 @@
 # Deepfake Shield Audit
 Is social-media compression a vulnerability factor for anti-deepfake shields?
 We audit DF-RAP against SimSwap under compression, and train a U-Net to strip the shield.
-Project context, methods and decisions: [PROJECT.md](PROJECT.md). Short proposal for the supervisor: [docs/proposal/proposal.pdf](docs/proposal/proposal.pdf) (source: `proposal.html`).
+Short proposal for the supervisor: [docs/proposal/proposal.pdf](docs/proposal/proposal.pdf) (source: `proposal.html`).
 
 ## Pipeline
 CelebA-HQ (256) -> DF-RAP (shield) -> JPEG compression -> U-Net (purify) -> SimSwap -> FaceNet / AdaFace / ArcFace (score)
@@ -15,7 +15,7 @@ Target layout. Only our own code and results are tracked; everything else is git
 
 ```
 deepfake-shield-audit/
-├── PROJECT.md  README.md  requirements.txt
+├── README.md  requirements.txt
 ├── docs/proposal/  proposal.html (source) · proposal.pdf
 ├── scripts/  setup_dfrap.sh · prepare_celebahq.py · annotate_demographics.py · smoke_test.py
 ├── src/      dfrap_api.py   ← the only module that imports DF_RAP
@@ -109,7 +109,7 @@ The third judge, **FaceNet**, needs no manual download: `facenet-pytorch` fetche
 - We use CelebAMask-HQ as the source of CelebA-HQ because it also contains `CelebA-HQ-to-CelebA-mapping.txt`, which links
   every CelebA-HQ image to its CelebA file. That gives the identity of each image (for identity-disjoint splits).
 - DF-RAP's OSN-transmission dataset (ComGAN's training set) is **not** needed. We used it once to check its overlap with
-  CelebA-HQ: it *is* CelebA-HQ (29,988 / 30,000 images), and we keep all images on purpose (PROJECT.md §4.2).
+  CelebA-HQ: it *is* CelebA-HQ (29,988 / 30,000 images), and we keep all images on purpose.
 - Leave the zip as it is (`setup_dfrap.sh` extracts it). The masks in it are not used.
 - From CelebA we only need these two annotation files. The CelebA images themselves (`img_align_celeba.zip`) are not needed.
 - Everything runs in the single `dfrap` env, including AdaFace and FairFace.
@@ -129,7 +129,7 @@ the `external/DF_RAP` repository only shows real edits to its code (there should
 `data/celebahq_256/_demographics.csv` holds, per image, CelebA's gender/age and the ethnicity predicted by the
 [FairFace](https://github.com/joojs/fairface) classifier (4- and 7-class models, one label per person). It is raw model output: the final
 label used for matched pairs is `demographics.load_demographics()["ethnicity"]` (`src/demographics.py`), where the
-conflicts between the two models are resolved by rules set by manual inspection (`notebooks/02_demographic_labels.ipynb`). It is committed, so **you don't need FairFace**. To regenerate it (method: PROJECT.md §4.2):
+conflicts between the two models are resolved by rules set by manual inspection (`notebooks/02_demographic_labels.ipynb`). It is committed, so **you don't need FairFace**. To regenerate it:
 
 | What | Link | Put it at | SHA-256 |
 |---|---|---|---|

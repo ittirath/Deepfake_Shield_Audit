@@ -1,4 +1,4 @@
-# RQ2 training — files and how to run (add the useful parts to PROJECT.md §8.2 / §11 / §12)
+# RQ2 training — files and how to run
 
 ## New files
 src/purifier/            config.py · data.py · model.py · losses.py · train.py · spectra.py
@@ -18,7 +18,7 @@ runs/
 3. notebook 05 §1–3 (checks + baseline), then  sbatch slurm/rq2_train.sbatch
 4. notebook 05 §5–8 (curves, figures, summary)
 
-## Decision log lines (PROJECT.md §12)
+## Decision log
 | date | RQ2 purifier code in src/purifier (resumable, write-once configs/rq2*); long steps as Slurm scripts, notebooks 04–05 for decisions and figures | Shield generation and training take hours on Izar; notebooks would die with the connection |
 | date | Training set spread over identities (one photo per training identity first), N fixed in notebook 04 §2 from measured time per shield | Most identity diversity for a given compute budget; test faces are always unseen |
 | date | Validation = 100 validation sources × (t_sh + 1 matched target) × q ∈ {92, 85, 70}, FaceNet PI′ every epoch; best checkpoint = lowest PI′ | Cheap enough per epoch, independent judge, never test |

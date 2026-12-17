@@ -1,4 +1,4 @@
-"""Identity splits and demographically matched (source, target) pairs (PROJECT.md §4.2).
+"""Identity splits and demographically matched (source, target) pairs.
 
 Labels per **identity** (a person stays in one group):
   * ethnicity : `demographics.load_demographics()` (FairFace + manual rules; identities without a label are excluded)

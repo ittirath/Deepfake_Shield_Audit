@@ -1,4 +1,4 @@
-"""RQ2 configuration, fixed once *before* the long runs (same rule as RQ1's configs, PROJECT.md §8.6).
+"""RQ2 configuration, fixed once *before* the long runs (same rule as RQ1's configs).
 
 Written by notebook 04 §2 (first run), read everywhere else — notebooks 04–05 and the Slurm scripts:
 

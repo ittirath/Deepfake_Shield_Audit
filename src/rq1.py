@@ -1,4 +1,4 @@
-"""RQ1 heavy loops (PROJECT.md §4.5 step 1–2): shields once per source, then the JPEG sweep on every pair.
+"""RQ1 heavy loops: shields once per source, then the JPEG sweep on every pair.
 
 Both loops write to disk as they go and skip finished work, so an interrupted run (kernel restart, OOM kill) resumes
 where it stopped. Nothing large is kept in memory: shields live as 8-bit PNGs, swaps are scored and dropped.
@@ -6,7 +6,7 @@ where it stopped. Nothing large is kept in memory: shields live as 8-bit PNGs, s
     rq1.generate_shields(source_hqs, simG, ComG, ComG_woj, shield_dir)       # {shield}/{hq:05d}.png
     rq1.run_swaps(pair_table, judges, simG, shield_dir, out_csv, qualities)   # one CSV row per (pair, shield, q)
 
-Conditions (PROJECT.md §4.6): "clean" = x (C0 at q = none, C1 below), a shield = x+δ (C2 at q = none, C3 below).
+Conditions: "clean" = x (C0 at q = none, C1 below), a shield = x+δ (C2 at q = none, C3 below).
 The JPEG is applied to the source only; the target stays clean.
 """
 import time

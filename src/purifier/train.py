@@ -1,4 +1,4 @@
-"""Resumable purifier training + validation PI′ (PROJECT.md §4.7). Everything a run produces lives in one folder:
+"""Resumable purifier training + validation PI′. Everything a run produces lives in one folder:
 
     runs/{run_name}/config.json    hyper-parameters (written once, checked on resume)
                     train_log.csv  one row every `log_every` steps: loss parts, share of clean inputs

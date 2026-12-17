@@ -1,4 +1,4 @@
-"""Write-once config files (PROJECT.md §8.6): splits, pairs, τ and RQ1 constants are fixed *before* the experiments.
+"""Write-once config files: splits, pairs, τ and RQ1 constants are fixed *before* the experiments.
 
 The first call builds the content and writes it; every later call only reads the file, so nothing is silently
 regenerated (delete the file by hand to rebuild it on purpose). All functions take a path, so a test run can point

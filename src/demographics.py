@@ -1,4 +1,4 @@
-"""Final ethnicity label per identity, used for demographically matched pairs (PROJECT.md §4.2).
+"""Final ethnicity label per identity, used for demographically matched pairs.
 
 `data/celebahq_256/_demographics.csv` (scripts/annotate_demographics.py) holds the raw FairFace output: per identity a
 4-class label `race4_id` and a 7-class label `race7_id`, and `race4_ok = 0` where they conflict. This module turns it

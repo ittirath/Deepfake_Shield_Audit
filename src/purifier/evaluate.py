@@ -1,4 +1,4 @@
-"""RQ2 test evaluation (PROJECT.md §4.6–4.7, conditions C4–C7): the RQ1 sweep again, with a purifier (or a cheap
+"""RQ2 test evaluation (conditions C4–C7): the RQ1 sweep again, with a purifier (or a cheap
 baseline) between the JPEG and SimSwap. Run once, at the end, on the 500 TEST sources and the best checkpoint.
 
     attacker downloads J_q(source) ──► method(·) ──► 8-bit PNG ──► SimSwap(·, target) ──► FaceNet / AdaFace / ArcFace

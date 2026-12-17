@@ -1,4 +1,4 @@
-"""Purifier loss (PROJECT.md §4.7): λ1·|P(x̃) − x|₁ + λ2·LPIPS(P(x̃), x) + λ3·(1 − cos(AF(P(x̃)), AF(x))).
+"""Purifier loss: λ1·|P(x̃) − x|₁ + λ2·LPIPS(P(x̃), x) + λ3·(1 − cos(AF(P(x̃)), AF(x))).
 
 AF = SimSwap's own ArcFace, the channel through which the shield acts (§3.1): the identity term asks for the
 *identity* SimSwap reads to be restored, not pixel-perfect images. Since AF is also the optimistic judge, the

@@ -1,4 +1,4 @@
-"""The ONLY module that imports DF_RAP code (PROJECT.md §8.2). Works on GPU or CPU.
+"""The ONLY module that imports DF_RAP code. Works on GPU or CPU.
 
 DF_RAP is used as released (never edited). Two things are done differently from DF_RAP's own entry points:
   * SimSwap is built by `SimSwap` below instead of DF_RAP's `fsModel`, which hard-codes `cuda:0`.

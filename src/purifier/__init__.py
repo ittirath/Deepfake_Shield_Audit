@@ -1,4 +1,4 @@
-"""RQ2: learned purifier that strips the shield after JPEG compression (PROJECT.md §4.7).
+"""RQ2: learned purifier that strips the shield after JPEG compression.
 
     purifier.model      residual U-Net P(x̃) = x̃ − r(x̃), save / load checkpoints
     purifier.data       training / validation images, training shields (PNG), on-the-fly JPEG dataset

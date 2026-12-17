@@ -97,7 +97,7 @@ check "SimSwap/arcface_model/arcface_checkpoint.tar"   c32fab2e978b25def0c201b5b
 check "SimSwap/checkpoints/people/latest_net_G.pth"    24caf144e9aabd5acd1127b06f13ed3528240adb9e747d77a94ac3f33e672330
 check "checkpoints/ComGAN/ComG_model.pt"               ce048a1ad0a82d13c7328eb5b9a73dca88133ce5cf365406b0a2a6af2f4b079c
 
-# 4️⃣ Our dataset: CelebA-HQ (from CelebAMask-HQ) + CelebA identity labels (PROJECT.md §4.2)
+# 4️⃣ Our dataset: CelebA-HQ (from CelebAMask-HQ) + CelebA identity labels
 echo "4. CelebA-HQ"
 HQ_ZIP="$ROOT/data/CelebAMask-HQ.zip"
 HQ="$ROOT/data/CelebAMask-HQ"
@@ -121,7 +121,7 @@ else
   warn "data/celebahq_256/ not prepared yet → python scripts/prepare_celebahq.py"
 fi
 
-# 5️⃣ AdaFace weights (second independent judge, PROJECT.md §4.4). The repo itself was cloned in step 1
+# 5️⃣ AdaFace weights (second independent judge). The repo itself was cloned in step 1
 echo "5. AdaFace weights"
 ADA_CKPT="$ADA/pretrained/adaface_ir101_webface12m.ckpt"
 if [ ! -f "$ADA_CKPT" ]; then

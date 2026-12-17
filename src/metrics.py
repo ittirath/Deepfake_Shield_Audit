@@ -1,4 +1,4 @@
-"""Identity judges and image metrics (PROJECT.md §4.4). Images are 1x3xHxW (or Nx3xHxW) tensors in [-1, 1].
+"""Identity judges and image metrics. Images are 1x3xHxW (or Nx3xHxW) tensors in [-1, 1].
 
     fn = facenet_embedder(device)     # main judge: FaceNet (InceptionResnetV1, VGGFace2), independent of the shield
     ada = adaface_embedder(device)    # second independent judge: AdaFace IR-101 (WebFace12M)

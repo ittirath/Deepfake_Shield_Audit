@@ -1,4 +1,4 @@
-"""Demographic labels for CelebA-HQ: CelebA gender/age + FairFace ethnicity (PROJECT.md §4.2).
+"""Demographic labels for CelebA-HQ: CelebA gender/age + FairFace ethnicity.
 
 One-off: the output CSV is committed (git-ignore exception) and the FairFace weights are deleted afterwards.
 To regenerate, re-download the weights (README → Demographic labels) and re-run.

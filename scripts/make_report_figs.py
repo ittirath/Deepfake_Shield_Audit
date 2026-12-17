@@ -34,7 +34,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 FIGS, TABLES = ROOT / "report" / "figs", ROOT / "report" / "tables"
-MAIN = "ADA"                 # main judge: best separation (d′ 4.9) and accepts 96 % of clean swaps (PROJECT.md §12)
+MAIN = "ADA"                 # main judge: best separation (d′ 4.9) and accepts 96 % of clean swaps
 JUDGES = ["ADA", "FN", "AF"]
 JUDGE_LABELS = {"ADA": "AdaFace (main)", "FN": "FaceNet", "AF": "ArcFace (attacked)"}
 QUALITIES = ["none", "95", "92", "90", "85", "80", "70", "50"]

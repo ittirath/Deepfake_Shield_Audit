@@ -1,4 +1,4 @@
-"""Images, training shields and the on-the-fly JPEG dataset of the purifier (PROJECT.md §4.7, setup A).
+"""Images, training shields and the on-the-fly JPEG dataset of the purifier (setup A).
 
 Threat model: the attacker shields photos of *other* people (training identities) to get (shielded, clean) pairs;
 the victim's clean photo is never available. Hence: training photos from the train split only, checkpoint selection
