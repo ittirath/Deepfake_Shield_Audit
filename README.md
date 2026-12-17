@@ -1,6 +1,8 @@
-# Deepfake Shield Audit
-Is social-media compression a vulnerability factor for anti-deepfake shields?
-We audit DF-RAP against SimSwap under compression, and train a U-Net to strip the shield.
+# Deepfake Shield Audit: DF-RAP against SimSwap after JPEG compression
+Code of the report *How Safe Is Your Selfie? Auditing DF-RAP Shield Robustness Against Face-Swap Deepfakes After
+Social-Media Compression*. We audit the DF-RAP anti-deepfake shield from the attacker's side: how much of its
+protection against the SimSwap face-swapper survives JPEG compression (RQ1), and whether a learned purifier, a U-Net
+trained on photos the attacker shields themselves, removes the rest (RQ2).
 Report: [report/main.tex](report/main.tex) (figures, tables and numbers made by `scripts/make_report_figs.py`).
 Project proposal, written before the experiments: [docs/proposal/proposal.pdf](docs/proposal/proposal.pdf) (source: `proposal.html`).
 To reproduce our results, follow **Setup** and then **Reproducing the results** below.

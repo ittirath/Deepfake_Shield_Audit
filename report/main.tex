@@ -325,9 +325,10 @@ protected swap in five is still verified: a false sense of security exists even 
 purifier, 95\% of protected swaps are verified, against 96\% of unprotected ones, so the shield offers almost no
 protection.
 
-\textbf{How we took it into account.} (i) We publish measurements, not a ready-made tool: we do not release the
-trained purifier weights (the code is released, as the course requires), and swaps are scored on the fly rather than
-stored, except for a few examples from a public research dataset shown in the figures. (ii) Our results point
+\textbf{How we took it into account.} (i) We release the code and the trained purifier weights, for
+reproducibility: DF-RAP's code is public, so any attacker could retrain the purifier from our description, and
+withholding the weights would mainly keep defenders from testing new shields against it. Swaps are scored on the fly
+rather than stored, except for a few examples from a public research dataset shown in the figures. (ii) Our results point
 defenders to concrete improvements: optimising over a wider QF range and over several targets, and testing against
 independent recognisers and purification. (iii) We use only the public CelebA-HQ research dataset; demographic labels
 are model predictions, used only to build matched pairs and never reported per person. 
@@ -364,7 +365,8 @@ training photos and validation pairs, and \texttt{scripts/rq2\_shields.py}, \tex
 \texttt{rq2\_eval.py} (Slurm jobs in \texttt{slurm/}) shield them, train the purifier and score the test set into
 \texttt{results/rq2/}, reusing RQ1's stored test shields. \texttt{python scripts/make\_report\_figs.py} then produces
 every figure, table and number of this report from these files; the example grids (\texttt{--swaps}) also need the
-stored shields and, for RQ2, the purifier weights, which we do not release.
+stored shields and, for RQ2, the purifier weights (\texttt{best.pt}, attached to the repository's release
+\texttt{purifier-v1}).
 
 % \begin{table}[H]
 %   \centering
