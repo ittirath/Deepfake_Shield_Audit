@@ -40,7 +40,8 @@
   \and
   Chiara CANDIOTTI
 }
-\date{December, 17th 2026}
+\date{December, 17th 2026\\[0.3em]
+  \small Code: \url{https://github.com/Candicci/deepfake-shield-audit}}
 
 \begin{document}
 
@@ -354,7 +355,8 @@ are model predictions, used only to build matched pairs and never reported per p
   \label{fig:pipeline}
 \end{figure}
 
-\paragraph{How to reproduce.} The repository's \texttt{README.md} lists the downloads (weights, CelebAMask-HQ, CelebA
+\paragraph{How to reproduce.} The repository's \texttt{README.md}
+(\url{https://github.com/Candicci/deepfake-shield-audit}) lists the downloads (weights, CelebAMask-HQ, CelebA
 annotations). Then \texttt{bash scripts/setup\_dfrap.sh} and \texttt{python scripts/prepare\_celebahq.py} build the
 image set, and \texttt{notebooks/03\_RQ1.ipynb} writes the configurations, shields and
 \texttt{results/rq1/swap\_scores.csv} (resumable). For RQ2, \texttt{notebooks/04\_purifier\_data.ipynb} fixes the
