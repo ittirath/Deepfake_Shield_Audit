@@ -8,5 +8,5 @@
 
     purifier.config     configs/rq2.json (write-once) + helpers shared by notebooks 04–05 and the Slurm scripts
 
-Evaluation on the test pairs (C4–C7, baselines) comes later, in `src/rq2.py` + notebook 06.
+    purifier.evaluate   test evaluation on the RQ1 pairs (C1, C3–C7, baselines); run by scripts/rq2_eval.py, plotted in notebook 06
 """

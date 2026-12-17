@@ -1,7 +1,7 @@
 """Identity judges and image metrics. Images are 1x3xHxW (or Nx3xHxW) tensors in [-1, 1].
 
-    fn = facenet_embedder(device)     # main judge: FaceNet (InceptionResnetV1, VGGFace2), independent of the shield
-    ada = adaface_embedder(device)    # second independent judge: AdaFace IR-101 (WebFace12M)
+    fn = facenet_embedder(device)     # second independent judge: FaceNet (InceptionResnetV1, VGGFace2); selects the purifier checkpoint
+    ada = adaface_embedder(device)    # main judge: AdaFace IR-101 (WebFace12M), independent of the shield
     af = arcface_embedder(simG)       # optimistic judge: SimSwap's own ArcFace, the network the shield attacks
     cos(fn(a), fn(b))                 # identity similarity in [-1, 1]
     psnr(a, b)                        # dB, on the [0, 1] scale

@@ -1,7 +1,9 @@
 # Deepfake Shield Audit
 Is social-media compression a vulnerability factor for anti-deepfake shields?
 We audit DF-RAP against SimSwap under compression, and train a U-Net to strip the shield.
-Short proposal for the supervisor: [docs/proposal/proposal.pdf](docs/proposal/proposal.pdf) (source: `proposal.html`).
+Report: [report/main.tex](report/main.tex) (figures, tables and numbers made by `scripts/make_report_figs.py`).
+Project proposal, written before the experiments: [docs/proposal/proposal.pdf](docs/proposal/proposal.pdf) (source: `proposal.html`).
+To reproduce our results, follow **Setup** and then **Reproducing the results** below.
 
 ## Pipeline
 CelebA-HQ (256) -> DF-RAP (shield) -> JPEG compression -> U-Net (purify) -> SimSwap -> FaceNet / AdaFace / ArcFace (score)
@@ -16,16 +18,25 @@ Target layout. Only our own code and results are tracked; everything else is git
 ```
 deepfake-shield-audit/
 ├── README.md  requirements.txt
-├── docs/proposal/  proposal.html (source) · proposal.pdf
+├── report/   main.tex · references.bib · pipeline.tex · figs/ · tables/   (figures and tables made by make_report_figs.py)
+├── docs/proposal/  proposal.html (source) · proposal.pdf · ShieldAuditPipeline.html
 ├── scripts/  setup_dfrap.sh · prepare_celebahq.py · annotate_demographics.py · smoke_test.py
+│             rq2_predownload.sh · rq2_shields.py · rq2_train.py · rq2_eval.py   (RQ2, run as Slurm jobs)
+│             make_report_figs.py   (every figure, table and number of the report)
 ├── src/      dfrap_api.py   ← the only module that imports DF_RAP
-│             compression.py (JPEG) · metrics.py (FaceNet / AdaFace / ArcFace) · shields.py (PGD-EOT)
+│             compression.py (JPEG) · metrics.py (FaceNet / AdaFace / ArcFace, PI′) · shields.py (PGD-EOT)
 │             demographics.py (final ethnicity per person) · pairs.py (splits, matched pairs) · calibration.py (τ)
 │             rq1.py (resumable shield / swap loops) · configs.py (write-once configs)
-├── notebooks/ 01_baseline_visual.ipynb · 02_demographic_labels.ipynb (FairFace conflicts → final ethnicity)
-│             03_RQ1.ipynb (RQ1 full run)
-├── configs/                 ← splits.csv · pairs.csv · tau.json · rq1.json, written once by notebook 03 (committed)
-├── results/                 ← result CSVs, e.g. rq1/swap_scores.csv (committed)
+│   └── purifier/  model.py (residual U-Net) · data.py · losses.py · train.py · evaluate.py (RQ2 test conditions)
+│                  spectra.py (what the purifier has to remove) · config.py (configs/rq2.json)
+├── notebooks/ 01_baseline_visual.ipynb (sanity run, 12 pairs) · 02_demographic_labels.ipynb (FairFace → ethnicity)
+│             03_RQ1.ipynb (RQ1 full run) · 04_purifier_data.ipynb · 05_purifier_train.ipynb · 06_rq2_results.ipynb
+├── slurm/    *.sbatch: the long GPU jobs, as run on EPFL's cluster (see "Reproducing the results")
+├── configs/                 ← written once before the experiments (committed): splits.csv · pairs.csv · tau.json · rq1.json
+│                              (notebook 03) · rq2.json · rq2_train_images.csv · rq2_val_pairs.csv (notebook 04)
+├── results/                 ← committed results: rq1/swap_scores.csv · rq2/eval_*.csv, summary_*.csv, training/ (logs + config),
+│                              figures/ (PNGs of notebook 06) · env_used_kuma.txt (pip freeze of the GPU runs)
+├── runs/                    ← ignored: rq2/A_main/best.pt, the trained purifier (download link in "Reproducing the results")
 ├── external/                ← ignored: upstream repos at pinned commits, set up by scripts/setup_dfrap.sh, never edited
 │   ├── AdaFace/             judge (only net.py is used) + pretrained/adaface_ir101_webface12m.ckpt
 │   └── DF_RAP/              the audited shield
@@ -37,7 +48,8 @@ deepfake-shield-audit/
     ├── celeba/Anno/         identity_CelebA.txt · list_attr_celeba.txt
     ├── celebahq_256/        our 256×256 PNGs + _index.csv (made by prepare_celebahq.py)
     │                        + _demographics.csv (FairFace ethnicity + CelebA gender/age, committed)
-    └── rq1/                 shields as PNG + calibration embedding cache (made by notebook 03)
+    ├── rq1/                 shields as PNG + calibration embedding cache (made by notebook 03)
+    └── rq2/                 the purifier's training / validation shields (made by scripts/rq2_shields.py)
 ```
 
 ### 1. Environment
@@ -47,7 +59,7 @@ conda create -n dfrap python=3.8 -y
 conda activate dfrap
 pip install -r requirements.txt                       # pulls the +cu113 torch wheels from the PyTorch index
 python -m ipykernel install --user --name dfrap       # makes the env selectable as a Jupyter kernel
-pip freeze > results/env_used.txt                     # record exact versions (Pillow's JPEG encoder matters)
+pip freeze > env_used.txt                             # record exact versions (Pillow's JPEG encoder matters); ours: results/env_used_kuma.txt
 ```
 
 Do not install unpinned packages into this env (`pip install facenet-pytorch` without a version, for example):
@@ -64,7 +76,7 @@ The first run clones two repositories at pinned commits into `external/` (git-ig
 | Repository | Role in the project | Folder |
 |---|---|---|
 | [DF_RAP](https://github.com/ZOMIN28/DF_RAP) | The audited shield; also ships SimSwap, ComGAN and DiffJPEG | `external/DF_RAP/` |
-| [AdaFace](https://github.com/mk-minchul/AdaFace) | Second independent face recogniser (judge); we only use its `net.py` | `external/AdaFace/` |
+| [AdaFace](https://github.com/mk-minchul/AdaFace) | Main face recogniser (judge); we only use its `net.py` | `external/AdaFace/` |
 
 It then stops with `✘ missing ...`. That is expected: the weights of step 3 go *inside* these two folders, so they have
 to exist first. Don't create them by hand before this run (the clone would then fail; the script tells you if so).
@@ -85,7 +97,7 @@ to exist first. Don't create them by hand before this run (the clone would then 
   The script checks SHA-256 sums and will reject other versions.
 - StarGAN weights are not needed (not part of this project).
 
-**AdaFace** (second independent judge):
+**AdaFace** (main judge):
 
 | What | Link | Put it at |
 |---|---|---|
@@ -158,6 +170,76 @@ You can also open `external/DF_RAP/demo.ipynb` with the `dfrap` kernel (GPU only
 `stargan_*`) fail because we don't download StarGAN; comment them out. Note that it overwrites the example images in
 `external/DF_RAP/data/images/adv/`.
 
+## Reproducing the results
+
+All commands run from the repository root in the `dfrap` env. Everything is **resumable** (re-run the same command and
+it continues) and **write-once**: the configs in `configs/` are written before any result exists and only read after
+that, so a re-run uses exactly our splits, pairs, thresholds and hyper-parameters. Delete a config by hand to rebuild it.
+
+The long steps were run on one NVIDIA L40S of EPFL's Kuma cluster through the scripts in `slurm/`. Those scripts are
+specific to that cluster (`--account=cs-433`, partition `l40s`, conda in `~/miniforge3`): elsewhere, adapt the
+`#SBATCH` lines or run the `python` command inside each script directly. The exact package versions of those runs are in
+`results/env_used_kuma.txt`. Small numerical differences between GPUs are expected; the shields are therefore generated
+once and saved as 8-bit PNGs, and all later steps read those PNGs.
+
+### Fastest check: the report's figures and tables from the committed results
+
+```bash
+python scripts/make_report_figs.py            # CPU, ~1–2 min: report/figs/*.pdf, report/tables/*.tex, prints every number of the text
+python scripts/make_report_figs.py --swaps    # + the two example swap grids: needs data/rq1/shields/ and the purifier checkpoint
+```
+
+Then build the report from `report/`: `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
+
+### RQ1: how much does JPEG compression weaken the shield? (`notebooks/03_RQ1.ipynb`)
+
+Needs steps 1–5 of the setup. Run the notebook top to bottom with the `dfrap` kernel. In order, it:
+
+1. writes the identity-disjoint splits and the demographically matched (source, target) pairs: `configs/splits.csv`,
+   `configs/pairs.csv` (500 test sources × (DF-RAP's target `t_sh` + 5 matched unseen targets));
+2. calibrates each judge's threshold τ (FAR = 1e-3) and impostor floor $\bar s_{imp}$ on clean photos of training
+   identities: `configs/tau.json`;
+3. computes the three shields (PGD, DF-RAP, PGD-EOT) once per source: `data/rq1/shields/`. On a cluster, the same step
+   runs as `sbatch slurm/rq1_shields.sbatch`;
+4. swaps every (source, target, shield, JPEG quality) with SimSwap and scores it with the three judges:
+   `results/rq1/swap_scores.csv`;
+5. aggregates the results (PI′, success and stopped rates, 95 % bootstrap CIs over sources), seen vs unseen targets.
+
+Runtime on a GTX 1660 Ti: calibration ~5 min, shields ~3 h, swaps several hours. Set `N_SOURCES_TO_RUN = 20` first to
+check the timing. `notebooks/01_baseline_visual.ipynb` is the same pipeline on 12 pairs (~2 min) and
+`notebooks/02_demographic_labels.ipynb` documents how the ethnicity labels used for matching were derived.
+
+### RQ2: can a learned purifier remove what survives? (`src/purifier/`, notebooks 04–06)
+
+Needs RQ1's configs (`configs/`) and shields (`data/rq1/shields/`).
+
+| Step | Command | Writes | Time (L40S) |
+|---|---|---|---|
+| 0. Cache the FaceNet + LPIPS weights (compute nodes may have no internet) | `bash scripts/rq2_predownload.sh` | `~/.cache/torch` | minutes |
+| 1. Training photos, number N of shields, hyper-parameters (write-once) | `notebooks/04_purifier_data.ipynb` §1–2 (§3–5: pilot shields, figures) | `configs/rq2.json`, `rq2_train_images.csv`, `rq2_val_pairs.csv` | minutes |
+| 2. DF-RAP shields of the 5,383 training and 100 validation photos (other identities than the test victims) | `python scripts/rq2_shields.py` (`slurm/rq2_shields.sbatch`) | `data/rq2/shields/` | ~4 h (2.3 s per shield) |
+| 3. Train the residual U-Net, keep the checkpoint with the lowest validation PI′ (FaceNet) | `python scripts/rq2_train.py` (`slurm/rq2_train.sbatch`) | `runs/rq2/A_main/` (`best.pt`, logs) | several hours (30 epochs) |
+| 4. Evaluate on the RQ1 test pairs: conditions C1, C3–C7 and the non-learned baselines | `python scripts/rq2_eval.py` (`slurm/rq2_eval.sbatch`) | `results/rq2/eval_*.csv`, `summary_*.csv` | hours |
+| 5. Figures and example pictures | `notebooks/06_rq2_results.ipynb` (`slurm/rq2_figures.sbatch`) | `results/rq2/figures/` | minutes |
+
+`notebooks/05_purifier_train.ipynb` checks the data and the model before training (identity at initialisation, one
+step, validation PI′ without purification) and plots the training curves and purified examples afterwards.
+`python scripts/rq2_train.py --run smoke --epochs 1 --limit 200` is a quick end-to-end check, and
+`python scripts/rq2_eval.py --untrained --limit 5 --out results/rq2_check` checks the evaluation wiring (an untrained
+purifier is the identity, so its rows must equal the unpurified ones, which must match RQ1).
+
+**Pre-trained purifier.** Our checkpoint (116 MB, above GitHub's file limit) is attached to the repository's release
+`purifier-v1`. Download it to skip steps 2–3:
+
+```bash
+mkdir -p runs/rq2/A_main
+curl -L -o runs/rq2/A_main/best.pt \
+  https://github.com/Candicci/deepfake-shield-audit/releases/download/purifier-v1/best.pt
+sha256sum runs/rq2/A_main/best.pt   # 9e2b58f2e3d701c9be4f44e800bcf08af9cd0469d7bb5825dc3afd7b11999966
+```
+
+Its training logs and configuration are committed in `results/rq2/training/`.
+
 ## Using DF_RAP from our code
 
 Import it only through `src/dfrap_api.py` (see its docstring for the conventions):
@@ -181,8 +263,8 @@ README or project page); the BibTeX of every entry is in [report/references.bib]
 | **SimSwap** (224 "people" checkpoint, via DF_RAP) | The face-swapper under attack | [neuralchen/SimSwap](https://github.com/neuralchen/SimSwap) | Chen et al., *SimSwap: An Efficient Framework For High Fidelity Face Swapping*, ACM MM 2020 (`chen2020simswap`) | see the SimSwap repo |
 | **ArcFace** (SimSwap's identity encoder) | Optimistic judge | via DF_RAP / SimSwap; [deepinsight/insightface](https://github.com/deepinsight/insightface) | Deng et al., *ArcFace: Additive Angular Margin Loss for Deep Face Recognition*, CVPR 2019 (`deng2019arcface`) | see the insightface repo |
 | **DiffJPEG** (vendored in DF_RAP) | Differentiable JPEG inside ComGAN and the PGD-EOT shield | [mlomnitz/DiffJPEG](https://github.com/mlomnitz/DiffJPEG) | The repo (`diffjpegcode`) and the paper it is based on: Shin and Song, *JPEG-resistant Adversarial Images*, NIPS 2017 MLSec workshop (`shin2017jpeg`) | see the DiffJPEG repo |
-| **AdaFace** IR-101 WebFace12M | Second independent judge (`net.py` only) | [mk-minchul/AdaFace](https://github.com/mk-minchul/AdaFace) @ `c60eaa7` | Kim, Jain, Liu, *AdaFace: Quality Adaptive Margin for Face Recognition*, CVPR 2022 (`kim2022adaface`) | MIT |
-| **FaceNet** (`facenet-pytorch==2.5.3`, `vggface2` weights) | Main judge | [timesler/facenet-pytorch](https://github.com/timesler/facenet-pytorch) (`esler2019facenetpytorch`); weights ported from [davidsandberg/facenet](https://github.com/davidsandberg/facenet) (`sandberg2018facenet`) | The repo's references: Schroff et al., *FaceNet*, CVPR 2015 (`schroff2015facenet`); Cao et al., *VGGFace2*, FG 2018 (`cao2018vggface2`) | MIT (facenet-pytorch) |
+| **AdaFace** IR-101 WebFace12M | Main judge (`net.py` only) | [mk-minchul/AdaFace](https://github.com/mk-minchul/AdaFace) @ `c60eaa7` | Kim, Jain, Liu, *AdaFace: Quality Adaptive Margin for Face Recognition*, CVPR 2022 (`kim2022adaface`) | MIT |
+| **FaceNet** (`facenet-pytorch==2.5.3`, `vggface2` weights) | Second independent judge; selects the purifier checkpoint | [timesler/facenet-pytorch](https://github.com/timesler/facenet-pytorch) (`esler2019facenetpytorch`); weights ported from [davidsandberg/facenet](https://github.com/davidsandberg/facenet) (`sandberg2018facenet`) | The repo's references: Schroff et al., *FaceNet*, CVPR 2015 (`schroff2015facenet`); Cao et al., *VGGFace2*, FG 2018 (`cao2018vggface2`) | MIT (facenet-pytorch) |
 | **FairFace** (4- and 7-class ResNet-34) | Ethnicity labels for matched pairs (weights deleted after labelling) | [dchen236/FairFace](https://github.com/dchen236/FairFace) @ `74b4f93`, weights from [joojs/fairface](https://github.com/joojs/fairface) | Kärkkäinen and Joo, *FairFace: Face Attribute Dataset for Balanced Race, Gender, and Age for Bias Measurement and Mitigation*, WACV 2021 (`karkkainen2021fairface`) | CC BY 4.0 |
 | **CelebA-HQ** (CelebAMask-HQ release) | Source and target images | [switchablenorms/CelebAMask-HQ](https://github.com/switchablenorms/CelebAMask-HQ) | Lee et al., *MaskGAN: Towards Diverse and Interactive Facial Image Manipulation*, CVPR 2020 (`lee2020maskgan`); Karras et al., *Progressive Growing of GANs*, ICLR 2018 (`karras2018progressive`) | Non-commercial research and education only |
 | **CelebA** annotations (identities, `Male`, `Young`) | Identity-disjoint splits, gender and age | [CelebA project page](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) | Liu et al., *Deep Learning Face Attributes in the Wild*, ICCV 2015 (`liu2015celeba`) | Non-commercial research only |

@@ -62,7 +62,7 @@ ADA_URL="https://github.com/mk-minchul/AdaFace.git"
 ADA_COMMIT="c60eaa786a42c03444f3df7096dbaf9d57ae010d"   # upstream master as of 2026-11-22
 echo "1. Upstream repositories"
 clone_pinned "$REPO" "$DFRAP_URL" "$DFRAP_COMMIT"   # DF_RAP: the audited shield (+ SimSwap, ComGAN, DiffJPEG)
-clone_pinned "$ADA" "$ADA_URL" "$ADA_COMMIT"        # AdaFace: second independent judge (src/metrics.py loads its net.py)
+clone_pinned "$ADA" "$ADA_URL" "$ADA_COMMIT"        # AdaFace: main judge (src/metrics.py loads its net.py)
 # DF_RAP has its own .git, so VS Code lists it as a second repository: hide our downloads and Python caches from it
 # (.git/info/exclude is a local, uncommitted .gitignore) so that only real edits to DF_RAP's code show up there
 EXCL="$REPO/.git/info/exclude"
@@ -121,7 +121,7 @@ else
   warn "data/celebahq_256/ not prepared yet → python scripts/prepare_celebahq.py"
 fi
 
-# 5️⃣ AdaFace weights (second independent judge). The repo itself was cloned in step 1
+# 5️⃣ AdaFace weights (main judge). The repo itself was cloned in step 1
 echo "5. AdaFace weights"
 ADA_CKPT="$ADA/pretrained/adaface_ir101_webface12m.ckpt"
 if [ ! -f "$ADA_CKPT" ]; then
