@@ -234,7 +234,7 @@ purifier is the identity, so its rows must equal the unpurified ones, which must
 ```bash
 mkdir -p runs/rq2/A_main
 curl -L -o runs/rq2/A_main/best.pt \
-  https://github.com/Candicci/deepfake-shield-audit/releases/download/purifier-v1/best.pt
+  https://github.com/ittirath/Deepfake_Shield_Audit/releases/download/purifier-v1/best.pt
 sha256sum runs/rq2/A_main/best.pt   # 9e2b58f2e3d701c9be4f44e800bcf08af9cd0469d7bb5825dc3afd7b11999966
 ```
 
